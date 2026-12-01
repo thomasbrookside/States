@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<head>
+<style>
+
+.counties {
+  fill: none;
+}
+
+.states {
+  fill: none;
+  stroke: #fff;
+  stroke-linejoin: round;
+}
+
+</style>
+<link rel="stylesheet" href="spending_style.css">
+<script src="https://d3js.org/d3.v4.min.js"></script>
+<script src="https://d3js.org/d3-scale-chromatic.v1.min.js"></script>
+<script src="https://d3js.org/topojson.v2.min.js"></script>
+</head>
+<body>
+<div id="mapDiv">
+</div>
+<div id="barDiv">
+</div>
+<script>
+	// set the dimensions and margins of the graph
+var margin2 = {top: 20, right: 20, bottom: 30, left: 80},
+    width2 = 1000 - margin2.left - margin2.right,
+    height2 = 150 - margin2.top - margin2.bottom;
+
+// set the ranges
+var x = d3.scaleBand()
+          .range([0, width2])
+          .padding(0.3);
+var y = d3.scaleLinear()
+          .range([height2, 0]);
+          
+// append the svg object to the body of the page
+// append a 'group' element to 'svg'
+// moves the 'group' element to the top left margin
+var svg2 = d3.select("#barDiv").append("svg")
+    .attr("width", width2 + margin2.left + margin2.right)
+    .attr("height", height2 + margin2.top + margin2.bottom)
+  .append("g")
+    .attr("transform", 
+          "translate(" + margin2.left + "," + margin2.top + ")");
+		  
+window.addEventListener("load",UpdateBars,false);
+
+function UpdateBars() {
+
+svg2.selectAll('*').remove();
+
+// get the data
+d3.csv("sales.csv", function(data) {
+
+    if (sessionStorage.getItem("cfdaStored")){
+	
+	var cfda = sessionStorage.getItem("cfdaStored");
+	
+	}
+	
+//	else {
+
+//	var cfda = document.getElementById('ddlPrograms').value;
+	
+//	}
+
+    filterdata = data.filter(function(row) {
+        return String(row['Code']) === cfda ;
+    })
+
+  // format the data
+//  data.forEach(function(d) {
+//    d.amount = +d.amount;
+//  });
+
+  // Scale the range of the data in the domains
+  x.domain(["2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021"]);
+  y.domain([0, d3.max(filterdata, function(d) { return +d.amount; })*1.05]);
+
+  // append the rectangles for the bar chart
+  svg2.selectAll(".bar")
+      .data(filterdata)
+    .enter().append("rect")
+      .attr("class", "bar")
+      .attr("x", function(d) { return x(d.year); })
+      .attr("width", x.bandwidth())
+      .attr("y", function(d) { return y(d.amount); })
+      .attr("height", function(d) { return height2 - y(d.amount); });
+
+  // add the x Axis
+  svg2.append("g")
+      .attr("transform", "translate(0," + height2 + ")")
+      .call(d3.axisBottom(x));
+
+  // add the y Axis
+  svg2.append("g")
+      .call(d3.axisLeft(y).ticks(5));
+
+});
+}
+</script>
+<script>
+var formatter = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+
+  // These options are needed to round to whole numbers if that's what you want.
+  //minimumFractionDigits: 0, // (this suffices for whole numbers, but will print 2500.10 as $2,500.1)
+  //maximumFractionDigits: 0, // (causes 2500.99 to be printed as $2,501)
+});
+
+var width = 1500;
+var height = 770;
+
+var lowColor = '#ffffff'
+var highColor = '#162907'
+
+var unemployment = d3.map();
+
+var svg = d3.select("#mapDiv").append("svg")
+    .attr("width", width)
+    .attr("height", height);
+
+//var x = d3.scaleLinear()
+//    .domain([1, 10])
+//    .rangeRound([600, 860]);
+
+var minVal = 0;
+var maxVal = 5000000;
+var valgap = (maxVal - minVal) / 9;
+
+var queryDict = {};
+location.search.substr(1).split("&").forEach(function(item) {queryDict[item.split("=")[0]] = item.split("=")[1]})
+
+var cfdapick = queryDict.cfda;
+
+var color = d3.scaleThreshold()
+    .domain([minVal,(minVal + valgap),(minVal + valgap*2),(minVal + valgap*3),(minVal + valgap*4),(minVal + valgap*6),(minVal + valgap*7),(minVal + valgap*8),(minVal + valgap*9),maxVal])
+	.range([lowColor,'#9CD4A4', '#78B97B', '#5D9F59', '#49843E', '#396929', '#2A4E17', '#1D340B',highColor]);
+	
+d3.queue()
+//    .defer(d3.json, "https://d3js.org/us-10m.v1.json")
+    .defer(d3.json, "counties.json")
+	.defer(d3.tsv, "countynames.tsv")
+	.defer(d3.tsv, "unemployment2.tsv", function(d) { if (Number(d.Code) === Number(cfdapick)) { unemployment.set(d.id, d);}})
+	.await(ready);
+
+function ready(error, us) {
+  if (error) throw error;
+  
+  var url = window.location.href
+  var selection = /state=([^&]+)/.exec(url)[1]; 
+  
+  var states = topojson.feature(us, us.objects.states),
+	  state = states.features.filter(function(d) { return d.id === selection; })[0];
+
+  var counties = topojson.feature(us, us.objects.counties);
+
+  var projection = d3.geoAlbers()
+  .fitExtent([[30,30],[width-420,height-50]], state)
+    
+  var path = d3.geoPath().projection(projection);
+	
+  svg.append("g")
+    .attr("class", "counties")
+    .selectAll("path")
+    .data(counties.features.filter(function(d) { 
+	                                                            if (Number(d.id) > (Number(selection)*1000) && Number(d.id) < (Number(selection)*1000)+1000) 
+																{return d.id }
+																}))
+    .enter().append("path")
+      .attr("fill", function(d) {  if(unemployment.get(d.id)) { return color(d.rate = unemployment.get(d.id).rate); } else { return "#FFFFFF"; } })
+	  .style("stroke", "lightgrey")
+	  .style("stroke-width", "1")
+      .attr("d", path)
+	  
+	  			.on("mouseover", function(d) {
+											if (d.rate) {
+												var xPosition = d3.mouse(this)[0];
+												var xPosition2 = d3.mouse(this)[0] + 100;
+												var yPosition = d3.mouse(this)[1] - 100;
+												var yPosition2 = d3.mouse(this)[1] - 65;
+												var yPosition3 = d3.mouse(this)[1] - 45;
+					
+												svg.append("rect")
+													.attr("id", "tooltipbox")
+													.attr("width", 200)
+													.attr("height", 80)
+													.attr("fill", "#162907")
+													.attr("x", xPosition)
+													.attr("y", yPosition)
+
+												svg.append("text")
+													.attr("id", "tooltip")
+													.attr("x", xPosition2)
+													.attr("y", yPosition2)
+													.attr("text-anchor", "middle")
+													.attr("font-family", "sans-serif")
+													.attr("font-size", "16px")
+													.attr("font-weight", "bold")
+													.attr("fill", "white")
+													.text(unemployment.get(d.id).County_Name);
+													
+												svg.append("text")
+													.attr("id", "tooltip2")
+													.attr("x", xPosition2)
+													.attr("y", yPosition3)
+													.attr("text-anchor", "middle")
+													.attr("font-family", "sans-serif")
+													.attr("font-size", "14px")
+													.attr("font-weight", "bold")
+													.attr("fill", "white")
+													.text('Spending: ' + formatter.format(d.rate));
+
+
+												d3.select(this)
+													.style("fill", "darkorange");
+														}
+														
+											else {
+												var xPosition = d3.mouse(this)[0];
+												var xPosition2 = d3.mouse(this)[0] + 100;
+												var yPosition = d3.mouse(this)[1] - 100;
+												var yPosition2 = d3.mouse(this)[1] - 65;
+												var yPosition3 = d3.mouse(this)[1] - 45;
+					
+												svg.append("rect")
+													.attr("id", "tooltipbox")
+													.attr("width", 200)
+													.attr("height", 80)
+													.attr("fill", "#162907")
+													.attr("x", xPosition)
+													.attr("y", yPosition)
+
+												svg.append("text")
+													.attr("id", "tooltip")
+													.attr("x", xPosition2)
+													.attr("y", yPosition2)
+													.attr("text-anchor", "middle")
+													.attr("font-family", "sans-serif")
+													.attr("font-size", "16px")
+													.attr("font-weight", "bold")
+													.attr("fill", "white")
+													.text(d.properties.name);
+													
+												svg.append("text")
+													.attr("id", "tooltip2")
+													.attr("x", xPosition2)
+													.attr("y", yPosition3)
+													.attr("text-anchor", "middle")
+													.attr("font-family", "sans-serif")
+													.attr("font-size", "14px")
+													.attr("font-weight", "bold")
+													.attr("fill", "white")
+													.text('Spending: $0.00');
+
+
+												d3.select(this)
+													.style("fill", "darkorange");
+														}
+
+										}
+			  )
+			  			
+						.on("click", function(d) {
+										  if (cfdapick !== '00.001') {
+										  window.open("countyleaflet2.html?id=" + d.id + "&cfda=" + cfdapick + "&state=" + selection, "_self");
+										  }
+										  else if (cfdapick !== '00.001') {
+										  window.open("countyleaflet2.html?id=" + d.id + "&cfda=" + cfdapick + "&state=" + selection, "_self");
+										  }
+										})
+						.on("mouseout", function(d) {
+												d3.select("#tooltip").remove();
+												d3.select("#tooltip2").remove();
+												d3.select("#tooltipbox").remove();
+
+												d3.select(this)
+													.transition()
+													.duration(250)
+													.style("fill", function(d) {  if(unemployment.get(d.id)) { return color(d.rate = unemployment.get(d.id).rate); } else { return "#FFFFFF"; } }
+														   );
+
+
+
+										}
+				);
+
+
+/*
+  svg.append("path")
+      .datum(topojson.mesh(us, us.objects.states, function(d) { 
+	                                                            if (Number(d.id) = 36) 
+																{return d.id }
+																}))
+      .attr("class", "states")
+      .attr("d", path);
+*/	  
+
+}
+
+</script>
+
+</body>

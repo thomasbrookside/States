@@ -1,0 +1,107 @@
+<html>
+<head>
+  <title>Interaction and styling GeoJSON with Leaflet.js</title>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="http://cdn.leafletjs.com/leaflet/v0.7.7/leaflet.css" />
+	<script src="http://cdn.leafletjs.com/leaflet/v0.7.7/leaflet.js"></script>
+	<script src="counties.js"></script>
+	<style type="text/css">
+	 	html, body, #map{
+	 		height: 100%;
+	 		padding: 0;
+	 		margin: 0;
+	 	}
+	</style>
+
+</head>
+<body>
+
+	<div id="map"></map>
+	<div id="barDiv">
+</div>	
+
+	<script type="text/javascript">
+
+  var url = window.location.href
+
+  var cselection = /id=([^&]+)/.exec(url)[1]; 
+  
+  var stateid = cselection.substring(0,2);
+  
+  var countyid = cselection.substring(2)
+
+		var options = {
+			center: [37, -109.05],
+			zoom: 7
+		}
+
+		var map = L.map('map', options);
+
+		L.tileLayer('http://{s}.tile.osm.org/{z}/{x}/{y}.png', {attribution: 'OSM'})
+		.addTo(map);
+
+var as=$(geojson).filter(function (i,n){return n.properties.STATE==stateid && n.properties.COUNTY==countyid;});		
+		
+var countygrab = L.geoJson(geojson,{filter: function(feature, layer) {return feature.properties.STATE==stateid && feature.properties.COUNTY==countyid;}});
+		
+		
+		
+var outer = [[90, -180],[90, 180],[-90, 180],[-90, -180]];
+
+//var coords = [[-108.58, 37.29 ],[-108.58, 40.71 ],[-102.50, 40.71 ],[-102.50, 37.29 ]];
+
+var coords = [ [ -73.274294, 42.943652 ], [ -73.269472, 43.030686 ], [ -73.259159, 43.216848 ], [ -73.254848, 43.314684 ], [ -72.867902, 43.300742 ], [ -72.819900, 43.299210 ], [ -72.819368, 43.255498 ], [ -72.868737, 43.113170 ], [ -72.996900, 43.119095 ], [ -73.002789, 43.023007 ], [ -73.008063, 42.930087 ], [ -72.921376, 42.926792 ], [ -72.924820, 42.856164 ], [ -73.015111, 42.832074 ], [ -73.018646, 42.741025 ], [ -73.022903, 42.741133 ], [ -73.142487, 42.743508 ], [ -73.264957, 42.745940 ], [ -73.276421, 42.746019 ], [ -73.290944, 42.801920 ], [ -73.285388, 42.834093 ], [ -73.278673, 42.833410 ], [ -73.274466, 42.940361 ], [ -73.274393, 42.942482 ], [ -73.274294, 42.943652 ] ] ;
+
+//var inner = [[37.29, -108.58],[40.71, -108.58],[40.71, -102.50],[37.29, -102.50]];
+
+var inner = coords.map(function(coord){
+    return [coord[1], coord[0]];
+}); 
+
+var latlngs = [
+  outer,// outer ring
+ inner // hole
+];
+
+var polygon = L.polygon(latlngs, {fillColor: '#b6d2f5', weight: 0,
+    fillOpacity: 1}).addTo(map);
+
+var holepolygon = L.polygon(inner);
+
+// zoom the map to the polygon
+map.fitBounds(holepolygon.getBounds());
+		
+    // function styleFunction(feature) {
+    //   console.log(feature.geometry.type);
+    //   switch (feature.geometry.type) {
+    //     case 'LineString': return {color: "red"}; 
+    //     case 'Polygon': return {color: "green"}; 
+    //   }
+    // }
+
+//    geoJsonLayer.on('mouseover', newStyle);
+ //   geoJsonLayer.on('mouseout', function(e) {
+ //     geoJsonLayer.resetStyle(e.target);
+ //   });
+
+    function newStyle(){
+      return {    
+		"color": "#b6d2f5",
+		"weight": 0,
+		"fillOpacity": 1};
+    }
+
+    function styleFunction(){
+      return {color: "purple"};
+    }
+    
+//	const poly = [geoJsonLayer]; 
+
+//	const bounds = poly.map(p=>p.getBounds());
+
+//	map.fitBounds(bounds);
+	
+	</script>
+
+</body>
+</html>

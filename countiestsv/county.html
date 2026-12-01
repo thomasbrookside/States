@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<head>
+<style>
+
+.counties {
+  fill: none;
+}
+
+.states {
+  fill: none;
+  stroke: #fff;
+  stroke-linejoin: round;
+}
+
+</style>
+<link rel="stylesheet" href="master_style.css">
+</head>
+<body>
+<div id="mapDiv">
+</div>
+<script src="https://d3js.org/d3.v4.min.js"></script>
+<script src="https://d3js.org/d3-scale-chromatic.v1.min.js"></script>
+<script src="https://d3js.org/topojson.v2.min.js"></script>
+<script>
+var formatter = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+
+  // These options are needed to round to whole numbers if that's what you want.
+  //minimumFractionDigits: 0, // (this suffices for whole numbers, but will print 2500.10 as $2,500.1)
+  //maximumFractionDigits: 0, // (causes 2500.99 to be printed as $2,501)
+});
+
+var width = 1500;
+var height = 770;
+
+var unemployment = d3.map();
+
+var svg = d3.select("#mapDiv").append("svg")
+    .attr("width", width)
+    .attr("height", height);
+
+//var x = d3.scaleLinear()
+//    .domain([1, 10])
+//    .rangeRound([600, 860]);
+
+var minVal = 0;
+var maxVal = 5000000;
+var valgap = (maxVal - minVal) / 9;
+
+d3.queue()
+//    .defer(d3.json, "https://d3js.org/us-10m.v1.json")
+    .defer(d3.json, "counties.json")
+//	.defer(d3.tsv, "countynames.tsv")
+//	.defer(d3.tsv, "unemployment2.tsv", function(d) { if (Number(d.Code) === Number(cfdapick)) { unemployment.set(d.id, d);}})
+	.await(ready);
+
+function ready(error, us) {
+  if (error) throw error;
+  
+  var url = window.location.href
+
+  var cselection = /id=([^&]+)/.exec(url)[1]; 
+
+  var counties = topojson.feature(us, us.objects.counties),
+	  county = counties.features.filter(function(d) { return d.id === cselection; })[0];
+
+  var projection = d3.geoAlbers()
+  .fitExtent([[30,30],[width-420,height-50]], county)
+    
+  var path = d3.geoPath().projection(projection);
+	
+  svg.append("g")
+    .attr("class", "counties")
+    .selectAll("path")
+    .data(counties.features.filter(function(d) { 
+	                                                            if (Number(d.id) === Number(cselection)) 
+																{return d.id }
+																}))
+    .enter().append("path")
+      .attr("fill", "red")
+	  .style("stroke", "lightgrey")
+	  .style("stroke-width", "1")
+      .attr("d", path)
+;
+ 
+
+}
+
+</script>
+</body>

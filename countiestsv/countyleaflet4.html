@@ -1,0 +1,99 @@
+<html>
+<head>
+  <title>Interaction and styling GeoJSON with Leaflet.js</title>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="http://cdn.leafletjs.com/leaflet/v0.7.7/leaflet.css" />
+	<script src="http://cdn.leafletjs.com/leaflet/v0.7.7/leaflet.js"></script>
+	<script src="counties.js"></script>
+	<style type="text/css">
+#map {
+    height: 900px;
+}
+	</style>
+
+</head>
+<body>
+
+	<div id="map"></map>
+
+<script type="text/javascript">
+
+//var bennington = geojson.features.filter(function(i) { 
+//	                                                            return i.GEO_ID == '0500000US01001';
+//																}
+//);
+
+ var x_features = geojson[features];
+
+// var filteredFeatures = x_features.filter(function(d) {
+//    return d.properties.NAME == 'Bennington';
+//  });
+
+  var url = window.location.href;
+
+  var cselection = /id=([^&]+)/.exec(url)[1]; 
+  
+  var stateid = cselection.substring(0,2);
+  
+  var countyid = cselection.substring(2);
+  
+// credits: https://github.com/turban/Leaflet.Mask
+L.Mask = L.Polygon.extend({
+	options: {
+		stroke: false,
+		color: '#b6d2f5',
+		fillOpacity: 1,
+		clickable: true,
+
+		outerBounds: new L.LatLngBounds([-90, -360], [90, 360])
+	},
+
+	initialize: function (latLngs, options) {
+        
+         var outerBoundsLatLngs = [
+			this.options.outerBounds.getSouthWest(),
+			this.options.outerBounds.getNorthWest(),
+			this.options.outerBounds.getNorthEast(),
+			this.options.outerBounds.getSouthEast()
+		];
+        L.Polygon.prototype.initialize.call(this, [outerBoundsLatLngs, latLngs], options);	
+	},
+
+});
+L.mask = function (latLngs, options) {
+	return new L.Mask(latLngs, options);
+};
+
+// Polygon created with http://geojson.io/
+var france = {
+  "type": "FeatureCollection",
+  "features": [
+ { "type": "Feature", "properties": { "GEO_ID": "0500000US50003", "STATE": "50", "COUNTY": "003", "NAME": "Bennington", "LSAD": "County", "CENSUSAREA": 674.980000 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -73.274294, 42.943652 ], [ -73.269472, 43.030686 ], [ -73.259159, 43.216848 ], [ -73.254848, 43.314684 ], [ -72.867902, 43.300742 ], [ -72.819900, 43.299210 ], [ -72.819368, 43.255498 ], [ -72.868737, 43.113170 ], [ -72.996900, 43.119095 ], [ -73.002789, 43.023007 ], [ -73.008063, 42.930087 ], [ -72.921376, 42.926792 ], [ -72.924820, 42.856164 ], [ -73.015111, 42.832074 ], [ -73.018646, 42.741025 ], [ -73.022903, 42.741133 ], [ -73.142487, 42.743508 ], [ -73.264957, 42.745940 ], [ -73.276421, 42.746019 ], [ -73.290944, 42.801920 ], [ -73.285388, 42.834093 ], [ -73.278673, 42.833410 ], [ -73.274466, 42.940361 ], [ -73.274393, 42.942482 ], [ -73.274294, 42.943652 ] ] ] } }
+
+  ]
+};
+
+var lat = 44.1;
+var lng =  -72.5;
+var zoom =  9;
+
+var map = new L.Map('map');
+
+var osmUrl='http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+var osmAttrib='Map data &copy; OpenStreetMap contributors';
+var osm = new L.TileLayer(osmUrl, {minZoom: 3, maxZoom: 18, attribution: osmAttrib});
+map.addLayer(osm);
+
+map.setView(new L.LatLng(lat, lng), zoom);
+
+// transform geojson coordinates into an array of L.LatLng
+var coordinates = france.features[0].geometry.coordinates[0];
+var latLngs = [];
+for (i=0; i<coordinates.length; i++) {
+    latLngs.push(new L.LatLng(coordinates[i][1], coordinates[i][0]));
+}
+
+L.mask(latLngs).addTo(map);
+
+map.fitBounds(latLngs);
+</script>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<meta charset="utf-8">
+<title>D3 + Leaflet</title>
+<style>
+
+@import url(//cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.5/leaflet.css);
+@import url(../style.css?aea6f0a);
+
+#map {
+  width: 1500px;
+  height: 770px;
+}
+
+svg {
+  position: relative;
+}
+
+path {
+  fill: #000;
+  fill-opacity: .2;
+  stroke: #fff;
+  stroke-width: 1.5px;
+}
+
+path:hover {
+  fill: brown;
+  fill-opacity: .7;
+}
+
+</style>
+
+<p id="map">
+
+
+<script src="//d3js.org/d3.v3.min.js" charset="utf-8"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.5/leaflet.js"></script>
+<script src="counties.js"></script>
+<script>
+
+var map = new L.Map("map", {center: [44.1, -72.5], zoom: 8})
+    .addLayer(new L.TileLayer("http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"));
+
+var geoJsonLayer = L.geoJson(geojson, {style: styleFunction})
+    .addTo(map);
+
+    geoJsonLayer.on('mouseover', newStyle);
+    geoJsonLayer.on('mouseout', function(e) {
+      geoJsonLayer.resetStyle(e.target);
+    });
+
+    function newStyle(){
+      geoJsonLayer.setStyle({
+        color: "blue"
+      });
+    }
+
+    function styleFunction(){
+      return {color: "purple"};
+    }
+</script>

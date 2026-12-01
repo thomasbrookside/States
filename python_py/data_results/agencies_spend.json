@@ -1,0 +1,506 @@
+[
+    {
+        "amount": 6978779775700.02,
+        "name": "Department of Health and Human Services",
+        "code": "HHS",
+        "id": 806
+    },
+    {
+        "amount": 5376040338879.77,
+        "name": "Social Security Administration",
+        "code": "SSA",
+        "id": 539
+    },
+    {
+        "amount": 1797830743740.43,
+        "name": "Department of Defense",
+        "code": "DOD",
+        "id": 1173
+    },
+    {
+        "amount": 1048065896572.75,
+        "name": "Department of Veterans Affairs",
+        "code": "VA",
+        "id": 561
+    },
+    {
+        "amount": 713892185615.17,
+        "name": "Small Business Administration",
+        "code": "SBA",
+        "id": 803
+    },
+    {
+        "amount": 621656772583.23,
+        "name": "Department of Agriculture",
+        "code": "USDA",
+        "id": 95
+    },
+    {
+        "amount": 508299182307.61,
+        "name": "Department of Education",
+        "code": "ED",
+        "id": 1068
+    },
+    {
+        "amount": 409329578343.74,
+        "name": "Department of Transportation",
+        "code": "DOT",
+        "id": 731
+    },
+    {
+        "amount": 278443997496.31,
+        "name": "Department of Housing and Urban Development",
+        "code": "HUD",
+        "id": 882
+    },
+    {
+        "amount": 247157955854.78,
+        "name": "Department of the Treasury",
+        "code": "TREAS",
+        "id": 456
+    },
+    {
+        "amount": 238437795986.97,
+        "name": "Department of Homeland Security",
+        "code": "DHS",
+        "id": 766
+    },
+    {
+        "amount": 192081009284.52,
+        "name": "Department of Energy",
+        "code": "DOE",
+        "id": 930
+    },
+    {
+        "amount": 98834967925.99,
+        "name": "National Aeronautics and Space Administration",
+        "code": "NASA",
+        "id": 862
+    },
+    {
+        "amount": 93732655208.37,
+        "name": "Department of State",
+        "code": "DOS",
+        "id": 315
+    },
+    {
+        "amount": 89629635363.68,
+        "name": "Agency for International Development",
+        "code": "USAID",
+        "id": 801
+    },
+    {
+        "amount": 73317047520.7,
+        "name": "General Services Administration",
+        "code": "GSA",
+        "id": 614
+    },
+    {
+        "amount": 67098997454.28,
+        "name": "Railroad Retirement Board",
+        "code": "RRB",
+        "id": 693
+    },
+    {
+        "amount": 66249539948.7,
+        "name": "Department of Justice",
+        "code": "DOJ",
+        "id": 252
+    },
+    {
+        "amount": 60110983309.15,
+        "name": "Department of Labor",
+        "code": "DOL",
+        "id": 267
+    },
+    {
+        "amount": 52812810611.31,
+        "name": "Department of the Interior",
+        "code": "DOI",
+        "id": 209
+    },
+    {
+        "amount": 38288693061.15,
+        "name": "National Science Foundation",
+        "code": "NSF",
+        "id": 655
+    },
+    {
+        "amount": 35335815027.14,
+        "name": "Federal Communications Commission",
+        "code": "FCC",
+        "id": 538
+    },
+    {
+        "amount": 32282888204.61,
+        "name": "Department of Commerce",
+        "code": "DOC",
+        "id": 183
+    },
+    {
+        "amount": 28137750780.69,
+        "name": "Environmental Protection Agency",
+        "code": "EPA",
+        "id": 700
+    },
+    {
+        "amount": 4286111116.0,
+        "name": "Office of Personnel Management",
+        "code": "OPM",
+        "id": 503
+    },
+    {
+        "amount": 3604091307.69,
+        "name": "Corporation for National and Community Service",
+        "code": "CNCS",
+        "id": 1166
+    },
+    {
+        "amount": 2569944243.78,
+        "name": "Millennium Challenge Corporation",
+        "code": "MCC",
+        "id": 1154
+    },
+    {
+        "amount": 2516903351.15,
+        "name": "Pension Benefit Guaranty Corporation",
+        "code": "PBGC",
+        "id": 308
+    },
+    {
+        "amount": 2301878733.83,
+        "name": "U.S. Agency for Global Media",
+        "code": "USAGM",
+        "id": 1163
+    },
+    {
+        "amount": 2300092919.61,
+        "name": "Securities and Exchange Commission",
+        "code": "SEC",
+        "id": 680
+    },
+    {
+        "amount": 2005272967.92,
+        "name": "U.S. International Development Finance Corporation",
+        "code": "DFC",
+        "id": 1522
+    },
+    {
+        "amount": 1942259298.71,
+        "name": "Smithsonian Institution",
+        "code": "SI",
+        "id": 555
+    },
+    {
+        "amount": 1625256107.58,
+        "name": "Executive Office of the President",
+        "code": "EOP",
+        "id": 48
+    },
+    {
+        "amount": 1349796051.57,
+        "name": "Institute of Museum and Library Services",
+        "code": "IMLS",
+        "id": 1474
+    },
+    {
+        "amount": 1205192069.04,
+        "name": "Election Assistance Commission",
+        "code": "EAC",
+        "id": 1141
+    },
+    {
+        "amount": 1032694773.35,
+        "name": "Nuclear Regulatory Commission",
+        "code": "NRC",
+        "id": 554
+    },
+    {
+        "amount": 838391425.36,
+        "name": "National Archives and Records Administration",
+        "code": "NARA",
+        "id": 925
+    },
+    {
+        "amount": 802408406.94,
+        "name": "Overseas Private Investment Corporation",
+        "code": "OPIC",
+        "id": 800
+    },
+    {
+        "amount": 710869586.79,
+        "name": "National Endowment for the Arts",
+        "code": "NEA",
+        "id": 687
+    },
+    {
+        "amount": 670900684.44,
+        "name": "National Endowment for the Humanities",
+        "code": "NEH",
+        "id": 1475
+    },
+    {
+        "amount": 563165182.67,
+        "name": "Peace Corps",
+        "code": "PC",
+        "id": 89
+    },
+    {
+        "amount": 426565019.96,
+        "name": "Consumer Financial Protection Bureau",
+        "code": "CFPB",
+        "id": 1158
+    },
+    {
+        "amount": 416804761.61,
+        "name": "Federal Trade Commission",
+        "code": "FTC",
+        "id": 552
+    },
+    {
+        "amount": 397849447.51,
+        "name": "Gulf Coast Ecosystem Restoration Council",
+        "code": "GCERC",
+        "id": 1147
+    },
+    {
+        "amount": 368075129.03,
+        "name": "Government Accountability Office",
+        "code": "GAO",
+        "id": 11
+    },
+    {
+        "amount": 337991572.13,
+        "name": "Commodity Futures Trading Commission",
+        "code": "CFTC",
+        "id": 1129
+    },
+    {
+        "amount": 249370293.83,
+        "name": "Equal Employment Opportunity Commission",
+        "code": "EEOC",
+        "id": 611
+    },
+    {
+        "amount": 234927006.82,
+        "name": "Court Services and Offender Supervision Agency",
+        "code": "CSOSA",
+        "id": 1170
+    },
+    {
+        "amount": 222607880.09,
+        "name": "National Gallery of Art",
+        "code": "NGA",
+        "id": 559
+    },
+    {
+        "amount": 175112944.0,
+        "name": "Appalachian Regional Commission",
+        "code": "ARC",
+        "id": 1416
+    },
+    {
+        "amount": 155099263.28,
+        "name": "Consumer Product Safety Commission",
+        "code": "CPSC",
+        "id": 694
+    },
+    {
+        "amount": 123338038.8,
+        "name": "National Labor Relations Board",
+        "code": "NLRB",
+        "id": 697
+    },
+    {
+        "amount": 120214693.18,
+        "name": "Export-Import Bank of the United States",
+        "code": "EXIM",
+        "id": 878
+    },
+    {
+        "amount": 119508658.59,
+        "name": "United States Trade and Development Agency",
+        "code": "USTDA",
+        "id": 90
+    },
+    {
+        "amount": 90036171.0,
+        "name": "Delta Regional Authority",
+        "code": "DRA",
+        "id": 1156
+    },
+    {
+        "amount": 76478396.09,
+        "name": "Federal Election Commission",
+        "code": "FEC",
+        "id": 1128
+    },
+    {
+        "amount": 67228380.79,
+        "name": "International Trade Commission",
+        "code": "USITC",
+        "id": 560
+    },
+    {
+        "amount": 64587321.79,
+        "name": "Inter-American Foundation",
+        "code": "IAF",
+        "id": 68
+    },
+    {
+        "amount": 57799613.45,
+        "name": "National Transportation Safety Board",
+        "code": "NTSB",
+        "id": 1130
+    },
+    {
+        "amount": 26326779.3,
+        "name": "African Development Foundation",
+        "code": "USADF",
+        "id": 67
+    },
+    {
+        "amount": 25520767.86,
+        "name": "John F. Kennedy Center for the Performing Arts",
+        "code": "KENNEDY CENTER",
+        "id": 558
+    },
+    {
+        "amount": 23202536.59,
+        "name": "Federal Mediation and Conciliation Service",
+        "code": "FMCS",
+        "id": 1125
+    },
+    {
+        "amount": 19309963.73,
+        "name": "Selective Service System",
+        "code": "SSS",
+        "id": 1067
+    },
+    {
+        "amount": 18117851.48,
+        "name": "Defense Nuclear Facilities Safety Board",
+        "code": "DNFSB",
+        "id": 1137
+    },
+    {
+        "amount": 14946744.87,
+        "name": "Merit Systems Protection Board",
+        "code": "MSPB",
+        "id": 610
+    },
+    {
+        "amount": 14144623.68,
+        "name": "Federal Maritime Commission",
+        "code": "FMC",
+        "id": 699
+    },
+    {
+        "amount": 13405068.4,
+        "name": "National Credit Union Administration",
+        "code": "NCUA",
+        "id": 535
+    },
+    {
+        "amount": 13207080.04,
+        "name": "Federal Mine Safety and Health Review Commission",
+        "code": "FMSHRC",
+        "id": 1127
+    },
+    {
+        "amount": 10707190.34,
+        "name": "Federal Labor Relations Authority",
+        "code": "FLRA",
+        "id": 685
+    },
+    {
+        "amount": 10330697.8,
+        "name": "The Council of the Inspectors General on Integrity and Efficiency",
+        "code": "CIGIE",
+        "id": 1132
+    },
+    {
+        "amount": 8253104.02,
+        "name": "Committee for Purchase from People Who Are Blind or Severely Disabled",
+        "code": "ABILITYONE",
+        "id": 1139
+    },
+    {
+        "amount": 7607071.47,
+        "name": "Occupational Safety and Health Review Commission",
+        "code": "OSHRC",
+        "id": 1135
+    },
+    {
+        "amount": 5658898.47,
+        "name": "United States Chemical Safety Board",
+        "code": "CSB",
+        "id": 1162
+    },
+    {
+        "amount": 3506896.0,
+        "name": "United States Institute of Peace",
+        "code": "USIP",
+        "id": 1167
+    },
+    {
+        "amount": 2906988.98,
+        "name": "Federal Housing Finance Agency",
+        "code": "FHFA",
+        "id": 1153
+    },
+    {
+        "amount": 2616337.35,
+        "name": "National Capital Planning Commission",
+        "code": "NCPC",
+        "id": 1126
+    },
+    {
+        "amount": 1169649.96,
+        "name": "Administrative Conference of the U.S.",
+        "code": "ACUS",
+        "id": 1136
+    },
+    {
+        "amount": 1113260.0,
+        "name": "Japan-United States Friendship Commission",
+        "code": "JUSFC",
+        "id": 1133
+    },
+    {
+        "amount": 632830.0,
+        "name": "Armed Forces Retirement Home",
+        "code": "AFRH",
+        "id": 879
+    },
+    {
+        "amount": 514356.84,
+        "name": "Marine Mammal Commission",
+        "code": "MMC",
+        "id": 1134
+    },
+    {
+        "amount": 47600.0,
+        "name": "Library of Congress",
+        "code": "LOC",
+        "id": 7
+    },
+    {
+        "amount": 29835.08,
+        "name": "Nuclear Waste Technical Review Board",
+        "code": "NWTRB",
+        "id": 654
+    },
+    {
+        "amount": 3596.0,
+        "name": "Woodrow Wilson International Center for Scholars",
+        "code": "WILSON CENTER",
+        "id": 557
+    },
+    {
+        "amount": -11161845.84,
+        "name": "Denali Commission",
+        "code": "DENALI",
+        "id": 1165
+    }
+]

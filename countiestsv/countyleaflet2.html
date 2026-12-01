@@ -1,0 +1,110 @@
+<html>
+<head>
+  <title>Interaction and styling GeoJSON with Leaflet.js</title>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="leaflet/leaflet.css" />
+	<script src="leaflet/leaflet.js"></script>
+	<script src="counties.js"></script>
+	<link rel="stylesheet" href="spending_style.css">
+	<style type="text/css">
+#map {
+    position: absolute;
+    z-index: 9;
+	top: 10px;
+	left: 70px;
+	height: 770px;
+	width: 60%;
+	box-shadow: 4px 3px 8px 1px #969696;
+  	-webkit-box-shadow: 4px 3px 8px 1px #969696;
+}
+	</style>
+
+</head>
+<body>
+	<div id="map"></div>
+	<script type="text/javascript">
+
+  var url = window.location.href
+
+  var cselection = /id=([^&]+)/.exec(url)[1]; 
+  
+  var stateid = cselection.substring(0,2);
+  
+  var countyid = cselection.substring(2)
+
+		var options = {
+			center: [44.1, -72.5],
+			zoom: 7
+		}
+
+
+
+
+		var map = L.map('map', options);
+
+		L.tileLayer('http://{s}.tile.osm.org/{z}/{x}/{y}.png', {attribution: 'OSM'})
+		.addTo(map);
+
+		var geoJsonLayer = L.geoJson(geojson,{filter: function(feature, layer) {return feature.properties.STATE==stateid && feature.properties.COUNTY==countyid;}, style: styleFunction})
+		.addTo(map);
+		
+//		var hidestates = L.geoJson(geojson,{filter: function(feature, layer) {return feature.properties.STATE!==stateid}, style: newStyle})
+//		.addTo(map);
+		
+//		var hidecounties = L.geoJson(geojson,{filter: function(feature, layer) {return feature.properties.STATE==stateid && feature.properties.COUNTY!==countyid;}, style: newStyle})
+//		.addTo(map);
+		
+    // function styleFunction(feature) {
+    //   console.log(feature.geometry.type);
+    //   switch (feature.geometry.type) {
+    //     case 'LineString': return {color: "red"}; 
+    //     case 'Polygon': return {color: "green"}; 
+    //   }
+    // }
+
+//    geoJsonLayer.on('mouseover', newStyle);
+//    geoJsonLayer.on('mouseout', function(e) {
+//      geoJsonLayer.resetStyle(e.target);
+//    });
+
+    function newStyle(){
+      return {    
+		"color": "#b6d2f5",
+		"weight": 0,
+		"fillOpacity": 1};
+    }
+
+    function styleFunction(){
+      return {    
+		"color": "goldenrod",
+		"weight": 4,
+		"fillcolor": "goldenrod",
+		"fillOpacity": 0.15};
+    }
+    
+	const poly = [geoJsonLayer]; 
+
+	const bounds = poly.map(p=>p.getBounds());
+	
+	map.fitBounds(bounds);
+	
+	var natoIcon = L.Icon.extend({
+		options: {
+			iconSize:     [24, 20],
+			popupAnchor:  [-3, -76],
+			iconAnchor: [1, 1],
+			shadowUrl: 'dollarshadow.png',
+			shadowSize: [24, 20],
+			shadowAnchor: [-1, -1]
+		}
+	});
+
+	var mapIcon = new natoIcon({iconUrl: 'dollar2.png'});
+
+	L.marker([44.2601, -72.5754], {icon: mapIcon}).bindPopup("This is a test.").addTo(map);
+	L.marker([44.2928, -72.6793], {icon: mapIcon}).bindPopup("This is a test.").addTo(map);
+	
+	</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<style type="text/css">
+a {
+	text-decoration: none;
+}
+
+a:visited {
+	text-decoration: none;
+	color: blue;
+}
+
+/* SVG placement */
+svg {
+	font: 10px sans-serif;
+	display: block;
+	margin: auto;
+}
+
+#selectDiv	{
+    position: absolute;
+    z-index: 10;
+	left: 66.5%;
+	max-width: 27%;
+	min-width: 27%;
+    top: 80px;
+	background-color: #ffffff;
+	padding: 30px;
+	box-shadow: 4px 3px 8px 1px #969696;
+  	-webkit-box-shadow: 4px 3px 8px 1px #969696;
+	display: block;
+	margin: 0 auto;
+	text-align: center;
+}
+
+p {
+  margin-top: 0px ;
+  margin-bottom: 5px ;
+}
+
+#taskbarDiv	{
+    position: absolute;
+	left: 66.5%;
+	top: 270px;
+	max-width: 30%;
+	min-width: 30%;
+	max-height: 5%;
+	font-size: 13px;
+	font-family: Arial;
+	text-align: right;
+	z-index: 10;
+}
+
+.infoDiv {
+    position: absolute;
+	left: 66.5%;
+	top: 300px;
+	max-width: 27%;
+	min-width: 27%;
+	max-height: 61%;
+	background-color: #ffffff;
+	padding: 30px;
+	font-size: 13px;
+	box-shadow: 4px 3px 8px 1px #969696;
+  	-webkit-box-shadow: 4px 3px 8px 1px #969696;	
+	font-family: Arial;
+	overflow-y: scroll;
+	display: none;
+	z-index: 10;
+}
+
+#mapDiv	{
+    position: absolute;
+    z-index: 9;
+	top: 10px;
+	left: 70px;
+	width: 60%;
+	box-shadow: 4px 3px 8px 1px #969696;
+  	-webkit-box-shadow: 4px 3px 8px 1px #969696;
+}
+
+#barDiv	{
+    position: absolute;
+    z-index: 9;
+	left: 70px;
+    top: 800px;
+	width: 60%;
+	background-color:#ffffff;
+	box-shadow: 4px 3px 8px 1px #969696;
+  	-webkit-box-shadow: 4px 3px 8px 1px #969696;
+}
+
+body{
+	background-color:#b6d2f5;
+}
+
+.select_x {
+	min-width:500px; 
+	max-width:500px;
+} 
+
+.bar { 
+	fill: #162907; 
+}
+</style>

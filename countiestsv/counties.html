@@ -53,54 +53,69 @@ function UpdateBars() {
 
 svg2.selectAll('*').remove();
 
-// get the data
-d3.csv("sales.csv", function(data) {
+var query = new URLSearchParams(window.location.search);
+var stateFips = query.get("state");
+var cfda = query.get("cfda") || sessionStorage.getItem("cfdaStored");
 
-    if (sessionStorage.getItem("cfdaStored")){
-	
-	var cfda = sessionStorage.getItem("cfdaStored");
-	
-	}
-	
-//	else {
+if (!stateFips || !cfda) {
+  return;
+}
 
-//	var cfda = document.getElementById('ddlPrograms').value;
-	
-//	}
+d3.queue()
+  .defer(d3.csv, "../python_py/data_results/FIPS_State_Codes.csv")
+  .defer(d3.csv, "../python_py/data_results/cfda_spend_year_state.csv")
+  .await(function(error, stateCodes, data) {
+    if (error) {
+      console.error("Unable to load state spending data:", error);
+      return;
+    }
 
-    filterdata = data.filter(function(row) {
-        return String(row['Code']) === cfda ;
-    })
+    var stateCode = stateCodes.filter(function(row) {
+      return Number(row["FIPS Code"]) === Number(stateFips);
+    })[0];
 
-  // format the data
-//  data.forEach(function(d) {
-//    d.amount = +d.amount;
-//  });
+    if (!stateCode) {
+      return;
+    }
 
-  // Scale the range of the data in the domains
-  x.domain(["2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021"]);
-  y.domain([0, d3.max(filterdata, function(d) { return +d.amount; })*1.05]);
+    var filterdata = data.filter(function(row) {
+      return row.Code === cfda && row.State === stateCode.State;
+    }).map(function(row) {
+      return {
+        year: String(row.Year),
+        amount: Number(row.Amount)
+      };
+    }).filter(function(row) {
+      return Number.isFinite(row.amount);
+    }).sort(function(a, b) {
+      return Number(a.year) - Number(b.year);
+    });
 
-  // append the rectangles for the bar chart
-  svg2.selectAll(".bar")
+    if (!filterdata.length) {
+      return;
+    }
+
+    var years = filterdata.map(function(row) { return row.year; });
+    var maxAmount = d3.max(filterdata, function(row) { return row.amount; });
+    x.domain(years);
+    y.domain([0, maxAmount > 0 ? maxAmount * 1.05 : 1]);
+
+    svg2.selectAll(".bar")
       .data(filterdata)
-    .enter().append("rect")
-      .attr("class", "bar")
-      .attr("x", function(d) { return x(d.year); })
-      .attr("width", x.bandwidth())
-      .attr("y", function(d) { return y(d.amount); })
-      .attr("height", function(d) { return height2 - y(d.amount); });
+      .enter().append("rect")
+        .attr("class", "bar")
+        .attr("x", function(row) { return x(row.year); })
+        .attr("width", x.bandwidth())
+        .attr("y", function(row) { return y(row.amount); })
+        .attr("height", function(row) { return height2 - y(row.amount); });
 
-  // add the x Axis
-  svg2.append("g")
+    svg2.append("g")
       .attr("transform", "translate(0," + height2 + ")")
       .call(d3.axisBottom(x));
 
-  // add the y Axis
-  svg2.append("g")
+    svg2.append("g")
       .call(d3.axisLeft(y).ticks(5));
-
-});
+  });
 }
 </script>
 <script>

@@ -6,7 +6,7 @@ from pathlib import Path
 dataFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\cfda_spend_year_state.csv')
 
 f = open(dataFile, "w")
-f.write("Code,State,Year,Amount\n")
+f.write("Code,State,Amount,Year\n")
 f.close()
 
 f = open( "params.json" , "rb" )

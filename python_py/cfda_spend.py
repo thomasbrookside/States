@@ -3,13 +3,14 @@ import json
 
 from pathlib import Path
 
-dataFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\cfda_spend.csv')
+SCRIPT_DIR = Path(__file__).resolve().parent
+dataFile = SCRIPT_DIR / 'data_results' / 'cfda_spend.csv'
 
 f = open(dataFile, "w")
 f.write("Code,Amount\n")
 f.close()
 
-f = open( "params.json" , "rb" )
+f = open(SCRIPT_DIR / "params.json", "rb")
 jsonObject = json.load(f)
 f.close()
 param_startdate = (jsonObject["startdate"])

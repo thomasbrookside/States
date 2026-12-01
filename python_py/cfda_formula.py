@@ -7,9 +7,12 @@ from pandas import DataFrame
 
 from pathlib import Path
 
-csvFile = Path(r'C:\inetpub\wwwroot\assistance_listings\AssistanceListings_DataGov_PUBLIC_CURRENT.csv')
-holdFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\formula.txt')
-jsonFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\formula.js')
+SCRIPT_DIR = Path(__file__).resolve().parent
+ASSISTANCE_DIR = SCRIPT_DIR.parent / 'assistance_listings'
+DATA_DIR = SCRIPT_DIR / 'data_results'
+csvFile = ASSISTANCE_DIR / 'AssistanceListings_DataGov_PUBLIC_CURRENT.csv'
+holdFile = DATA_DIR / 'formula.txt'
+jsonFile = DATA_DIR / 'formula.js'
 
 # Import full dataframe
 df = pd.read_csv(csvFile, usecols=['Program Number','Formula and Matching Requirements (101)'], dtype={'Program Number': str,'Formula and Matching Requirements (101)': str})

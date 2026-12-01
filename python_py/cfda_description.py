@@ -23,9 +23,11 @@ def csv_to_json(csvFilePath, jsonFilePath):
 
 from pathlib import Path
 
-csvFile = Path(r'C:\inetpub\wwwroot\assistance_listings\AssistanceListings_DataGov_PUBLIC_CURRENT.csv')
-destFile = Path(r'C:\inetpub\wwwroot\assistance_listings\objectives.csv')
-jsonFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\cfda_description.js')
+SCRIPT_DIR = Path(__file__).resolve().parent
+ASSISTANCE_DIR = SCRIPT_DIR.parent / 'assistance_listings'
+csvFile = ASSISTANCE_DIR / 'AssistanceListings_DataGov_PUBLIC_CURRENT.csv'
+destFile = ASSISTANCE_DIR / 'objectives.csv'
+jsonFile = SCRIPT_DIR / 'data_results' / 'cfda_description.js'
 
 df = pd.read_csv(csvFile, usecols=['Program Number','Objectives (050)'], dtype={'Program Number': str,'Objectives (050)': str})
 

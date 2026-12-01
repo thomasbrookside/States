@@ -3,13 +3,15 @@ import json
 
 from pathlib import Path
 
-dataFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\cfda_spend_year.csv')
+SCRIPT_DIR = Path(__file__).resolve().parent
+DATA_DIR = SCRIPT_DIR / 'data_results'
+dataFile = DATA_DIR / 'cfda_spend_year.csv'
 
 f = open(dataFile, "w")
 f.write("Code,amount,year\n")
 f.close()
 
-f = open( "params.json" , "rb" )
+f = open(SCRIPT_DIR / "params.json", "rb")
 jsonObject = json.load(f)
 f.close()
 param_startdate = (jsonObject["startdate"])
@@ -23,6 +25,7 @@ last_year = int(param_today[0:4])
 first_year = int(param_startdate[0:4])
 
 year_list=list(range(first_year, last_year))
+skipped_missing_code = 0
 
 for i in year_list:
 
@@ -64,6 +67,9 @@ for i in year_list:
 
         for x in z:
           cf = x["code"]
+          if not cf:
+            skipped_missing_code += 1
+            continue
           am = str(x["amount"])
           br = ","
           nl = "\n"
@@ -78,4 +84,7 @@ for i in year_list:
             page += 1
         else:
             cont = False
+
+if skipped_missing_code:
+    print(f"Skipped {skipped_missing_code} USAspending results with no CFDA code.")
 

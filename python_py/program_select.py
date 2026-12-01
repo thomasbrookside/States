@@ -4,11 +4,15 @@ import pandas as pd
 
 from pathlib import Path
 
-programFile = Path(r'C:\inetpub\wwwroot\assistance_listings\t_program_meta.csv')
-subagencyFile = Path(r'C:\inetpub\wwwroot\assistance_listings\t_program_agencies_meta.csv')
-bridgeFile = Path(r'C:\inetpub\wwwroot\assistance_listings\t_parent_subagency_cfda.csv')
-spendFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\cfda_spend.csv')
-selectFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\cfda_select.js')
+SCRIPT_DIR = Path(__file__).resolve().parent
+ASSISTANCE_DIR = SCRIPT_DIR.parent / 'assistance_listings'
+DATA_DIR = SCRIPT_DIR / 'data_results'
+
+programFile = ASSISTANCE_DIR / 't_Program_Meta.csv'
+subagencyFile = ASSISTANCE_DIR / 't_Program_Agencies_Meta.csv'
+bridgeFile = ASSISTANCE_DIR / 't_Parent_Subagency_CFDA.csv'
+spendFile = DATA_DIR / 'cfda_spend.csv'
+selectFile = DATA_DIR / 'cfda_select.js'
 
 f = open(selectFile, "w")
 f.write("var cfda_select = \n")

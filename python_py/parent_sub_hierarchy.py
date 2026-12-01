@@ -4,14 +4,18 @@ import pandas as pd
 
 from pathlib import Path
 
-parentFile = Path(r'C:\inetpub\wwwroot\assistance_listings\t_parent_meta.csv')
-subagencyFile = Path(r'C:\inetpub\wwwroot\assistance_listings\t_subagency_meta.csv')
-programFile = Path(r'C:\inetpub\wwwroot\assistance_listings\t_program_agencies_meta.csv')
-destFile = Path(r'C:\inetpub\wwwroot\assistance_listings\t_parent_subagency_merge.csv')
-cfdaFile = Path(r'C:\inetpub\wwwroot\assistance_listings\t_parent_subagency_cfda.csv')
-spendFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\cfda_by_state_spend.csv')
-statesFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\FIPS_State_Codes.csv')
-codeFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\cfda_by_state_spend_merge.csv')
+SCRIPT_DIR = Path(__file__).resolve().parent
+DATA_DIR = SCRIPT_DIR / 'data_results'
+ASSISTANCE_DIR = SCRIPT_DIR.parent / 'assistance_listings'
+
+parentFile = ASSISTANCE_DIR / 't_Parent_Meta.csv'
+subagencyFile = ASSISTANCE_DIR / 't_Subagency_Meta.csv'
+programFile = ASSISTANCE_DIR / 't_Program_Agencies_Meta.csv'
+destFile = ASSISTANCE_DIR / 't_Parent_Subagency_Merge.csv'
+cfdaFile = ASSISTANCE_DIR / 't_Parent_Subagency_CFDA.csv'
+spendFile = DATA_DIR / 'cfda_by_state_spend.csv'
+statesFile = DATA_DIR / 'FIPS_State_Codes.csv'
+codeFile = DATA_DIR / 'cfda_by_state_spend_merge.csv'
 
 df1 = pd.read_csv(parentFile)
 df2 = pd.read_csv(subagencyFile)
@@ -29,13 +33,17 @@ df6.set_index('Federal Agency', inplace = True)
 
 df6.to_csv(cfdaFile)
 
-df7 = pd.read_csv(spendFile)
+df7 = pd.read_csv(spendFile, dtype={'Code': str})
+
+# CFDA codes are identifiers; keep them as text on both sides of the merge.
+df6['Code'] = df6['Code'].astype(str).str.strip()
+df7['Code'] = df7['Code'].astype(str).str.strip()
 
 df8 = pd.merge(df6, df7, on = 'Code')
 
-df9 = df8[df8['Amount'] >= 0] 
+df9 = df8[df8['Amount'] >= 0].copy()
 
-df9.rename(columns = {'State':'state', 'Amount': 'value', 'Parent Shortname': 'Shortname'}, inplace = True) 
+df9.rename(columns = {'State':'state', 'Amount': 'value', 'Parent Shortname': 'Shortname'}, inplace = True)
 
 df10 = pd.read_csv(statesFile, dtype={'FIPS Code': object})
 df10.rename(columns = {'State':'state', 'FIPS Code': 'FIPS_Code', 'State Name': 'state_name'}, inplace = True) 

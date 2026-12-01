@@ -1,2 +1,5 @@
 # Local Census API key
 /python_py/census_api_key.txt
+/python_py/data_results/.cfda_by_county_year_spend_checkpoint.csv
+/python_py/data_results/cfda_by_county_year_spend_errors.csv
+/python_py/data_results/.cfda_by_state_spend_checkpoint/

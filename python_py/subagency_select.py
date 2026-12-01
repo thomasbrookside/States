@@ -4,8 +4,9 @@ import pandas as pd
 
 from pathlib import Path
 
-subagencyFile = Path(r'C:\inetpub\wwwroot\assistance_listings\t_subagency_meta.csv')
-selectFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\subagency_select.js')
+SCRIPT_DIR = Path(__file__).resolve().parent
+subagencyFile = SCRIPT_DIR.parent / 'assistance_listings' / 't_Subagency_Meta.csv'
+selectFile = SCRIPT_DIR / 'data_results' / 'subagency_select.js'
 
 f = open(selectFile, "w")
 f.write("var subagency_select = \n")

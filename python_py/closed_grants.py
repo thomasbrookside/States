@@ -22,9 +22,12 @@ def csv_to_json(csvFilePath, jsonFilePath):
         jsonf.write(jsonString)
 
 from pathlib import Path
-spendFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\cfda_spend.csv')
-destFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\closed_grants.csv')
-jsonFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\closed_grants.js')
+SCRIPT_DIR = Path(__file__).resolve().parent
+DATA_DIR = SCRIPT_DIR / 'data_results'
+grantsFile = SCRIPT_DIR.parent / 'grants_xml' / 'grants.xml'
+spendFile = DATA_DIR / 'cfda_spend.csv'
+destFile = DATA_DIR / 'closed_grants.csv'
+jsonFile = DATA_DIR / 'closed_grants.js'
 
 f = open(destFile, "w")
 f.write("OpportunityType,OpportunityID,OpportunityNumber,Code,OpportunityTitle,PostDate,CloseDate\n")
@@ -45,7 +48,7 @@ param_year = int(param_today[:4])
 param_month = int(param_today[5:7])
 param_day = int(param_today[-2:])
 
-with open('C:\inetpub\wwwroot\grants_xml\grants.xml') as fd:
+with open(grantsFile) as fd:
     doc = xmltodict.parse(fd.read())
     for OpportunitySynopsisDetail_1_0 in doc['Grants']['OpportunitySynopsisDetail_1_0']:
         try:

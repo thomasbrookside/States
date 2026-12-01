@@ -15,15 +15,66 @@
 
 </style>
 <link rel="stylesheet" href="spending_style.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script src="https://d3js.org/d3.v4.min.js"></script>
 <script src="https://d3js.org/d3-scale-chromatic.v1.min.js"></script>
 <script src="https://d3js.org/topojson.v2.min.js"></script>
+<script src="../js_data/cfda_select.js"></script>
+<script src="../js_data/agency_select.js"></script>
+<script src="../js_data/subagency_select.js"></script>
+<script src="../js_data/current_grants.js"></script>
+<script src="../js_data/closed_grants.js"></script>
+<script src="../js_data/cfda_description.js"></script>
+<script src="../js_data/eligibility.js"></script>
+<script src="../js_data/formula.js"></script>
+<script>
+var countyQuery = new URLSearchParams(window.location.search);
+var countyStateFips = countyQuery.get("state");
+var countyCfda = countyQuery.get("cfda") || sessionStorage.getItem("cfdaStored");
+
+if (countyCfda) {
+  var countyProgram = cfda_select.filter(function(program) {
+    return program.Code === countyCfda;
+  })[0];
+
+  if (countyProgram) {
+    sessionStorage.setItem("agencyStored", countyProgram["Parent Shortname"]);
+    sessionStorage.setItem("subagencyStored", String(countyProgram.Subkey));
+    sessionStorage.setItem("cfdaStored", countyProgram.Code);
+  }
+}
+</script>
+<script src="../js_code/dropdown_pop.js"></script>
+<script src="../js_code/infodiv.js"></script>
 </head>
 <body>
 <div id="mapDiv">
 </div>
 <div id="barDiv">
 </div>
+<div id="selectDiv">
+  <select id="ddlAgencies" class="select_x" onchange="UpdateSubagencyList(); UpdateStorage(); UpdateBars(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
+    <option value="00.000" selected>Please Select an Agency</option>
+  </select><br><br>
+  <select id="ddlSubagencies" class="select_x" onchange="UpdateProgramList(); UpdateStorage(); UpdateBars(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
+    <option value="00.000" selected></option>
+  </select><br><br>
+  <select id="ddlPrograms" class="select_x" onchange="UpdateStorage(); UpdateBars(); UpdateMapProgram(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
+    <option value="00.001" selected></option>
+  </select>
+</div>
+<div id="taskbarDiv">
+  <input type="button" id="deschideshow" value="Description">
+  <input type="button" id="currenthideshow" value="Current Opps">
+  <input type="button" id="historyhideshow" value="Opp History">
+  <input type="button" id="elighideshow" value="Eligibility">
+  <input type="button" id="formulahideshow" value="Formula">
+</div>
+<div class="infoDiv" id="currentDiv"></div>
+<div class="infoDiv" id="descDiv"></div>
+<div class="infoDiv" id="historyDiv"></div>
+<div class="infoDiv" id="eligDiv"></div>
+<div class="infoDiv" id="formulaDiv"></div>
 <script>
 	// set the dimensions and margins of the graph
 var margin2 = {top: 20, right: 20, bottom: 30, left: 80},
@@ -53,9 +104,8 @@ function UpdateBars() {
 
 svg2.selectAll('*').remove();
 
-var query = new URLSearchParams(window.location.search);
-var stateFips = query.get("state");
-var cfda = query.get("cfda") || sessionStorage.getItem("cfdaStored");
+var stateFips = countyStateFips;
+var cfda = countyCfda;
 
 if (!stateFips || !cfda) {
   return;
@@ -119,6 +169,51 @@ d3.queue()
 }
 </script>
 <script>
+function UpdateMapProgram() {
+  var selectedProgram = document.getElementById("ddlPrograms").value;
+  var currentQuery = new URLSearchParams(window.location.search);
+
+  if (!countyStateFips || !selectedProgram || selectedProgram === currentQuery.get("cfda")) {
+    return;
+  }
+
+  currentQuery.set("state", countyStateFips);
+  currentQuery.set("cfda", selectedProgram);
+  window.location.assign(window.location.pathname + "?" + currentQuery.toString());
+}
+
+window.addEventListener("load", UpdateCurrentGrants, false);
+window.addEventListener("load", UpdateHistoryGrants, false);
+window.addEventListener("load", UpdateObjectives, false);
+window.addEventListener("load", UpdateEligibility, false);
+window.addEventListener("load", UpdateFormula, false);
+
+jQuery(document).ready(function() {
+  var panelButtons = [
+    ["deschideshow", "descDiv"],
+    ["currenthideshow", "currentDiv"],
+    ["historyhideshow", "historyDiv"],
+    ["elighideshow", "eligDiv"],
+    ["formulahideshow", "formulaDiv"]
+  ];
+
+  panelButtons.forEach(function(item) {
+    jQuery("#" + item[0]).on("click", function() {
+      var target = document.getElementById(item[1]);
+      var shouldShow = window.getComputedStyle(target).display === "none";
+
+      document.querySelectorAll(".infoDiv").forEach(function(panel) {
+        panel.style.display = "none";
+      });
+
+      if (shouldShow) {
+        target.style.display = "block";
+      }
+    });
+  });
+});
+</script>
+<script>
 var formatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
@@ -148,10 +243,7 @@ var minVal = 0;
 var maxVal = 5000000;
 var valgap = (maxVal - minVal) / 9;
 
-var queryDict = {};
-location.search.substr(1).split("&").forEach(function(item) {queryDict[item.split("=")[0]] = item.split("=")[1]})
-
-var cfdapick = queryDict.cfda;
+var cfdapick = countyCfda;
 
 var color = d3.scaleThreshold()
     .domain([minVal,(minVal + valgap),(minVal + valgap*2),(minVal + valgap*3),(minVal + valgap*4),(minVal + valgap*6),(minVal + valgap*7),(minVal + valgap*8),(minVal + valgap*9),maxVal])
@@ -167,8 +259,7 @@ d3.queue()
 function ready(error, us) {
   if (error) throw error;
   
-  var url = window.location.href
-  var selection = /state=([^&]+)/.exec(url)[1]; 
+  var selection = countyStateFips;
   
   var states = topojson.feature(us, us.objects.states),
 	  state = states.features.filter(function(d) { return d.id === selection; })[0];

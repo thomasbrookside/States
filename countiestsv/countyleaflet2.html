@@ -25,27 +25,6 @@
       -webkit-box-shadow: 4px 3px 8px 1px #969696;
     }
 
-    #chartHeading {
-      position: absolute;
-      z-index: 9;
-      left: 4%;
-      top: 77%;
-      width: 60%;
-      color: #162907;
-    }
-
-    #chartTitle {
-      margin: 0;
-      font-size: 17px;
-      line-height: 1.2;
-    }
-
-    #chartSubtitle {
-      margin: 2px 0 0;
-      color: #555;
-      font-size: 11px;
-    }
-
     #chartStatus {
       position: absolute;
       z-index: 10;
@@ -61,24 +40,11 @@
       display: none;
     }
 
-    .chart-bar {
-      fill: #162907;
-    }
-
-    .chart-axis path,
-    .chart-axis line {
-      stroke: #777;
-      shape-rendering: crispEdges;
-    }
   </style>
 </head>
 <body>
   <main>
     <div id="map" aria-label="Selected county map"></div>
-    <div id="chartHeading">
-      <h1 id="chartTitle">Annual county spending</h1>
-      <p id="chartSubtitle">Calendar-year obligations from 2014 through the current year. The current year is partial.</p>
-    </div>
     <p id="chartStatus" role="status" aria-live="polite">Loading county spending…</p>
     <div id="barDiv" aria-label="Annual county spending chart"></div>
   </main>
@@ -94,10 +60,6 @@
     var selectedCounty = geojson[0].features.filter(function(feature) {
       return feature.properties.STATE === stateFips && feature.properties.COUNTY === countyFips;
     })[0];
-
-    var countyLabel = selectedCounty ? selectedCounty.properties.NAME + " County" : "Selected county";
-    document.getElementById("chartTitle").textContent =
-      "Annual spending in " + countyLabel + (cfda ? " · CFDA " + cfda : "");
 
     var map = L.map("map", {
       center: [39.5, -98.35],
@@ -165,13 +127,10 @@
       var x = d3.scaleBand()
         .domain(rows.map(function(row) { return row.year; }))
         .range([0, width])
-        .padding(0.25);
-      var minimum = Math.min(0, d3.min(rows, function(row) { return row.amount; }) || 0);
-      var maximum = Math.max(0, d3.max(rows, function(row) { return row.amount; }) || 0);
-      var moneyFormat = d3.formatPrefix("$,.0", Math.max(Math.abs(minimum), Math.abs(maximum), 1));
+        .padding(0.3);
+      var maximum = d3.max(rows, function(row) { return row.amount; });
       var y = d3.scaleLinear()
-        .domain([minimum, maximum > 0 ? maximum * 1.05 : 1])
-        .nice()
+        .domain([0, maximum > 0 ? maximum * 1.05 : 1])
         .range([height, 0]);
       var svg = d3.select(container)
         .append("svg")
@@ -182,40 +141,22 @@
         .attr("aria-label", "Annual federal spending by calendar year");
       var chart = svg.append("g")
         .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
-      var zeroY = y(0);
-
-      chart.selectAll(".chart-bar")
+      chart.selectAll(".bar")
         .data(rows)
         .enter()
         .append("rect")
-        .attr("class", "chart-bar")
+        .attr("class", "bar")
         .attr("x", function(row) { return x(row.year); })
         .attr("width", x.bandwidth())
-        .attr("y", function(row) { return row.amount < 0 ? zeroY : y(row.amount); })
-        .attr("height", function(row) { return Math.abs(y(row.amount) - zeroY); })
-        .append("title")
-        .text(function(row) {
-          return row.year + ": " + d3.format("$,.2f")(row.amount);
-        });
+        .attr("y", function(row) { return y(row.amount); })
+        .attr("height", function(row) { return height - y(row.amount); });
 
       chart.append("g")
-        .attr("class", "chart-axis")
         .attr("transform", "translate(0," + height + ")")
-        .call(d3.axisBottom(x).tickValues(rows.map(function(row, index) {
-          return index % Math.ceil(rows.length / 8) === 0 || index === rows.length - 1 ? row.year : null;
-        }).filter(Boolean)));
+        .call(d3.axisBottom(x));
 
       chart.append("g")
-        .attr("class", "chart-axis")
-        .call(d3.axisLeft(y).ticks(5).tickFormat(moneyFormat));
-
-      chart.append("text")
-        .attr("transform", "rotate(-90)")
-        .attr("x", -height / 2)
-        .attr("y", -58)
-        .attr("text-anchor", "middle")
-        .attr("fill", "#444")
-        .text("Obligations");
+        .call(d3.axisLeft(y).ticks(5));
     }
 
     function loadCountyChart() {
@@ -238,10 +179,6 @@
           setChartStatus("The state code in this page URL was not found.", true);
           return;
         }
-        document.getElementById("chartTitle").textContent =
-          "Annual spending in " + countyLabel + ", " + state["State Name"] +
-          (cfda ? " · CFDA " + cfda : "");
-
         var endDate = new Date();
         var endDateText = [
           endDate.getFullYear(),

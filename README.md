@@ -12,6 +12,8 @@ The refreshed website catalog is built from the normalized `assistance_listings/
 
 The updated website data is in `js_data/`; `statesdata.csv` and `countiestsv/countiesdata.csv` are the map data. Existing formula records remain in `js_data/formula.js`; new programs without those structured records are in `js_data/formula_narrative.js`. The Access database file is a separate legacy copy and was not updated; the refreshed CSV tables are the inputs for the website pipeline. Pre-refresh files are backed up under `assistance_refresh_staging/rollback_2026-12-03/`.
 
+The agency dropdown displays `AmeriCorps` under the preserved `CNCS` key and `Veterans Administration` under `VA`. The direct VA subagency label is also standardized to `Veterans Administration`; its program links remain on the same subagency key. Some Defense program titles and descriptions use “Department of War,” while the source agency fields still identify those programs as `DEPT OF DEFENSE` under `DOD`.
+
 `python_py/cfda_description.py` and `python_py/cfda_eligibility.py` export the maintained CSV objects to `python_py/data_results/` without rebuilding or overwriting their curated source CSVs. Review generated files before promoting them to `js_data/`.
 
 ## State map data refresh

@@ -3,7 +3,7 @@ DOD,ACC-APG,223
 HHS,Administration for Children and Families,135
 HHS,Administration for Community Living,136
 DOD,Advanced Research Projects Agency,19
-HHS,ADVANCED RESEARCH PROJECTS AGENCY FOR HEALTH (ARPA-H),231
+HHS,Advanced Research Projects Agency for Health (ARPA-H),231
 HHS,Agency for Healthcare Research and Quality,137
 USAID,Agency for International Development,187
 USDA,Agricultural Marketing Service,188
@@ -16,18 +16,18 @@ HUD,Assistant Secretary for Housing,155
 HUD,Assistant Secretary for Policy Development and Research,153
 HUD,Assistant Secretary for Public and Indian Housing,154
 DOS,Bureau of African Affairs,76
-DOS,BUREAU OF ARMS CONTROL AND NONPROLIFERATION,229
+DOS,Bureau of Arms Control and Nonproliferation,229
 DOS,Bureau of Conflict and Stabilization Operations,77
 DOS,Bureau of Counterterrorism,78
 DOS,Bureau of Democracy,79
 DOS,Bureau of Diplomatic Security,80
-DOS,BUREAU OF DISASTER AND HUMANITARIAN RESPONSE,227
+DOS,Bureau of Disaster and Humanitarian Response,227
 DOS,Bureau of East Asian and Pacific Affairs,81
 DOS,Bureau of Economic and Business Affairs,82
 DOS,Bureau of Educational and Cultural Affairs,83
 DOS,Bureau of Energy Resouces,84
 DOS,Bureau of European and Eurasian Affairs,85
-DOS,BUREAU OF GLOBAL HEALTH SECURITY AND DIPLOMACY,228
+DOS,Bureau of Global Health Security and Diplomacy,228
 DOI,Bureau of Indian Affairs,41
 DOS,Bureau of Intelligence and Research,86
 DOS,Bureau of International Information Programs,87
@@ -52,15 +52,15 @@ TREAS,Community Development Financial Institutions,182
 DOJ,Community-Oriented Policing Service,55
 CPSC,Consumer Product Safety Commission,3
 CNCS,Corporation for National and Community Service,2
-CNCS,CORPORATION FOR NATIONAL AND COMMUNITY SERVICE,234
+CNCS,Corporation for National and Community Service,234
 DHS,Countering Weapons of Mass Destruction,5
 DHS,Cybersecurity and Infrastructure Security Agency,6
 DOD,Defense Health Agency,20
-DOD,DEFENSE HUMAN RESOURCES ACTIVITY,222
+DOD,Defense Human Resources Activity,222
 DOD,Defense Intelligence Agency,21
 DOD,Defense Logistics Agency,22
 DOD,Defense POW/MIA Accounting Agency,23
-DOD,DEFENSE SECURITY COOPERATION AGENCY (DSCA),218
+DOD,Defense Security Cooperation Agency (DSCA),218
 DOD,Defense Threat Reduction Agency,24
 DRA,Delta Regional Authority,116
 DC,Denali Commission,4
@@ -78,7 +78,7 @@ DOD,Department of the Army,29
 DOI,Department of the Interior,49
 DOD,Department of the Navy,30
 TREAS,Department of the Treasury,185
-VA,Department of Veterans Affairs,210
+VA,Veterans Administration,210
 DOI,Departmental Offices,46
 TREAS,Departmental Offices,183
 DOC,Economic Development Administration,12
@@ -101,9 +101,9 @@ USDA,Food Safety and Inspection Service,194
 USDA,Foreign Agricultural Service,195
 USDA,Forest Service,196
 GCRC,Gulf Coast Ecosystem Restoration Council,169
-HHS,HEALTH AND HUMAN SERVICES,232
+HHS,Health and Human Services,232
 HHS,Health Resources and Services Administration,143
-USDA,IMMEDIATE OFFICE OF THE SECRETARY OF AGRICULTURE,212
+USDA,Immediate Office of the Secretary of Agriculture,212
 HHS,Indian Health Service,145
 IMLS,Institute for Museum and Library Services,159
 IMLS,Institute for Museum and Library Services,170
@@ -136,15 +136,15 @@ DOI,National Park Service,50
 NSF,National Science Foundation,175
 DOD,National Security Agency,33
 DOC,National Telecommunications and Information Administration,17
-DOI,NATIVE HAWAIIAN RELATIONS (00023),224
+DOI,Native Hawaiian Relations (00023),224
 USDA,Natural Resources Conservation Service,199
-DOI,NATURAL RESOURCES REVENUE (00024),226
+DOI,Natural Resources Revenue (00024),226
 DOD,NAVSEA HQ,219
 NRC,Nuclear Regulatory Commission,174
 DOL,Occupational Safety and Health Administration,71
 ED,"Office of Career, Technical and Adult Education",120
 DOL,Office of Disability Employment Policy,72
-HHS,OFFICE OF DISEASE PREVENTION AND HEALTH PROMOTION,233
+HHS,Office of Disease Prevention and Health Promotion,233
 DOD,Office of Economic Adjustment,34
 ED,Office of Elementary and Secondary Education,121
 ED,Office of Federal Student Aid,122
@@ -152,10 +152,10 @@ DOS,Office of Global Women's Issues,104
 ED,Office of Innovation and Improvement,126
 DOJ,Office of Justice Programs,61
 HUD,Office of Lead Hazard Control and Healthy Homes,157
-DOD,OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION,216
+DOD,Office of Local Defense Community Cooperation,216
 USDA,Office of Partnerships and Public Engagement,204
 ED,Office of Postsecondary Education,124
-DOD,OFFICE OF SECRETARY OF DEF POLICY,217
+DOD,Office of Secretary of Defense Policy,217
 ED,Office of Special Education and Rehabilitative Services,125
 DOI,Office of Surface Mining,51
 DOD,Office of the Assistant Secretary - Strategy and Requirements,35
@@ -189,12 +189,12 @@ SBA,Small Business Administration,180
 SSA,Social Security Administration,181
 DOD,SPAWAR,221
 HHS,Substance Abuse and Mental Health Services Administration,150
-USDA,U.S. CODEX OFFICE,214
-DHS,U.S. SECRET SERVICE,235
+USDA,U.S. Codex Office,214
+DHS,U.S. Secret Service,235
 DOD,Uniformed Services University of the Health Sciences,38
 BBG,United States Agency for Global Media,1
 USIP,United States Institute of Peace,206
-DFC,UNITED STATES INTERNATIONAL DEVELOPMENT FINANCE CORPORATION,230
+DFC,United States International Development Finance Corporation,230
 DOD,US Army Corps of Engineers,37
 DOC,US Census Bureau,18
 DHS,US Citizenship and Immigration Services,9
@@ -203,11 +203,11 @@ DOI,US Fish and Wildlife Service,53
 DOI,US Geological Survey,54
 DHS,US Immigration and Customs Enforcement,11
 DOS,US Permanent Mission to the Organization of American States,106
-DOI,US WILDLAND FIRE CONTRACTING ACTIVITY,225
+DOI,U.S. Wildland Fire Contracting Activity,225
 USDA,USDA,213
 VA,VA Health Administration Center,209
 VA,Veterans Benefits Administration,211
 DOL,Veterans Employment and Training Services,75
-DOD,WASHINGTON HEADQUARTERS SERVICES (WHS),215
+DOD,Washington Headquarters Services (WHS),215
 DOS,Weapons Removal and Abatement,102
 DOL,Women's Bureau,66

@@ -1,16 +1,16 @@
 var agency_select =
 [
   {
+    "Shortname": "CNCS",
+    "Parent": "AmeriCorps"
+  },
+  {
     "Shortname": "ARC",
     "Parent": "Appalachian Regional Commission"
   },
   {
     "Shortname": "CPSC",
     "Parent": "Consumer Product Safety Commission"
-  },
-  {
-    "Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service"
   },
   {
     "Shortname": "DRA",

@@ -1,4 +1,4 @@
-var cfda_select = 
+var cfda_select =
 [
   {
     "Code": "10.001",
@@ -63,7 +63,7 @@ var cfda_select =
     "Federal Agency_y": "IMMEDIATE OFFICE OF THE SECRETARY OF AGRICULTURE, AGRICULTURE, DEPARTMENT OF",
     "Parent Shortname": "USDA",
     "Parent": "Department of Agriculture",
-    "SubAgency": "IMMEDIATE OFFICE OF THE SECRETARY OF AGRICULTURE",
+    "SubAgency": "Immediate Office of the Secretary of Agriculture",
     "Subkey": "212"
   },
   {
@@ -74,7 +74,7 @@ var cfda_select =
     "Federal Agency_y": "IMMEDIATE OFFICE OF THE SECRETARY OF AGRICULTURE, AGRICULTURE, DEPARTMENT OF",
     "Parent Shortname": "USDA",
     "Parent": "Department of Agriculture",
-    "SubAgency": "IMMEDIATE OFFICE OF THE SECRETARY OF AGRICULTURE",
+    "SubAgency": "Immediate Office of the Secretary of Agriculture",
     "Subkey": "212"
   },
   {
@@ -85,7 +85,7 @@ var cfda_select =
     "Federal Agency_y": "IMMEDIATE OFFICE OF THE SECRETARY OF AGRICULTURE, AGRICULTURE, DEPARTMENT OF",
     "Parent Shortname": "USDA",
     "Parent": "Department of Agriculture",
-    "SubAgency": "IMMEDIATE OFFICE OF THE SECRETARY OF AGRICULTURE",
+    "SubAgency": "Immediate Office of the Secretary of Agriculture",
     "Subkey": "212"
   },
   {
@@ -4221,7 +4221,7 @@ var cfda_select =
     "Federal Agency_y": "U.S. CODEX OFFICE, AGRICULTURE, DEPARTMENT OF",
     "Parent Shortname": "USDA",
     "Parent": "Department of Agriculture",
-    "SubAgency": "U.S. CODEX OFFICE",
+    "SubAgency": "U.S. Codex Office",
     "Subkey": "214"
   },
   {
@@ -4347,7 +4347,7 @@ var cfda_select =
   },
   {
     "Code": "11.024",
-    "Title": "BUILD TO SCALE",
+    "Title": "Build to Scale",
     "Amount": "89596152.67",
     "Federal Agency_x": "ECONOMIC DEVELOPMENT ADMINISTRATION, COMMERCE, DEPARTMENT OF",
     "Federal Agency_y": "ECONOMIC DEVELOPMENT ADMINISTRATION, COMMERCE, DEPARTMENT OF",
@@ -5365,7 +5365,7 @@ var cfda_select =
     "Federal Agency_y": "WASHINGTON HEADQUARTERS SERVICES (WHS), DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "WASHINGTON HEADQUARTERS SERVICES (WHS)",
+    "SubAgency": "Washington Headquarters Services (WHS)",
     "Subkey": "215"
   },
   {
@@ -5387,7 +5387,7 @@ var cfda_select =
     "Federal Agency_y": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION",
+    "SubAgency": "Office of Local Defense Community Cooperation",
     "Subkey": "216"
   },
   {
@@ -5497,7 +5497,7 @@ var cfda_select =
     "Federal Agency_y": "WASHINGTON HEADQUARTERS SERVICES (WHS), DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "WASHINGTON HEADQUARTERS SERVICES (WHS)",
+    "SubAgency": "Washington Headquarters Services (WHS)",
     "Subkey": "215"
   },
   {
@@ -5508,7 +5508,7 @@ var cfda_select =
     "Federal Agency_y": "WASHINGTON HEADQUARTERS SERVICES (WHS), DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "WASHINGTON HEADQUARTERS SERVICES (WHS)",
+    "SubAgency": "Washington Headquarters Services (WHS)",
     "Subkey": "215"
   },
   {
@@ -5519,7 +5519,7 @@ var cfda_select =
     "Federal Agency_y": "OFFICE OF SECRETARY OF DEF POLICY, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "OFFICE OF SECRETARY OF DEF POLICY",
+    "SubAgency": "Office of Secretary of Defense Policy",
     "Subkey": "217"
   },
   {
@@ -5530,7 +5530,7 @@ var cfda_select =
     "Federal Agency_y": "WASHINGTON HEADQUARTERS SERVICES (WHS), DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "WASHINGTON HEADQUARTERS SERVICES (WHS)",
+    "SubAgency": "Washington Headquarters Services (WHS)",
     "Subkey": "215"
   },
   {
@@ -5574,7 +5574,7 @@ var cfda_select =
     "Federal Agency_y": "DEFENSE SECURITY COOPERATION AGENCY (DSCA), DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "DEFENSE SECURITY COOPERATION AGENCY (DSCA)",
+    "SubAgency": "Defense Security Cooperation Agency (DSCA)",
     "Subkey": "218"
   },
   {
@@ -5585,7 +5585,7 @@ var cfda_select =
     "Federal Agency_y": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION",
+    "SubAgency": "Office of Local Defense Community Cooperation",
     "Subkey": "216"
   },
   {
@@ -5596,7 +5596,7 @@ var cfda_select =
     "Federal Agency_y": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION",
+    "SubAgency": "Office of Local Defense Community Cooperation",
     "Subkey": "216"
   },
   {
@@ -5629,7 +5629,7 @@ var cfda_select =
     "Federal Agency_y": "WASHINGTON HEADQUARTERS SERVICES (WHS), DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "WASHINGTON HEADQUARTERS SERVICES (WHS)",
+    "SubAgency": "Washington Headquarters Services (WHS)",
     "Subkey": "215"
   },
   {
@@ -5640,7 +5640,7 @@ var cfda_select =
     "Federal Agency_y": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION",
+    "SubAgency": "Office of Local Defense Community Cooperation",
     "Subkey": "216"
   },
   {
@@ -5761,7 +5761,7 @@ var cfda_select =
     "Federal Agency_y": "WASHINGTON HEADQUARTERS SERVICES (WHS), DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "WASHINGTON HEADQUARTERS SERVICES (WHS)",
+    "SubAgency": "Washington Headquarters Services (WHS)",
     "Subkey": "215"
   },
   {
@@ -5915,7 +5915,7 @@ var cfda_select =
     "Federal Agency_y": "DEFENSE HUMAN RESOURCES ACTIVITY, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "DEFENSE HUMAN RESOURCES ACTIVITY",
+    "SubAgency": "Defense Human Resources Activity",
     "Subkey": "222"
   },
   {
@@ -6102,7 +6102,7 @@ var cfda_select =
     "Federal Agency_y": "DEFENSE HUMAN RESOURCES ACTIVITY, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "DEFENSE HUMAN RESOURCES ACTIVITY",
+    "SubAgency": "Defense Human Resources Activity",
     "Subkey": "222"
   },
   {
@@ -6124,7 +6124,7 @@ var cfda_select =
     "Federal Agency_y": "DEFENSE HUMAN RESOURCES ACTIVITY, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "DEFENSE HUMAN RESOURCES ACTIVITY",
+    "SubAgency": "Defense Human Resources Activity",
     "Subkey": "222"
   },
   {
@@ -6146,7 +6146,7 @@ var cfda_select =
     "Federal Agency_y": "DEFENSE HUMAN RESOURCES ACTIVITY, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "DEFENSE HUMAN RESOURCES ACTIVITY",
+    "SubAgency": "Defense Human Resources Activity",
     "Subkey": "222"
   },
   {
@@ -6234,7 +6234,7 @@ var cfda_select =
     "Federal Agency_y": "DEFENSE HUMAN RESOURCES ACTIVITY, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "DEFENSE HUMAN RESOURCES ACTIVITY",
+    "SubAgency": "Defense Human Resources Activity",
     "Subkey": "222"
   },
   {
@@ -6278,7 +6278,7 @@ var cfda_select =
     "Federal Agency_y": "WASHINGTON HEADQUARTERS SERVICES (WHS), DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "WASHINGTON HEADQUARTERS SERVICES (WHS)",
+    "SubAgency": "Washington Headquarters Services (WHS)",
     "Subkey": "215"
   },
   {
@@ -6300,7 +6300,7 @@ var cfda_select =
     "Federal Agency_y": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION",
+    "SubAgency": "Office of Local Defense Community Cooperation",
     "Subkey": "216"
   },
   {
@@ -6333,7 +6333,7 @@ var cfda_select =
     "Federal Agency_y": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION",
+    "SubAgency": "Office of Local Defense Community Cooperation",
     "Subkey": "216"
   },
   {
@@ -6355,7 +6355,7 @@ var cfda_select =
     "Federal Agency_y": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION",
+    "SubAgency": "Office of Local Defense Community Cooperation",
     "Subkey": "216"
   },
   {
@@ -6388,7 +6388,7 @@ var cfda_select =
     "Federal Agency_y": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION",
+    "SubAgency": "Office of Local Defense Community Cooperation",
     "Subkey": "216"
   },
   {
@@ -6421,7 +6421,7 @@ var cfda_select =
     "Federal Agency_y": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION",
+    "SubAgency": "Office of Local Defense Community Cooperation",
     "Subkey": "216"
   },
   {
@@ -6443,7 +6443,7 @@ var cfda_select =
     "Federal Agency_y": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION",
+    "SubAgency": "Office of Local Defense Community Cooperation",
     "Subkey": "216"
   },
   {
@@ -6476,7 +6476,7 @@ var cfda_select =
     "Federal Agency_y": "WASHINGTON HEADQUARTERS SERVICES (WHS), DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "WASHINGTON HEADQUARTERS SERVICES (WHS)",
+    "SubAgency": "Washington Headquarters Services (WHS)",
     "Subkey": "215"
   },
   {
@@ -6509,7 +6509,7 @@ var cfda_select =
     "Federal Agency_y": "OFFICE OF SECRETARY OF DEF POLICY, DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "OFFICE OF SECRETARY OF DEF POLICY",
+    "SubAgency": "Office of Secretary of Defense Policy",
     "Subkey": "217"
   },
   {
@@ -6652,7 +6652,7 @@ var cfda_select =
     "Federal Agency_y": "WASHINGTON HEADQUARTERS SERVICES (WHS), DEPT OF DEFENSE",
     "Parent Shortname": "DOD",
     "Parent": "Department of Defense",
-    "SubAgency": "WASHINGTON HEADQUARTERS SERVICES (WHS)",
+    "SubAgency": "Washington Headquarters Services (WHS)",
     "Subkey": "215"
   },
   {
@@ -8115,7 +8115,7 @@ var cfda_select =
     "Federal Agency_y": "NATIVE HAWAIIAN RELATIONS (00023), INTERIOR, DEPARTMENT OF THE",
     "Parent Shortname": "DOI",
     "Parent": "Department of the Interior",
-    "SubAgency": "NATIVE HAWAIIAN RELATIONS (00023)",
+    "SubAgency": "Native Hawaiian Relations (00023)",
     "Subkey": "224"
   },
   {
@@ -8258,7 +8258,7 @@ var cfda_select =
     "Federal Agency_y": "US WILDLAND FIRE CONTRACTING ACTIVITY, INTERIOR, DEPARTMENT OF THE",
     "Parent Shortname": "DOI",
     "Parent": "Department of the Interior",
-    "SubAgency": "US WILDLAND FIRE CONTRACTING ACTIVITY",
+    "SubAgency": "U.S. Wildland Fire Contracting Activity",
     "Subkey": "225"
   },
   {
@@ -8269,7 +8269,7 @@ var cfda_select =
     "Federal Agency_y": "NATIVE HAWAIIAN RELATIONS (00023), INTERIOR, DEPARTMENT OF THE",
     "Parent Shortname": "DOI",
     "Parent": "Department of the Interior",
-    "SubAgency": "NATIVE HAWAIIAN RELATIONS (00023)",
+    "SubAgency": "Native Hawaiian Relations (00023)",
     "Subkey": "224"
   },
   {
@@ -8951,7 +8951,7 @@ var cfda_select =
     "Federal Agency_y": "NATURAL RESOURCES REVENUE (00024), INTERIOR, DEPARTMENT OF THE",
     "Parent Shortname": "DOI",
     "Parent": "Department of the Interior",
-    "SubAgency": "NATURAL RESOURCES REVENUE (00024)",
+    "SubAgency": "Natural Resources Revenue (00024)",
     "Subkey": "226"
   },
   {
@@ -13252,7 +13252,7 @@ var cfda_select =
     "Federal Agency_y": "BUREAU OF DISASTER AND HUMANITARIAN RESPONSE, STATE, DEPARTMENT OF",
     "Parent Shortname": "DOS",
     "Parent": "Department of State",
-    "SubAgency": "BUREAU OF DISASTER AND HUMANITARIAN RESPONSE",
+    "SubAgency": "Bureau of Disaster and Humanitarian Response",
     "Subkey": "227"
   },
   {
@@ -13263,7 +13263,7 @@ var cfda_select =
     "Federal Agency_y": "BUREAU OF GLOBAL HEALTH SECURITY AND DIPLOMACY, STATE, DEPARTMENT OF",
     "Parent Shortname": "DOS",
     "Parent": "Department of State",
-    "SubAgency": "BUREAU OF GLOBAL HEALTH SECURITY AND DIPLOMACY",
+    "SubAgency": "Bureau of Global Health Security and Diplomacy",
     "Subkey": "228"
   },
   {
@@ -13439,7 +13439,7 @@ var cfda_select =
     "Federal Agency_y": "BUREAU OF ARMS CONTROL AND NONPROLIFERATION, STATE, DEPARTMENT OF",
     "Parent Shortname": "DOS",
     "Parent": "Department of State",
-    "SubAgency": "BUREAU OF ARMS CONTROL AND NONPROLIFERATION",
+    "SubAgency": "Bureau of Arms Control and Nonproliferation",
     "Subkey": "229"
   },
   {
@@ -15765,7 +15765,7 @@ var cfda_select =
   },
   {
     "Code": "20.949",
-    "Title": "RESEARCH INITIATIVE ON THE USE OF STEEL SLAG IN CONCRETE AND CEMENT",
+    "Title": "Research Initiative on the Use of Steel Slag in Concrete and Cement",
     "Amount": "5000000",
     "Federal Agency_x": "OFFICE OF THE SECRETARY, TRANSPORTATION, DEPARTMENT OF",
     "Federal Agency_y": "OFFICE OF THE SECRETARY, TRANSPORTATION, DEPARTMENT OF",
@@ -15996,7 +15996,7 @@ var cfda_select =
   },
   {
     "Code": "21.027",
-    "Title": "CORONAVIRUS STATE AND LOCAL FISCAL RECOVERY FUNDS",
+    "Title": "Coronavirus State and Local Fiscal Recovery Funds",
     "Amount": "349257544758.06",
     "Federal Agency_x": "DEPARTMENTAL OFFICES, TREASURY, DEPARTMENT OF THE",
     "Federal Agency_y": "DEPARTMENTAL OFFICES, TREASURY, DEPARTMENT OF THE",
@@ -16106,7 +16106,7 @@ var cfda_select =
   },
   {
     "Code": "32.002",
-    "Title": "UNIVERSAL SERVICE FUND - HIGH COST",
+    "Title": "Universal Service Fund - High Cost",
     "Amount": "50490530411.74",
     "Federal Agency_x": "FEDERAL COMMUNICATIONS COMMISSION, FEDERAL COMMUNICATIONS COMMISSION",
     "Federal Agency_y": "FEDERAL COMMUNICATIONS COMMISSION, FEDERAL COMMUNICATIONS COMMISSION",
@@ -16117,7 +16117,7 @@ var cfda_select =
   },
   {
     "Code": "32.003",
-    "Title": "UNIVERSAL SERVICE FUND - LIFELINE",
+    "Title": "Universal Service Fund - Lifeline",
     "Amount": "5100569762.8",
     "Federal Agency_x": "FEDERAL COMMUNICATIONS COMMISSION, FEDERAL COMMUNICATIONS COMMISSION",
     "Federal Agency_y": "FEDERAL COMMUNICATIONS COMMISSION, FEDERAL COMMUNICATIONS COMMISSION",
@@ -16139,7 +16139,7 @@ var cfda_select =
   },
   {
     "Code": "32.005",
-    "Title": "UNIVERSAL SERVICE FUND - RURAL HEALTH CARE",
+    "Title": "Universal Service Fund - Rural Health Care",
     "Amount": "5045898482.839999",
     "Federal Agency_x": "FEDERAL COMMUNICATIONS COMMISSION, FEDERAL COMMUNICATIONS COMMISSION",
     "Federal Agency_y": "FEDERAL COMMUNICATIONS COMMISSION, FEDERAL COMMUNICATIONS COMMISSION",
@@ -17168,7 +17168,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17190,7 +17190,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17201,7 +17201,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17212,7 +17212,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17223,7 +17223,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17234,7 +17234,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17245,7 +17245,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17256,7 +17256,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17267,7 +17267,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17278,7 +17278,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17289,7 +17289,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17300,7 +17300,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17311,7 +17311,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17322,7 +17322,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17344,7 +17344,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17377,7 +17377,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17388,7 +17388,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17399,7 +17399,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -17564,7 +17564,7 @@ var cfda_select =
     "Federal Agency_y": "VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",
     "Parent Shortname": "VA",
     "Parent": "Veterans Administration",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -18801,7 +18801,7 @@ var cfda_select =
   },
   {
     "Code": "66.820",
-    "Title": "STATE PROGRAMS FOR CONTROL OF COAL COMBUSTION RESIDUALS",
+    "Title": "State Programs for Control of Coal Combustion Residuals",
     "Amount": "18184061",
     "Federal Agency_x": "ENVIRONMENTAL PROTECTION AGENCY, ENVIRONMENTAL PROTECTION AGENCY",
     "Federal Agency_y": "ENVIRONMENTAL PROTECTION AGENCY, ENVIRONMENTAL PROTECTION AGENCY",
@@ -18966,7 +18966,7 @@ var cfda_select =
   },
   {
     "Code": "66.965",
-    "Title": "CONTAMINATED ALASKA NATIVE CLAIMS SETTLEMENT ACT LANDS ASSISTANCE AGREEMENTS",
+    "Title": "Contaminated Alaska Native Claims Settlement Act Lands Assistance Agreements",
     "Amount": "23186775",
     "Federal Agency_x": "ENVIRONMENTAL PROTECTION AGENCY, ENVIRONMENTAL PROTECTION AGENCY",
     "Federal Agency_y": "ENVIRONMENTAL PROTECTION AGENCY, ENVIRONMENTAL PROTECTION AGENCY",
@@ -20974,7 +20974,7 @@ var cfda_select =
     "Federal Agency_y": "UNITED STATES INTERNATIONAL DEVELOPMENT FINANCE CORPORATION, UNITED STATES INTERNATIONAL DEVELOPMENT FINANCE CORPORATION",
     "Parent Shortname": "DFC",
     "Parent": "U.S. International Development Finance Corporation",
-    "SubAgency": "UNITED STATES INTERNATIONAL DEVELOPMENT FINANCE CORPORATION",
+    "SubAgency": "United States International Development Finance Corporation",
     "Subkey": "230"
   },
   {
@@ -21007,7 +21007,7 @@ var cfda_select =
     "Federal Agency_y": "UNITED STATES INTERNATIONAL DEVELOPMENT FINANCE CORPORATION, UNITED STATES INTERNATIONAL DEVELOPMENT FINANCE CORPORATION",
     "Parent Shortname": "DFC",
     "Parent": "U.S. International Development Finance Corporation",
-    "SubAgency": "UNITED STATES INTERNATIONAL DEVELOPMENT FINANCE CORPORATION",
+    "SubAgency": "United States International Development Finance Corporation",
     "Subkey": "230"
   },
   {
@@ -23306,7 +23306,7 @@ var cfda_select =
     "Federal Agency_y": "ADVANCED RESEARCH PROJECTS AGENCY FOR HEALTH (ARPA-H), HEALTH AND HUMAN SERVICES, DEPARTMENT OF",
     "Parent Shortname": "HHS",
     "Parent": "Department of Health and Human Services",
-    "SubAgency": "ADVANCED RESEARCH PROJECTS AGENCY FOR HEALTH (ARPA-H)",
+    "SubAgency": "Advanced Research Projects Agency for Health (ARPA-H)",
     "Subkey": "231"
   },
   {
@@ -23542,7 +23542,7 @@ var cfda_select =
   },
   {
     "Code": "93.436",
-    "Title": "WELL-INTEGRATED SCREENING AND EVALUATION FOR WOMEN ACROSS THE NATION (WISEWOMAN)",
+    "Title": "Well-Integrated Screening and Evaluation for Women Across the Nation (WISEWOMAN)",
     "Amount": "108829189",
     "Federal Agency_x": "CENTERS FOR DISEASE CONTROL AND PREVENTION, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",
     "Federal Agency_y": "CENTERS FOR DISEASE CONTROL AND PREVENTION, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",
@@ -23779,7 +23779,7 @@ var cfda_select =
     "Federal Agency_y": "HEALTH AND HUMAN SERVICES, DEPARTMENT OF, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",
     "Parent Shortname": "HHS",
     "Parent": "Department of Health and Human Services",
-    "SubAgency": "HEALTH AND HUMAN SERVICES",
+    "SubAgency": "Health and Human Services",
     "Subkey": "232"
   },
   {
@@ -26430,7 +26430,7 @@ var cfda_select =
     "Federal Agency_y": "OFFICE OF DISEASE PREVENTION AND HEALTH PROMOTION, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",
     "Parent Shortname": "HHS",
     "Parent": "Department of Health and Human Services",
-    "SubAgency": "OFFICE OF DISEASE PREVENTION AND HEALTH PROMOTION",
+    "SubAgency": "Office of Disease Prevention and Health Promotion",
     "Subkey": "233"
   },
   {
@@ -26484,7 +26484,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26495,7 +26495,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26506,7 +26506,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26517,7 +26517,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26528,7 +26528,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26539,7 +26539,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26550,7 +26550,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26561,7 +26561,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26572,7 +26572,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26583,7 +26583,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26594,7 +26594,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26605,7 +26605,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26616,7 +26616,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26627,7 +26627,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26638,7 +26638,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26649,7 +26649,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26660,7 +26660,7 @@ var cfda_select =
     "Federal Agency_x": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
+    "Parent": "AmeriCorps",
     "SubAgency": "Corporation for National and Community Service",
     "Subkey": "2"
   },
@@ -26671,8 +26671,8 @@ var cfda_select =
     "Federal Agency_x": "CORPORATION FOR NATIONAL AND COMMUNITY SERVICE, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Federal Agency_y": "CORPORATION FOR NATIONAL AND COMMUNITY SERVICE, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
     "Parent Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service",
-    "SubAgency": "CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
+    "Parent": "AmeriCorps",
+    "SubAgency": "Corporation for National and Community Service",
     "Subkey": "234"
   },
   {
@@ -26688,7 +26688,7 @@ var cfda_select =
   },
   {
     "Code": "95.003",
-    "Title": "DFC NATIONAL COMMUNITY ANTIDRUG COALITION INSTITUTE",
+    "Title": "DFC National Community Antidrug Coalition Institute",
     "Amount": "12000000",
     "Federal Agency_x": "EXECUTIVE OFFICE OF THE PRESIDENT, EXECUTIVE OFFICE OF THE PRESIDENT",
     "Federal Agency_y": "EXECUTIVE OFFICE OF THE PRESIDENT, EXECUTIVE OFFICE OF THE PRESIDENT",
@@ -27585,7 +27585,7 @@ var cfda_select =
     "Federal Agency_y": "U.S. SECRET SERVICE, HOMELAND SECURITY, DEPARTMENT OF",
     "Parent Shortname": "DHS",
     "Parent": "Department of Homeland Security",
-    "SubAgency": "U.S. SECRET SERVICE",
+    "SubAgency": "U.S. Secret Service",
     "Subkey": "235"
   },
   {

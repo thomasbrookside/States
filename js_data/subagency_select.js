@@ -1,4 +1,4 @@
-var subagency_select = 
+var subagency_select =
 [
   {
     "Shortname": "DOD",
@@ -22,7 +22,7 @@ var subagency_select =
   },
   {
     "Shortname": "HHS",
-    "SubAgency": "ADVANCED RESEARCH PROJECTS AGENCY FOR HEALTH (ARPA-H)",
+    "SubAgency": "Advanced Research Projects Agency for Health (ARPA-H)",
     "Subkey": "231"
   },
   {
@@ -87,7 +87,7 @@ var subagency_select =
   },
   {
     "Shortname": "DOS",
-    "SubAgency": "BUREAU OF ARMS CONTROL AND NONPROLIFERATION",
+    "SubAgency": "Bureau of Arms Control and Nonproliferation",
     "Subkey": "229"
   },
   {
@@ -112,7 +112,7 @@ var subagency_select =
   },
   {
     "Shortname": "DOS",
-    "SubAgency": "BUREAU OF DISASTER AND HUMANITARIAN RESPONSE",
+    "SubAgency": "Bureau of Disaster and Humanitarian Response",
     "Subkey": "227"
   },
   {
@@ -142,7 +142,7 @@ var subagency_select =
   },
   {
     "Shortname": "DOS",
-    "SubAgency": "BUREAU OF GLOBAL HEALTH SECURITY AND DIPLOMACY",
+    "SubAgency": "Bureau of Global Health Security and Diplomacy",
     "Subkey": "228"
   },
   {
@@ -267,7 +267,7 @@ var subagency_select =
   },
   {
     "Shortname": "CNCS",
-    "SubAgency": "CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",
+    "SubAgency": "Corporation for National and Community Service",
     "Subkey": "234"
   },
   {
@@ -287,7 +287,7 @@ var subagency_select =
   },
   {
     "Shortname": "DOD",
-    "SubAgency": "DEFENSE HUMAN RESOURCES ACTIVITY",
+    "SubAgency": "Defense Human Resources Activity",
     "Subkey": "222"
   },
   {
@@ -307,7 +307,7 @@ var subagency_select =
   },
   {
     "Shortname": "DOD",
-    "SubAgency": "DEFENSE SECURITY COOPERATION AGENCY (DSCA)",
+    "SubAgency": "Defense Security Cooperation Agency (DSCA)",
     "Subkey": "218"
   },
   {
@@ -397,7 +397,7 @@ var subagency_select =
   },
   {
     "Shortname": "VA",
-    "SubAgency": "Department of Veterans Affairs",
+    "SubAgency": "Veterans Administration",
     "Subkey": "210"
   },
   {
@@ -512,7 +512,7 @@ var subagency_select =
   },
   {
     "Shortname": "HHS",
-    "SubAgency": "HEALTH AND HUMAN SERVICES",
+    "SubAgency": "Health and Human Services",
     "Subkey": "232"
   },
   {
@@ -522,7 +522,7 @@ var subagency_select =
   },
   {
     "Shortname": "USDA",
-    "SubAgency": "IMMEDIATE OFFICE OF THE SECRETARY OF AGRICULTURE",
+    "SubAgency": "Immediate Office of the Secretary of Agriculture",
     "Subkey": "212"
   },
   {
@@ -687,7 +687,7 @@ var subagency_select =
   },
   {
     "Shortname": "DOI",
-    "SubAgency": "NATIVE HAWAIIAN RELATIONS (00023)",
+    "SubAgency": "Native Hawaiian Relations (00023)",
     "Subkey": "224"
   },
   {
@@ -697,7 +697,7 @@ var subagency_select =
   },
   {
     "Shortname": "DOI",
-    "SubAgency": "NATURAL RESOURCES REVENUE (00024)",
+    "SubAgency": "Natural Resources Revenue (00024)",
     "Subkey": "226"
   },
   {
@@ -727,7 +727,7 @@ var subagency_select =
   },
   {
     "Shortname": "HHS",
-    "SubAgency": "OFFICE OF DISEASE PREVENTION AND HEALTH PROMOTION",
+    "SubAgency": "Office of Disease Prevention and Health Promotion",
     "Subkey": "233"
   },
   {
@@ -767,7 +767,7 @@ var subagency_select =
   },
   {
     "Shortname": "DOD",
-    "SubAgency": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION",
+    "SubAgency": "Office of Local Defense Community Cooperation",
     "Subkey": "216"
   },
   {
@@ -782,7 +782,7 @@ var subagency_select =
   },
   {
     "Shortname": "DOD",
-    "SubAgency": "OFFICE OF SECRETARY OF DEF POLICY",
+    "SubAgency": "Office of Secretary of Defense Policy",
     "Subkey": "217"
   },
   {
@@ -952,12 +952,12 @@ var subagency_select =
   },
   {
     "Shortname": "USDA",
-    "SubAgency": "U.S. CODEX OFFICE",
+    "SubAgency": "U.S. Codex Office",
     "Subkey": "214"
   },
   {
     "Shortname": "DHS",
-    "SubAgency": "U.S. SECRET SERVICE",
+    "SubAgency": "U.S. Secret Service",
     "Subkey": "235"
   },
   {
@@ -977,7 +977,7 @@ var subagency_select =
   },
   {
     "Shortname": "DFC",
-    "SubAgency": "UNITED STATES INTERNATIONAL DEVELOPMENT FINANCE CORPORATION",
+    "SubAgency": "United States International Development Finance Corporation",
     "Subkey": "230"
   },
   {
@@ -1022,7 +1022,7 @@ var subagency_select =
   },
   {
     "Shortname": "DOI",
-    "SubAgency": "US WILDLAND FIRE CONTRACTING ACTIVITY",
+    "SubAgency": "U.S. Wildland Fire Contracting Activity",
     "Subkey": "225"
   },
   {
@@ -1047,7 +1047,7 @@ var subagency_select =
   },
   {
     "Shortname": "DOD",
-    "SubAgency": "WASHINGTON HEADQUARTERS SERVICES (WHS)",
+    "SubAgency": "Washington Headquarters Services (WHS)",
     "Subkey": "215"
   },
   {

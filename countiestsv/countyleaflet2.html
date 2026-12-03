@@ -213,6 +213,7 @@
         .padding(0.25);
       var minimum = Math.min(0, d3.min(rows, function(row) { return row.amount; }) || 0);
       var maximum = Math.max(0, d3.max(rows, function(row) { return row.amount; }) || 0);
+      var moneyFormat = d3.formatPrefix("$,.0", Math.max(Math.abs(minimum), Math.abs(maximum), 1));
       var y = d3.scaleLinear()
         .domain([minimum, maximum > 0 ? maximum * 1.05 : 1])
         .nice()
@@ -249,9 +250,7 @@
 
       chart.append("g")
         .attr("class", "chart-axis")
-        .call(d3.axisLeft(y).ticks(5).tickFormat(function(value) {
-          return d3.format("$~s")(value);
-        }));
+        .call(d3.axisLeft(y).ticks(5).tickFormat(moneyFormat));
 
       chart.append("text")
         .attr("transform", "rotate(-90)")

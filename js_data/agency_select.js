@@ -1,24 +1,28 @@
-var agency_select = 
+var agency_select =
 [
   {
-    "Shortname": "BBG",
-    "Parent": "United States Agency for Global Media"
-  },
-  {
-    "Shortname": "CNCS",
-    "Parent": "Corporation for National and Community Service"
+    "Shortname": "ARC",
+    "Parent": "Appalachian Regional Commission"
   },
   {
     "Shortname": "CPSC",
     "Parent": "Consumer Product Safety Commission"
   },
   {
+    "Shortname": "CNCS",
+    "Parent": "Corporation for National and Community Service"
+  },
+  {
+    "Shortname": "DRA",
+    "Parent": "Delta Regional Authority"
+  },
+  {
     "Shortname": "DC",
     "Parent": "Denali Commission"
   },
   {
-    "Shortname": "DHS",
-    "Parent": "Department of Homeland Security"
+    "Shortname": "USDA",
+    "Parent": "Department of Agriculture"
   },
   {
     "Shortname": "DOC",
@@ -29,12 +33,24 @@ var agency_select =
     "Parent": "Department of Defense"
   },
   {
+    "Shortname": "ED",
+    "Parent": "Department of Education"
+  },
+  {
     "Shortname": "DOE",
     "Parent": "Department of Energy"
   },
   {
-    "Shortname": "DOI",
-    "Parent": "Department of the Interior"
+    "Shortname": "HHS",
+    "Parent": "Department of Health and Human Services"
+  },
+  {
+    "Shortname": "DHS",
+    "Parent": "Department of Homeland Security"
+  },
+  {
+    "Shortname": "HUD",
+    "Parent": "Department of Housing and Urban Development"
   },
   {
     "Shortname": "DOJ",
@@ -49,44 +65,44 @@ var agency_select =
     "Parent": "Department of State"
   },
   {
-    "Shortname": "DOT",
-    "Parent": "Department of Transportation"
+    "Shortname": "DOI",
+    "Parent": "Department of the Interior"
   },
   {
-    "Shortname": "DRA",
-    "Parent": "Delta Regional Authority"
+    "Shortname": "TREAS",
+    "Parent": "Department of the Treasury"
+  },
+  {
+    "Shortname": "DOT",
+    "Parent": "Department of Transportation"
   },
   {
     "Shortname": "EAC",
     "Parent": "Election Assistance Commission"
   },
   {
-    "Shortname": "ED",
-    "Parent": "Department of Education"
+    "Shortname": "EPA",
+    "Parent": "Environmental Protection Agency"
   },
   {
     "Shortname": "EOP",
     "Parent": "Executive Office of the President"
   },
   {
-    "Shortname": "EPA",
-    "Parent": "Environmental Protection Agency"
-  },
-  {
     "Shortname": "FCC",
     "Parent": "Federal Communications Commission"
   },
   {
-    "Shortname": "HHS",
-    "Parent": "Department of Health and Human Services"
-  },
-  {
-    "Shortname": "HUD",
-    "Parent": "Department of Housing and Urban Development"
+    "Shortname": "GCRC",
+    "Parent": "Gulf Coast Restoration Council"
   },
   {
     "Shortname": "IMLS",
     "Parent": "Institute of Museum and Library Services"
+  },
+  {
+    "Shortname": "IAF",
+    "Parent": "Inter-American Foundation"
   },
   {
     "Shortname": "JUSFC",
@@ -97,12 +113,12 @@ var agency_select =
     "Parent": "Millennium Challenge Corporation"
   },
   {
-    "Shortname": "NARA",
-    "Parent": "National Archives and Records Administration"
-  },
-  {
     "Shortname": "NASA",
     "Parent": "National Aeronautics and Space Administration"
+  },
+  {
+    "Shortname": "NARA",
+    "Parent": "National Archives and Records Administration"
   },
   {
     "Shortname": "NCUA",
@@ -117,12 +133,12 @@ var agency_select =
     "Parent": "National Endowment for the Humanities"
   },
   {
-    "Shortname": "NRC",
-    "Parent": "Nuclear Regulatory Commission"
-  },
-  {
     "Shortname": "NSF",
     "Parent": "National Science Foundation"
+  },
+  {
+    "Shortname": "NRC",
+    "Parent": "Nuclear Regulatory Commission"
   },
   {
     "Shortname": "OPIC",
@@ -145,39 +161,23 @@ var agency_select =
     "Parent": "Social Security Administration"
   },
   {
-    "Shortname": "TREAS",
-    "Parent": "Department of the Treasury"
+    "Shortname": "DFC",
+    "Parent": "U.S. International Development Finance Corporation"
   },
   {
-    "Shortname": "USAID",
-    "Parent": "US Agency for International Development"
-  },
-  {
-    "Shortname": "USDA",
-    "Parent": "Department of Agriculture"
+    "Shortname": "BBG",
+    "Parent": "United States Agency for Global Media"
   },
   {
     "Shortname": "USIP",
     "Parent": "United States Institute of Peace"
   },
   {
+    "Shortname": "USAID",
+    "Parent": "US Agency for International Development"
+  },
+  {
     "Shortname": "VA",
     "Parent": "Veterans Administration"
-  },
-  {
-    "Shortname": "IAF",
-    "Parent": "Inter-American Foundation"
-  },
-  {
-    "Shortname": "ARC",
-    "Parent": "Appalachian Regional Commission"
-  },
-  {
-    "Shortname": "GCRC",
-    "Parent": "Gulf Coast Restoration Council"
-  },
-  {
-    "Shortname": "DFC",
-    "Parent": "U.S. International Development Finance Corporation"
   }
 ];

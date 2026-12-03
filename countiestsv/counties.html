@@ -27,6 +27,7 @@
 <script src="../js_data/cfda_description.js"></script>
 <script src="../js_data/eligibility.js"></script>
 <script src="../js_data/formula.js"></script>
+<script src="../js_data/formula_narrative.js"></script>
 <script>
 var countyQuery = new URLSearchParams(window.location.search);
 var countyStateFips = countyQuery.get("state");
@@ -229,7 +230,7 @@ var height = 770;
 var lowColor = '#ffffff'
 var highColor = '#162907'
 
-var unemployment = d3.map();
+var countySpending = d3.map();
 
 var svg = d3.select("#mapDiv").append("svg")
     .attr("width", width)
@@ -252,8 +253,12 @@ var color = d3.scaleThreshold()
 d3.queue()
 //    .defer(d3.json, "https://d3js.org/us-10m.v1.json")
     .defer(d3.json, "counties.json")
-	.defer(d3.tsv, "countynames.tsv")
-	.defer(d3.tsv, "unemployment2.tsv", function(d) { if (Number(d.Code) === Number(cfdapick)) { unemployment.set(d.id, d);}})
+	.defer(d3.csv, "countiesdata.csv", function(d) {
+	  if (Number(d.Code) === Number(cfdapick)) {
+	    d.Amount = Number(d.Amount);
+	    countySpending.set(d.id, d);
+	  }
+	})
 	.await(ready);
 
 function ready(error, us) {
@@ -279,13 +284,17 @@ function ready(error, us) {
 																{return d.id }
 																}))
     .enter().append("path")
-      .attr("fill", function(d) {  if(unemployment.get(d.id)) { return color(d.rate = unemployment.get(d.id).rate); } else { return "#FFFFFF"; } })
+	  .attr("fill", function(d) {
+	    var countyData = countySpending.get(d.id);
+	    return countyData ? color(countyData.Amount) : "#FFFFFF";
+	  })
 	  .style("stroke", "lightgrey")
 	  .style("stroke-width", "1")
       .attr("d", path)
 	  
 	  			.on("mouseover", function(d) {
-											if (d.rate) {
+													var countyData = countySpending.get(d.id);
+													if (countyData) {
 												var xPosition = d3.mouse(this)[0];
 												var xPosition2 = d3.mouse(this)[0] + 100;
 												var yPosition = d3.mouse(this)[1] - 100;
@@ -309,7 +318,7 @@ function ready(error, us) {
 													.attr("font-size", "16px")
 													.attr("font-weight", "bold")
 													.attr("fill", "white")
-													.text(unemployment.get(d.id).County_Name);
+													.text(countyData.County_Name);
 													
 												svg.append("text")
 													.attr("id", "tooltip2")
@@ -320,7 +329,7 @@ function ready(error, us) {
 													.attr("font-size", "14px")
 													.attr("font-weight", "bold")
 													.attr("fill", "white")
-													.text('Spending: ' + formatter.format(d.rate));
+													.text('Spending: ' + formatter.format(countyData.Amount));
 
 
 												d3.select(this)
@@ -388,7 +397,10 @@ function ready(error, us) {
 												d3.select(this)
 													.transition()
 													.duration(250)
-													.style("fill", function(d) {  if(unemployment.get(d.id)) { return color(d.rate = unemployment.get(d.id).rate); } else { return "#FFFFFF"; } }
+													.style("fill", function(d) {
+													  var countyData = countySpending.get(d.id);
+													  return countyData ? color(countyData.Amount) : "#FFFFFF";
+													}
 														   );
 
 

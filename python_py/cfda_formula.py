@@ -1,53 +1,71 @@
-import xmltodict
-import pandas as pd
+"""Prepare legacy structured formula data and narrative fallback data.
+
+The browser pages continue to use ``formula`` for listings with the legacy
+JSON structure. Current Assistance Listings provide formula detail as plain
+text, so this script writes those details to ``formula_narrative.js`` only for
+spend-backed program codes that do not already have a legacy formula record.
+"""
+
 import csv
 import json
-
-from pandas import DataFrame
-
 from pathlib import Path
 
+
 SCRIPT_DIR = Path(__file__).resolve().parent
-ASSISTANCE_DIR = SCRIPT_DIR.parent / 'assistance_listings'
-DATA_DIR = SCRIPT_DIR / 'data_results'
-csvFile = ASSISTANCE_DIR / 'AssistanceListings_DataGov_PUBLIC_CURRENT.csv'
-holdFile = DATA_DIR / 'formula.txt'
-jsonFile = DATA_DIR / 'formula.js'
+PROJECT_DIR = SCRIPT_DIR.parent
+DATA_DIR = SCRIPT_DIR / "data_results"
+LISTINGS_FILE = PROJECT_DIR / "assistance_listings" / "AssistanceListings_DataGov_PUBLIC_CURRENT.csv"
+SPEND_FILE = DATA_DIR / "cfda_by_state_spend.csv"
+LEGACY_FORMULA_CANDIDATES = [DATA_DIR / "formula.js", PROJECT_DIR / "js_data" / "formula.js"]
+FORMULA_OUTPUT = DATA_DIR / "formula.js"
+NARRATIVE_OUTPUT = DATA_DIR / "formula_narrative.js"
+FORMULA_COLUMN = "Formula and Matching Requirements (101)"
 
-# Import full dataframe
-df = pd.read_csv(csvFile, usecols=['Program Number','Formula and Matching Requirements (101)'], dtype={'Program Number': str,'Formula and Matching Requirements (101)': str})
 
-# Repair odd column names
-df.rename(columns = {'Program Number':'Code', 'Formula and Matching Requirements (101)': 'attributes' }, inplace = True) 
+def load_legacy_formula():
+    for path in LEGACY_FORMULA_CANDIDATES:
+        if path.exists():
+            source = path.read_text(encoding="utf-8-sig")
+            array_start = source.find("[")
+            array_end = source.rfind("]")
+            if array_start < 0 or array_end < array_start:
+                raise ValueError(f"Could not find the formula JSON array in {path}")
+            records = json.loads(source[array_start : array_end + 1])
+            return source, records
+    raise FileNotFoundError("No existing structured formula.js was found")
 
-# Create empty dataframe to hold the results of data conversion
-df_attributes = pd.DataFrame()
 
-# Loop through the data to fill the dataframe
-for index in df.index:
-    row_json = json.loads(df.attributes[index])
-    normalized_row = pd.json_normalize(row_json)
-    df_attributes = df_attributes.append(normalized_row)
+def main():
+    if not LISTINGS_FILE.exists():
+        raise FileNotFoundError(f"Missing current Assistance Listings CSV: {LISTINGS_FILE}")
+    if not SPEND_FILE.exists():
+        raise FileNotFoundError(f"Missing state spending CSV: {SPEND_FILE}")
 
-# Reset the index of the attributes dataframe
-df_attributes = df_attributes.reset_index(drop=True)
+    legacy_source, legacy_records = load_legacy_formula()
+    legacy_codes = {str(row.get("Code", "")).strip() for row in legacy_records}
 
-# Rename bad column names
-df_attributes.rename(columns = {'types.formula':'typesformula', 'types.moe':'typesmoe', 'types.matching':'typesmatching', 'formula.title':'formulatitle', 'formula.chapter':'formulachapter', 'formula.part':'formulapart', 'formula.subPart':'formulasubpart', 'formula.publicLaw':'formulapubliclaw', 'formula.description':'formuladescription', 'matching.description':'matchingdescription', 'moe.description':'moedescription'}, inplace = True) 
+    with SPEND_FILE.open("r", newline="", encoding="utf-8-sig") as file:
+        spend_codes = {str(row.get("Code", "")).strip() for row in csv.DictReader(file)}
 
-# Drop the original attributes column
-df = df.drop(columns=['attributes'])
+    narrative_by_code = {}
+    with LISTINGS_FILE.open("r", newline="", encoding="utf-8-sig") as file:
+        for row in csv.DictReader(file):
+            code = str(row.get("Program Number", "")).strip()
+            text = row.get(FORMULA_COLUMN) or ""
+            if code and code in spend_codes and code not in legacy_codes and text.strip():
+                narrative_by_code.setdefault(code, text)
 
-# Join the results
-df_final = df.join(df_attributes)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    # Preserve the existing structured source exactly; it remains the primary UI path.
+    FORMULA_OUTPUT.write_text(legacy_source, encoding="utf-8")
+    narrative = [{"Code": code, "formulaText": text} for code, text in sorted(narrative_by_code.items())]
+    NARRATIVE_OUTPUT.write_text(
+        "var formula_narrative =\n" + json.dumps(narrative, ensure_ascii=False, indent=2) + ";\n",
+        encoding="utf-8",
+    )
+    print(f"Preserved {len(legacy_records)} legacy formula records")
+    print(f"Wrote {len(narrative)} spend-backed narrative formula records")
 
-# Transform to JSON
-df_final.to_json(holdFile, orient='records') 
 
-# Write JSON to JS file
-with open(jsonFile, 'w') as new:
-    new.write('var formula = ')
-    with open(holdFile) as old:
-        new.write(old.read())
-        new.write(';')
-        new.close()
+if __name__ == "__main__":
+    main()

@@ -1,37 +1,58 @@
-import csv
-
 import pandas as pd
-
 from pathlib import Path
 
-spendFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\cfda_by_county_spend.csv')
-destFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\cfda_by_county_spend_merge.csv')
-fipsFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\FIPS_State_Codes.csv')
-countyFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\FIPS_County_Codes.csv')
-namesFile = Path(r'C:\inetpub\wwwroot\python_py\data_results\US_County_FIPS_Names.csv')
 
-df1 = pd.read_csv(fipsFile, converters={i: str for i in range(0, 100)})
-df2 = pd.read_csv(countyFile, converters={i: str for i in range(0, 100)})
+SCRIPT_DIR = Path(__file__).resolve().parent
+DATA_DIR = SCRIPT_DIR / "data_results"
+SPEND_FILE = DATA_DIR / "cfda_by_county_spend.csv"
+TEMP_FILE = DATA_DIR / "cfda_by_county_spend_merge.csv.tmp"
+DATA_FILE = DATA_DIR / "cfda_by_county_spend_merge.csv"
+STATE_FIPS_FILE = DATA_DIR / "FIPS_State_Codes.csv"
+COUNTY_FIPS_FILE = DATA_DIR / "FIPS_County_Codes.csv"
+COUNTY_NAMES_FILE = DATA_DIR / "US_County_FIPS_Names.csv"
 
-df3 = pd.merge(df1, df2, on = 'State')
+state_fips = pd.read_csv(STATE_FIPS_FILE, dtype={"FIPS Code": str})
+county_fips = pd.read_csv(COUNTY_FIPS_FILE, dtype={"County": str})
+state_counties = pd.merge(state_fips, county_fips, on="State")
+state_counties["FIPS_County"] = (
+    state_counties["FIPS Code"].str.zfill(2)
+    + state_counties["County"].str.zfill(3)
+)
+state_counties["State_County"] = (
+    state_counties["State"].astype(str).str.strip()
+    + state_counties["County"].astype(str).str.zfill(3)
+)
 
-df3["FIPS_County"] = df3["FIPS Code"] + df3["County"]
-df3["State_County"] = df3["State"] + df3["County"]
+county_spending = pd.read_csv(
+    SPEND_FILE,
+    dtype={"Code": str, "State": str, "County": str},
+)
+county_spending["State_County"] = (
+    county_spending["State"].astype(str).str.strip()
+    + county_spending["County"].astype(str).str.zfill(3)
+)
 
-df4 = pd.read_csv(spendFile, dtype={' County': object})
-df4["State_County"] = df4[" State"] + df4[" County"]
+spending_with_fips = pd.merge(
+    state_counties,
+    county_spending,
+    on="State_County",
+)
+county_names = pd.read_csv(COUNTY_NAMES_FILE, dtype={"FIPS": str})
+county_names.rename(
+    columns={"FIPS": "FIPS_County", "Name": "County_Name"},
+    inplace=True,
+)
+spending_with_names = pd.merge(
+    spending_with_fips,
+    county_names,
+    on="FIPS_County",
+)
 
-df5 = pd.merge(df3, df4, on = 'State_County')
+result = spending_with_names[["FIPS_County", "Amount", "County_Name", "Code"]].copy()
+result.rename(columns={"FIPS_County": "id"}, inplace=True)
+result["Amount"] = pd.to_numeric(result["Amount"], errors="coerce")
+result = result[result["Amount"].notna() & (result["Amount"] >= 0)].copy()
 
-df6 = pd.read_csv(namesFile, dtype={'FIPS': object})
-df6.rename(columns = {'FIPS':'FIPS_County', 'Name':'County_Name'}, inplace = True)
-
-df7 = pd.merge(df5, df6, on = 'FIPS_County')
-df7.rename(columns = {'FIPS_County':'id', ' Amount':'Amount'}, inplace = True)
-
-df8 = df7[['id', 'Amount', 'County_Name', 'Code']].copy()
-df8.set_index('id', inplace = True)
-
-df9 = df8[df8['Amount'] >= 0] 
-
-df9.to_csv(destFile)
+result.to_csv(TEMP_FILE, index=False)
+TEMP_FILE.replace(DATA_FILE)
+print(f"Saved merged county spending data to {DATA_FILE}.")

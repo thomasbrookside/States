@@ -1,212 +1,213 @@
-Parent Shortname,Federal Agency,SubAgency,Subkey
-BBG,"UNITED STATES AGENCY FOR GLOBAL MEDIA, BBG, UNITED STATES AGENCY FOR GLOBAL MEDIA, BBG",United States Agency for Global Media,1
-CNCS,"Corporation for National and Community Service, CORPORATION FOR NATIONAL AND COMMUNITY SERVICE",Corporation for National and Community Service,2
-CPSC,"CONSUMER PRODUCT SAFETY COMMISSION, CONSUMER PRODUCT SAFETY COMMISSION",Consumer Product Safety Commission,3
-DC,"DENALI COMMISSION, DENALI COMMISSION",Denali Commission,4
-DHS,"Countering Weapons of Mass Destruction, HOMELAND SECURITY, DEPARTMENT OF",Countering Weapons of Mass Destruction,5
-DHS,"Cybersecurity and Infrastructure Security Agency, HOMELAND SECURITY, DEPARTMENT OF",Cybersecurity and Infrastructure Security Agency,6
-DHS,"FEDERAL EMERGENCY MANAGEMENT AGENCY, HOMELAND SECURITY, DEPARTMENT OF",Federal Emergency Management Agency,7
-DHS,"SCIENCE AND TECHNOLOGY, HOMELAND SECURITY, DEPARTMENT OF",Science and Technology,8
-DHS,"U.S. CITIZENSHIP AND IMMIGRATION SERVICES, HOMELAND SECURITY, DEPARTMENT OF",US Citizenship and Immigration Services,9
-DHS,"U.S. COAST GUARD, HOMELAND SECURITY, DEPARTMENT OF",US Coast Guard,10
-DHS,"U.S. IMMIGRATION AND CUSTOMS ENFORCEMENT, HOMELAND SECURITY, DEPARTMENT OF",US Immigration and Customs Enforcement,11
-DOC,"ECONOMIC DEVELOPMENT ADMINISTRATION, COMMERCE, DEPARTMENT OF",Economic Development Administration,12
-DOC,"INTERNATIONAL TRADE ADMINISTRATION, COMMERCE, DEPARTMENT OF",International Trade Administration,13
-DOC,"MINORITY BUSINESS DEVELOPMENT AGENCY, COMMERCE, DEPARTMENT OF",Minority Business Development Agency,14
-DOC,"NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY, COMMERCE, DEPARTMENT OF",National Institute of Standards and Technology,15
-DOC,"NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION, COMMERCE, DEPARTMENT OF",National Oceanic and Atmospheric Administration,16
-DOC,"NATIONAL TELECOMMUNICATIONS AND INFORMATION ADMINISTRATION, COMMERCE, DEPARTMENT OF",National Telecommunications and Information Administration,17
-DOC,"US CENSUS BUREAU, COMMERCE, DEPARTMENT OF",US Census Bureau,18
-DOD,"Advanced Research Projects Agency, DEPT OF DEFENSE",Advanced Research Projects Agency,19
-DOD,"DEFENSE HEALTH AGENCY (DHA), DEPT OF DEFENSE",Defense Health Agency,20
-DOD,"DEFENSE INTELLIGENCE AGENCY (DIA), DEPT OF DEFENSE",Defense Intelligence Agency,21
-DOD,"DEFENSE LOGISTICS AGENCY (DLA), DEPT OF DEFENSE",Defense Logistics Agency,22
-DOD,"DEFENSE POW/MIA ACCOUNTING AGENCY (DPAA), DEPT OF DEFENSE",Defense POW/MIA Accounting Agency,23
-DOD,"DEFENSE THREAT REDUCTION AGENCY (DTRA), DEPT OF DEFENSE",Defense Threat Reduction Agency,24
-DOD,"DEPARTMENT OF DEFENSE, DEPT OF DEFENSE",Department of Defense,25
-DOD,"DEPT OF DEFENSE EDUCATION ACTIVITY (DODEA), DEPT OF DEFENSE",Department of Defense Education Activity,26
-DOD,"DEPT OF DEFENSE, DEPT OF DEFENSE",Department of Defense,27
-DOD,"DEPT OF THE AIR FORCE, DEPT OF DEFENSE",Department of the Air Force,28
-DOD,"DEPT OF THE ARMY, DEPT OF DEFENSE",Department of the Army,29
-DOD,"DEPT OF THE NAVY, DEPT OF DEFENSE",Department of the Navy,30
-DOD,"IMMEDIATE OFFICE OF THE SECRETARY OF DEFENSE, DEPT OF DEFENSE",Office of the Secretary of Defense,31
-DOD,"National Guard Bureau, DEPT OF DEFENSE",National Guard Bureau,32
-DOD,"NATIONAL SECURITY AGENCY (NSA), DEPT OF DEFENSE",National Security Agency,33
-DOD,"OFFICE OF ECONOMIC ADJUSTMENT, DEPT OF DEFENSE",Office of Economic Adjustment,34
-DOD,"Office of the Assistant Secretary (strategy and Requirements), DEPT OF DEFENSE",Office of the Assistant Secretary - Strategy and Requirements,35
-DOD,"Office of the Secretary of Defense, DEPT OF DEFENSE",Office of the Secretary of Defense,36
-DOD,"U.S. ARMY CORPS OF ENGINEERS - CIVIL PROGRAM FINANCING ONLY, DEPT OF DEFENSE",US Army Corps of Engineers,37
-DOD,"UNIFORMED SERVICES UNIVERSITY OF THE HEALTH SCIENCES  (USUHS), DEPT OF DEFENSE",Uniformed Services University of the Health Sciences,38
-DOE,"ENERGY, DEPARTMENT OF, ENERGY, DEPARTMENT OF",Department of Energy,39
-DOE,"NNSA, ENERGY, DEPARTMENT OF",National Nuclear Security Administration,40
-DOI,"BUREAU OF INDIAN AFFAIRS, INTERIOR, DEPARTMENT OF THE",Bureau of Indian Affairs,41
-DOI,"BUREAU OF LAND MANAGEMENT, INTERIOR, DEPARTMENT OF THE",Bureau of Land Management,42
-DOI,"BUREAU OF OCEAN ENERGY MANAGEMENT, INTERIOR, DEPARTMENT OF THE",Bureau of Ocean Energy Management,43
-DOI,"BUREAU OF RECLAMATION, INTERIOR, DEPARTMENT OF THE",Bureau of Reclamation,44
-DOI,"BUREAU OF SAFETY AND ENVIRONMENTAL ENFORCEMENT, INTERIOR, DEPARTMENT OF THE",Bureau of Safety and Environmental Enforcement,45
-DOI,"DEPARTMENTAL OFFICES, INTERIOR, DEPARTMENT OF THE",Departmental Offices,46
-DOI,"IBC HUMAN RESOURCES (00067), INTERIOR, DEPARTMENT OF THE",IBC Human Resources,47
-DOI,"INSULAR AFFAIRS, INTERIOR, DEPARTMENT OF THE",Insular Affairs,48
-DOI,"INTERIOR, DEPARTMENT OF THE, INTERIOR, DEPARTMENT OF THE",Department of the Interior,49
-DOI,"NATIONAL PARK SERVICE, INTERIOR, DEPARTMENT OF THE",National Park Service,50
-DOI,"OFFICE OF SURFACE MINING, RECLAMATION AND ENFORCEMENT, INTERIOR, DEPARTMENT OF THE",Office of Surface Mining,51
-DOI,"OFFICE OF THE SECRETARY OF THE INTERIOR, INTERIOR, DEPARTMENT OF THE",Office of the Secretary of the Interior,52
-DOI,"U.S. FISH AND WILDLIFE SERVICE, INTERIOR, DEPARTMENT OF THE",US Fish and Wildlife Service,53
-DOI,"US GEOLOGICAL SURVEY, INTERIOR, DEPARTMENT OF THE",US Geological Survey,54
-DOJ,"COMMUNITY ORIENTED POLICING SERVICE, JUSTICE, DEPARTMENT OF",Community-Oriented Policing Service,55
-DOJ,"CRIMINAL DIVISION, JUSTICE, DEPARTMENT OF",Criminal Division,56
-DOJ,"DRUG ENFORCEMENT ADMINISTRATION, JUSTICE, DEPARTMENT OF",Drug Enforcement Administration,57
-DOJ,"FEDERAL BUREAU OF INVESTIGATION, JUSTICE, DEPARTMENT OF",Federal Bureau of Investigation,58
-DOJ,"FEDERAL PRISON SYSTEM / BUREAU OF PRISONS, JUSTICE, DEPARTMENT OF",Federal Prison System,59
-DOJ,"JUSTICE, DEPARTMENT OF, JUSTICE, DEPARTMENT OF",Department of Justice,60
-DOJ,"OFFICE OF JUSTICE PROGRAMS, JUSTICE, DEPARTMENT OF",Office of Justice Programs,61
-DOJ,"OFFICE ON VIOLENCE AGAINST WOMEN (OVW), JUSTICE, DEPARTMENT OF",Office on Violence Against Women,62
-DOJ,"OJP BUREAU OF JUSTICE ASSISTANCE, JUSTICE, DEPARTMENT OF",Bureau of Justice Assistance,63
-DOL,"Bureau of International Labor Affairs, LABOR, DEPARTMENT OF",Bureau of International Labor Affairs,64
-DOL,"BUREAU OF LABOR STATISTICS, LABOR, DEPARTMENT OF",Bureau of Labor Statistics,65
-DOL,"DEPT OF LABOR WOMENS BUREAU (WB), LABOR, DEPARTMENT OF",Women's Bureau,66
-DOL,"EMPLOYEE BENEFITS SECURITY ADMINISTRATION, LABOR, DEPARTMENT OF",Employee Benefits Security Administration,67
-DOL,"EMPLOYMENT AND TRAINING ADMINISTRATION, LABOR, DEPARTMENT OF",Employment and Training Administration,68
-DOL,"LABOR, DEPARTMENT OF, LABOR, DEPARTMENT OF",Department of Labor,69
-DOL,"MINE SAFETY AND HEALTH ADMINISTRATION, LABOR, DEPARTMENT OF",Mine Safety and Health Administration,70
-DOL,"OCCUPATIONAL SAFETY AND HEALTH ADMINISTRATION, LABOR, DEPARTMENT OF",Occupational Safety and Health Administration,71
-DOL,"OFFICE OF DISABILITY EMPLOYMENT POLICY, LABOR, DEPARTMENT OF",Office of Disability Employment Policy,72
-DOL,"OFFICE OF LABOR-MANAGEMENT STANDARDS, LABOR, DEPARTMENT OF",Office of Labor-Management Standards,73
-DOL,"OFFICE OF WORKERS COMPENSATION PROGRAM, LABOR, DEPARTMENT OF",Office of Workers Compensation Program,74
-DOL,"VETERANS EMPLOYMENT AND TRAINING SERVICES, LABOR, DEPARTMENT OF",Veterans Employment and Training Services,75
-DOS,"BUREAU OF AFRICAN AFFAIRS, STATE, DEPARTMENT OF",Bureau of African Affairs,76
-DOS,"BUREAU OF CONFLICT AND STABILIZATION OPERATIONS, STATE, DEPARTMENT OF",Bureau of Conflict and Stabilization Operations,77
-DOS,"BUREAU OF COUNTERTERRORISM, STATE, DEPARTMENT OF",Bureau of Counterterrorism,78
-DOS,"BUREAU OF DEMOCRACY, HUMAN RIGHTS AND LABOR, STATE, DEPARTMENT OF",Bureau of Democracy,79
-DOS,"BUREAU OF DIPLOMATIC SECURITY, STATE, DEPARTMENT OF",Bureau of Diplomatic Security,80
-DOS,"BUREAU OF EAST ASIAN AND PACIFIC AFFAIRS  , STATE, DEPARTMENT OF",Bureau of East Asian and Pacific Affairs,81
-DOS,"BUREAU OF ECONOMIC AND BUSINESS AFFAIRS, STATE, DEPARTMENT OF",Bureau of Economic and Business Affairs,82
-DOS,"BUREAU OF EDUCATIONAL AND CULTURAL AFFAIRS, STATE, DEPARTMENT OF",Bureau of Educational and Cultural Affairs,83
-DOS,"BUREAU OF ENERGY RESOURCES, STATE, DEPARTMENT OF",Bureau of Energy Resouces,84
-DOS,"BUREAU OF EUROPEAN AND EURASIAN AFFAIRS, STATE, DEPARTMENT OF",Bureau of European and Eurasian Affairs,85
-DOS,"BUREAU OF INTELLIGENCE AND RESEARCH, STATE, DEPARTMENT OF",Bureau of Intelligence and Research,86
-DOS,"BUREAU OF INTERNATIONAL INFORMATION PROGRAMS, STATE, DEPARTMENT OF",Bureau of International Information Programs,87
-DOS,"BUREAU OF INTERNATIONAL NARCOTICS AND LAW ENFORCEMENT AFFAIRS, STATE, DEPARTMENT OF",Bureau of International Narcotics and Law Enforcement Affairs,88
-DOS,"BUREAU OF INTERNATIONAL ORGANIZATIONS, STATE, DEPARTMENT OF",Bureau of International Organizations,89
-DOS,"BUREAU OF INTERNATIONAL SECURITY AND NONPROLIFERATION, STATE, DEPARTMENT OF",Bureau of International Security and Nonproliferation,90
-DOS,"BUREAU OF NEAR EASTERN AFFAIRS, STATE, DEPARTMENT OF",Bureau of Near Eastern Affairs,91
-DOS,"BUREAU OF OCEANS & INTL ENVIRONMENTAL & SCIENTIFIC AFFAIRS, STATE, DEPARTMENT OF",Bureau of Oceans and International Environmental and Scientific Affairs,92
-DOS,"BUREAU OF POPULATION, REFUGEES AND MIGRATION, STATE, DEPARTMENT OF","Bureau of Population, Refugees and Migration",93
-DOS,"BUREAU OF WESTERN HEMISPHERE AFFAIRS, STATE, DEPARTMENT OF",Bureau of Western Hemisphere Affairs,94
-DOS,"OFFICE OF OVERSEAS SCHOOLS, STATE, DEPARTMENT OF",Bureau of Overseas Schools,95
-DOS,"OFFICE OF THE COORDINATOR FOR CYBER ISSUES, STATE, DEPARTMENT OF",Office of the Coordinator for Cyber Issues,96
-DOS,"OFFICE OF THE COORDINATOR OF U.S. ASSISTANCE TO EUROPE AND EURASIA, STATE, DEPARTMENT OF",Office of the Coordinator of US Assistance to Europe and Eurasia,97
-DOS,"OFFICE OF THE SECRETARY OF STATE, STATE, DEPARTMENT OF",Office of the Secretary of State,98
-DOS,"OFFICE OF THE UNDER SECRETARY FOR PUBLIC DIPLOMACY AND PUBLIC AFFAIRS, STATE, DEPARTMENT OF",Office of the Undersecretary for Public Diplomacy and Public Affairs,99
-DOS,"OFFICE OF U.S. GLOBAL AIDS COORDINATOR, STATE, DEPARTMENT OF",Office of the US Global AIDS Coordinator,100
-DOS,"OFFICE TO MONITOR AND COMBAT TRAFFICKING IN PERSONS, STATE, DEPARTMENT OF",Office to Monitor and Combat Trafficking in Persons,101
-DOS,"POLITICAL MILITARY AFFAIRS/ WEAPONS REMOVAL AND ABATEMENT, STATE, DEPARTMENT OF",Weapons Removal and Abatement,102
-DOS,"SECRETARY OFFICE REPRESENTIVE TO MUSLIM COMMUNITIES, STATE, DEPARTMENT OF",Secretary's Representative to Muslim Communities,103
-DOS,"SECRETARY'S OFFICE OF GLOBAL WOMEN'S ISSUES, STATE, DEPARTMENT OF",Office of Global Women's Issues,104
-DOS,"STATE, DEPARTMENT OF, STATE, DEPARTMENT OF",Department of State,105
-DOS,"U.S. Permanent Mission to the Organization of American States, STATE, DEPARTMENT OF",US Permanent Mission to the Organization of American States,106
-DOT,"FEDERAL AVIATION ADMINISTRATION, TRANSPORTATION, DEPARTMENT OF",Federal Aviation Administration,107
-DOT,"FEDERAL HIGHWAY ADMINISTRATION, TRANSPORTATION, DEPARTMENT OF",Federal Highway Administration,108
-DOT,"FEDERAL MOTOR CARRIER SAFETY ADMINISTRATION, TRANSPORTATION, DEPARTMENT OF",Federal Motor Carrier Safety Administration,109
-DOT,"FEDERAL RAILROAD ADMINISTRATION, TRANSPORTATION, DEPARTMENT OF",Federal Railroad Administration,110
-DOT,"FEDERAL TRANSIT ADMINISTRATION, TRANSPORTATION, DEPARTMENT OF",Federal Transit Administration,111
-DOT,"MARITIME ADMINISTRATION, TRANSPORTATION, DEPARTMENT OF",Maritime Administration,112
-DOT,"NATIONAL HIGHWAY TRAFFIC SAFETY ADMINISTRATION, TRANSPORTATION, DEPARTMENT OF",National Highway Traffic Safety Administration,113
-DOT,"OFFICE OF THE SECRETARY, TRANSPORTATION, DEPARTMENT OF",Office of the Secretary of Transportation,114
-DOT,"PIPELINE AND HAZARDOUS MATERIALS SAFETY ADMINISTRATON, TRANSPORTATION, DEPARTMENT OF",Pipeline and Hazardous Materials Safety Administration,115
-DRA,"DELTA REGIONAL AUTHORITY, DELTA REGIONAL AUTHORITY",Delta Regional Authority,116
-EAC,"ELECTION ASSISTANCE COMMISSION, ELECTION ASSISTANCE COMMISSION",Election Assistance Administration,117
-ED,"EDUCATION, DEPARTMENT OF, EDUCATION, DEPARTMENT OF",Department of Education,118
-ED,"INSTITUTE OF EDUCATION SCIENCES, EDUCATION, DEPARTMENT OF",Institute of Education Sciences,119
-ED,"Office of Career, Technical, and Adult Education, EDUCATION, DEPARTMENT OF","Office of Career, Technical and Adult Education",120
-ED,"OFFICE OF ELEMENTARY AND SECONDARY EDUCATION, EDUCATION, DEPARTMENT OF",Office of Elementary and Secondary Education,121
-ED,"OFFICE OF FEDERAL STUDENT AID, EDUCATION, DEPARTMENT OF",Office of Federal Student Aid,122
-ED,"OFFICE OF HUMAN RESOURCES AND ADMINISTRATION, EDUCATION, DEPARTMENT OF",Office of Human Resources and Administration,123
-ED,"OFFICE OF POSTSECONDARY EDUCATION, EDUCATION, DEPARTMENT OF",Office of Postsecondary Education,124
-ED,"OFFICE OF SPECIAL EDUCATION AND REHABILITATIVE SERVICES, EDUCATION, DEPARTMENT OF",Office of Special Education and Rehabilitative Services,125
-ED,"OII - OFFICE OF INNOVATION AND IMPROVEMENT, EDUCATION, DEPARTMENT OF",Office of Innovation and Improvement,126
-EEOC,"EQUAL EMPLOYMENT OPPORTUNITY COMMISSION, EQUAL EMPLOYMENT OPPORTUNITY COMMISSION",Equal Employment Opportunity Commission,127
-EOP,"EXECUTIVE OFFICE OF THE PRESIDENT, EXECUTIVE OFFICE OF THE PRESIDENT",Executive Office of the President,128
-EPA,"ENVIRONMENTAL PROTECTION AGENCY, ENVIRONMENTAL PROTECTION AGENCY",Environmental Protection Agency,129
-EXIM,"EXPORT-IMPORT BANK OF THE U.S., EXPORT-IMPORT BANK OF THE US",Export-Import Bank,130
-FCC,"FEDERAL COMMUNICATIONS COMMISSION, FEDERAL COMMUNICATIONS COMMISSION",Federal Communications Commission,131
-FFIEC,"FEDERAL FINANCIAL INSTITUTIONS EXAMINATION COUNCIL APPRAISAL SUBCOMMITTEE, FEDERAL FINANCIAL INSTITUTIONS EXAMINATION COUNCIL APPRAISAL SUBCOMMITTEE",Federal Financial Institutions Examination Council Appraisal Subcommittee,132
-FMCS,"FEDERAL MEDIATION AND CONCILIATION SERVICE, FEDERAL MEDIATION AND CONCILIATION SERVICE",Federal Mediation and Conciliation Service,133
-GSA,"GENERAL SERVICES ADMINISTRATION, GENERAL SERVICES ADMINISTRATION",General Services Administration,134
-HHS,"ADMINISTRATION FOR CHILDREN AND FAMILIES, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",Administration for Children and Families,135
-HHS,"ADMINISTRATION FOR COMMUNITY LIVING (ACL), HEALTH AND HUMAN SERVICES, DEPARTMENT OF",Administration for Community Living,136
-HHS,"AGENCY FOR HEALTHCARE RESEARCH AND QUALITY, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",Agency for Healthcare Research and Quality,137
-HHS,"CDC NATIONAL CENTER FOR CHRONIC DISEASE PREVENTION AND HEALTH PROMOTION, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",CDC Center for Chronic Disease Prevention and Health Promotion,138
-HHS,"CENTERS FOR DISEASE CONTROL AND PREVENTION, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",Centers of Disease Control and Prevention,139
-HHS,"CENTERS FOR MEDICARE AND MEDICAID SERVICES, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",Centers for Medicare and Medicaid Services,140
-HHS,"CMS CENTER FOR MEDICARE AND MEDICAID INNOVATION, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",CMS Center for Medicare and Medicaid Innovation,141
-HHS,"FOOD AND DRUG ADMINISTRATION, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",Food and Drug Administration,142
-HHS,"HEALTH RESOURCES AND SERVICES ADMINISTRATION, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",Health Resources and Services Administration,143
-HHS,"IMMED OFFICE OF THE SECRETARY OF HEALTH AND HUMAN SERVICES, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",Office of the Secretary of Health and Human Services,144
-HHS,"INDIAN HEALTH SERVICE, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",Indian Health Service,145
-HHS,"NATIONAL INSTITUTES OF HEALTH, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",National Institutes of Health,146
-HHS,"OASH IMMEDIATE OFFICE OF THE ASSISTANT SECRETARY FOR HEALTH, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",Office of the Assistant Secretary of Health and Human Services,147
-HHS,"OFFICE OF ASSISTANT SECRETARY FOR HEALTH, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",Office of the Assistant Secretary of Health and Human Services,148
-HHS,"OFFICE OF THE ASSISTANT SECRETARY FOR ADMINISTRATION (ASA), HEALTH AND HUMAN SERVICES, DEPARTMENT OF",Office of the Assistant Secretary of Health and Human Services,149
-HHS,"SUBSTANCE ABUSE AND MENTAL HEALTH SERVICES ADMINISTRATION, HEALTH AND HUMAN SERVICES, DEPARTMENT OF",Substance Abuse and Mental Health Services Administration,150
-HUD,"ASSISTANT SECRETARY FOR COMMUNITY PLANNING AND DEVELOPMENT, HOUSING AND URBAN DEVELOPMENT, DEPARTMENT OF",Assistant Secretary for Community Planning and Development,151
-HUD,"ASSISTANT SECRETARY FOR FAIR HOUSING AND EQUAL OPPORTUNITY, HOUSING AND URBAN DEVELOPMENT, DEPARTMENT OF",Assistant Secretary for Fair Housing and Equal Opportunity,152
-HUD,"ASSISTANT SECRETARY FOR POLICY DEVELOPMENT AND RESEARCH, HOUSING AND URBAN DEVELOPMENT, DEPARTMENT OF",Assistant Secretary for Policy Development and Research,153
-HUD,"ASSISTANT SECRETARY FOR PUBLIC AND INDIAN HOUSING, HOUSING AND URBAN DEVELOPMENT, DEPARTMENT OF",Assistant Secretary for Public and Indian Housing,154
-HUD,"ASST SECRETARY FOR HOUSING--FEDERAL HOUSING COMMISSIONER, HOUSING AND URBAN DEVELOPMENT, DEPARTMENT OF",Assistant Secretary for Housing,155
-HUD,"HOUSING AND URBAN DEVELOPMENT, DEPARTMENT OF, HOUSING AND URBAN DEVELOPMENT, DEPARTMENT OF",Department of Housing and Urban Development,156
-HUD,"OFFICE OF LEAD HAZARD CONTROL AND HEALTHY HOMES, HOUSING AND URBAN DEVELOPMENT, DEPARTMENT OF",Office of Lead Hazard Control and Healthy Homes,157
-IAF,"Inter-American Foundation, Inter-American Foundation",Inter-American Foundation,158
-IMLS,"THE INSTITUTE OF MUSEUM AND LIBRARY SERVICES, THE INSTITUTE OF MUSEUM AND LIBRARY SERVICES",Institute for Museum and Library Services,159
-JUSFC,"JAPAN-U.S. FRIENDSHIP COMMISSION, JAPAN-US FRIENDSHIP COMMISSION",Japan-US Friendship Commission,160
-MCC,"MILLENNIUM CHALLENGE CORPORATION, MILLENNIUM CHALLENGE CORPORATION",Millennium Challenge Corporation,161
-NARA,"NATIONAL ARCHIVES AND RECORDS ADMINISTRATION, NATIONAL ARCHIVES AND RECORDS ADMINISTRATION",National Archives and Records Administration,162
-NASA,"NATIONAL AERONAUTICS AND SPACE ADMINISTRATION, NATIONAL AERONAUTICS AND SPACE ADMINISTRATION",National Aeronautics and Space Administration,163
-NCUA,"NATIONAL CREDIT UNION ADMINISTRATION, NATIONAL CREDIT UNION ADMINISTRATION",National Credit Union Administration,164
-NEA,"NATIONAL ENDOWMENT FOR THE ARTS, NATIONAL ENDOWMENT FOR THE ARTS",National Endowment for the Arts,165
-NEH,"NATIONAL ENDOWMENT FOR THE HUMANITIES, NATIONAL ENDOWMENT FOR THE HUMANITIES",National Endowment for the Humanities,166
-ARC,"APPALACHIAN REGIONAL COMMISSION, APPALACHIAN REGIONAL COMMISSION",Appalachian Regional Commission,167
-BGSF,"BARRY GOLDWATER SCHOLARSHIP AND EXCELLENCE IN EDUCATION FUND, BARRY GOLDWATER SCHOLARSHIP AND EXCELLENCE IN EDUCATION FUND",Barry Goldwater Scholarship Fund,168
-GCRC,"GULF COAST ECOSYSTEM RESTORATION COUNCIL, GULF COAST ECOSYSTEM RESTORATION COUNCIL",Gulf Coast Ecosystem Restoration Council,169
-IMLS,"Institute of Museum and Library Services, Institute of Museum and Library Services",Institute for Museum and Library Services,170
-NCD,"National Council on Disability, National Council on Disability",National Council on Disability,171
-NBRC,"NORTHERN BORDER REGIONAL COMMISSION, NORTHERN BORDER REGIONAL COMMISSION",Northern Border Regional Commission,172
-VEF,"VIETNAM EDUCATION FOUNDATION, VIETNAM EDUCATION FOUNDATION",Vietnam Education Foundation,173
-NRC,"NUCLEAR REGULATORY COMMISSION, NUCLEAR REGULATORY COMMISSION",Nuclear Regulatory Commission,174
-NSF,"NATIONAL SCIENCE FOUNDATION, NATIONAL SCIENCE FOUNDATION",National Science Foundation,175
-OPIC,"OVERSEAS PRIVATE INVESTMENT CORPORATION, OVERSEAS PRIVATE INVESTMENT CORPORATION",Overseas Private Investment Corporation,176
-PBGC,"PENSION BENEFIT GUARANTY CORPORATION, PENSION BENEFIT GUARANTY CORPORATION",Pension Benefit Guaranty Corporation,177
-PC,"PEACE CORPS, PEACE CORPS",Peace Corps,178
-RRB,"RAILROAD RETIREMENT BOARD, RAILROAD RETIREMENT BOARD",Railroad Retirement Board,179
-SBA,"SMALL BUSINESS ADMINISTRATION, SMALL BUSINESS ADMINISTRATION",Small Business Administration,180
-SSA,"SOCIAL SECURITY ADMINISTRATION, SOCIAL SECURITY ADMINISTRATION",Social Security Administration,181
-TREAS,"COMMUNITY DEVELOPMENT FINANCIAL INSTITUTIONS, TREASURY, DEPARTMENT OF THE",Community Development Financial Institutions,182
-TREAS,"DEPARTMENTAL OFFICES, TREASURY, DEPARTMENT OF THE",Departmental Offices,183
-TREAS,"INTERNAL REVENUE SERVICE, TREASURY, DEPARTMENT OF THE",Internal Revenue Service,184
-TREAS,"TREASURY, DEPARTMENT OF THE, TREASURY, DEPARTMENT OF THE",Department of the Treasury,185
-UDALL,"MORRIS K. UDALL SCHOLARSHIP AND EXCELLENCE IN NATIONAL ENVIRONMENTAL POLICY FOUNDATION, MORRIS K UDALL SCHOLARSHIP AND EXCELLENCE IN NATIONAL ENVIRONMENTAL POLICY FOUNDATION",Morris K. Udall Scholarship Foundation,186
-USAID,"AGENCY FOR INTERNATIONAL DEVELOPMENT, AGENCY FOR INTERNATIONAL DEVELOPMENT",Agency for International Development,187
-USDA,"AGRICULTURAL MARKETING SERVICE, AGRICULTURE, DEPARTMENT OF",Agricultural Marketing Service,188
-USDA,"AGRICULTURAL RESEARCH SERVICE, AGRICULTURE, DEPARTMENT OF",Agricultural Research Service,189
-USDA,"ANIMAL AND PLANT HEALTH INSPECTION SERVICE, AGRICULTURE, DEPARTMENT OF",Animal and Plant Health Inspection Service,190
-USDA,"ECONOMIC RESEARCH SERVICE, AGRICULTURE, DEPARTMENT OF",Economic Research Service,191
-USDA,"FARM SERVICE AGENCY, AGRICULTURE, DEPARTMENT OF",Farm Service Agency,192
-USDA,"FOOD AND NUTRITION SERVICE, AGRICULTURE, DEPARTMENT OF",Food and Nutrition Service,193
-USDA,"FOOD SAFETY AND INSPECTION SERVICE, AGRICULTURE, DEPARTMENT OF",Food Safety and Inspection Service,194
-USDA,"FOREIGN AGRICULTURAL SERVICE, AGRICULTURE, DEPARTMENT OF",Foreign Agricultural Service,195
-USDA,"FOREST SERVICE, AGRICULTURE, DEPARTMENT OF",Forest Service,196
-USDA,"NATIONAL AGRICULTURAL STATISTICS SERVICE, AGRICULTURE, DEPARTMENT OF",National Agricultural Statistics Service,197
-USDA,"NATIONAL INSTITUTE OF FOOD AND AGRICULTURE, AGRICULTURE, DEPARTMENT OF",National Institutes of Food and Agriculture,198
-USDA,"NATURAL RESOURCES CONSERVATION SERVICE, AGRICULTURE, DEPARTMENT OF",Natural Resources Conservation Service,199
-USDA,"RISK MANAGEMENT AGENCY, AGRICULTURE, DEPARTMENT OF",Risk Management Agency,200
-USDA,"RURAL BUSINESS COOPERATIVE SERVICE, AGRICULTURE, DEPARTMENT OF",Rural Business Cooperative Service,201
-USDA,"RURAL HOUSING SERVICE, AGRICULTURE, DEPARTMENT OF",Rural Housing Service,202
-USDA,"RURAL UTILITIES SERVICE, AGRICULTURE, DEPARTMENT OF",Rural Utilities Service,203
-USDA,"USDA, Office of Partnerships and Public Engagement, AGRICULTURE, DEPARTMENT OF",Office of Partnerships and Public Engagement,204
-USDA,"USDA, OFFICE OF THE CHIEF ECONOMIST, AGRICULTURE, DEPARTMENT OF",Office of the Chief Economist,205
-USIP,"UNITED STATES INSTITUTE OF PEACE, UNITED STATES INSTITUTE OF PEACE",United States Institute of Peace,206
-VA,"DIRECTORY/NATIONAL CEMETERY ADMINISTRATION, VETERANS AFFAIRS, DEPARTMENT OF",National Cemetery Administration,207
-VA,"NATIONAL CEMETERY SYSTEM, VETERANS AFFAIRS, DEPARTMENT OF",National Cemetery System,208
-VA,"VA HEALTH ADMINISTRATION CENTER, VETERANS AFFAIRS, DEPARTMENT OF",VA Health Administration Center,209
-VA,"VETERANS AFFAIRS, DEPARTMENT OF, VETERANS AFFAIRS, DEPARTMENT OF",Department of Veterans Affairs,210
-VA,"VETERANS BENEFITS ADMINISTRATION, VETERANS AFFAIRS, DEPARTMENT OF",Veterans Benefits Administration,211
+Shortname,SubAgency,Subkey
+DOD,ACC-APG,223
+HHS,Administration for Children and Families,135
+HHS,Administration for Community Living,136
+DOD,Advanced Research Projects Agency,19
+HHS,ADVANCED RESEARCH PROJECTS AGENCY FOR HEALTH (ARPA-H),231
+HHS,Agency for Healthcare Research and Quality,137
+USAID,Agency for International Development,187
+USDA,Agricultural Marketing Service,188
+USDA,Agricultural Research Service,189
+USDA,Animal and Plant Health Inspection Service,190
+ARC,Appalachian Regional Commission,167
+HUD,Assistant Secretary for Community Planning and Development,151
+HUD,Assistant Secretary for Fair Housing and Equal Opportunity,152
+HUD,Assistant Secretary for Housing,155
+HUD,Assistant Secretary for Policy Development and Research,153
+HUD,Assistant Secretary for Public and Indian Housing,154
+DOS,Bureau of African Affairs,76
+DOS,BUREAU OF ARMS CONTROL AND NONPROLIFERATION,229
+DOS,Bureau of Conflict and Stabilization Operations,77
+DOS,Bureau of Counterterrorism,78
+DOS,Bureau of Democracy,79
+DOS,Bureau of Diplomatic Security,80
+DOS,BUREAU OF DISASTER AND HUMANITARIAN RESPONSE,227
+DOS,Bureau of East Asian and Pacific Affairs,81
+DOS,Bureau of Economic and Business Affairs,82
+DOS,Bureau of Educational and Cultural Affairs,83
+DOS,Bureau of Energy Resouces,84
+DOS,Bureau of European and Eurasian Affairs,85
+DOS,BUREAU OF GLOBAL HEALTH SECURITY AND DIPLOMACY,228
+DOI,Bureau of Indian Affairs,41
+DOS,Bureau of Intelligence and Research,86
+DOS,Bureau of International Information Programs,87
+DOL,Bureau of International Labor Affairs,64
+DOS,Bureau of International Narcotics and Law Enforcement Affairs,88
+DOS,Bureau of International Security and Nonproliferation,90
+DOJ,Bureau of Justice Assistance,63
+DOL,Bureau of Labor Statistics,65
+DOI,Bureau of Land Management,42
+DOS,Bureau of Near Eastern Affairs,91
+DOI,Bureau of Ocean Energy Management,43
+DOS,Bureau of Oceans and International Environmental and Scientific Affairs,92
+DOS,Bureau of Overseas Schools,95
+DOS,"Bureau of Population, Refugees and Migration",93
+DOI,Bureau of Reclamation,44
+DOI,Bureau of Safety and Environmental Enforcement,45
+DOS,Bureau of Western Hemisphere Affairs,94
+HHS,CDC Center for Chronic Disease Prevention and Health Promotion,138
+HHS,Centers for Medicare and Medicaid Services,140
+HHS,Centers of Disease Control and Prevention,139
+TREAS,Community Development Financial Institutions,182
+DOJ,Community-Oriented Policing Service,55
+CPSC,Consumer Product Safety Commission,3
+CNCS,Corporation for National and Community Service,2
+CNCS,CORPORATION FOR NATIONAL AND COMMUNITY SERVICE,234
+DHS,Countering Weapons of Mass Destruction,5
+DHS,Cybersecurity and Infrastructure Security Agency,6
+DOD,Defense Health Agency,20
+DOD,DEFENSE HUMAN RESOURCES ACTIVITY,222
+DOD,Defense Intelligence Agency,21
+DOD,Defense Logistics Agency,22
+DOD,Defense POW/MIA Accounting Agency,23
+DOD,DEFENSE SECURITY COOPERATION AGENCY (DSCA),218
+DOD,Defense Threat Reduction Agency,24
+DRA,Delta Regional Authority,116
+DC,Denali Commission,4
+DOD,Department of Defense,25
+DOD,Department of Defense,27
+DOD,Department of Defense Education Activity,26
+ED,Department of Education,118
+DOE,Department of Energy,39
+HUD,Department of Housing and Urban Development,156
+DOJ,Department of Justice,60
+DOL,Department of Labor,69
+DOS,Department of State,105
+DOD,Department of the Air Force,28
+DOD,Department of the Army,29
+DOI,Department of the Interior,49
+DOD,Department of the Navy,30
+TREAS,Department of the Treasury,185
+VA,Department of Veterans Affairs,210
+DOI,Departmental Offices,46
+TREAS,Departmental Offices,183
+DOC,Economic Development Administration,12
+USDA,Economic Research Service,191
+EAC,Election Assistance Administration,117
+DOL,Employment and Training Administration,68
+EPA,Environmental Protection Agency,129
+EOP,Executive Office of the President,128
+USDA,Farm Service Agency,192
+DOT,Federal Aviation Administration,107
+FCC,Federal Communications Commission,131
+DHS,Federal Emergency Management Agency,7
+DOT,Federal Highway Administration,108
+DOT,Federal Motor Carrier Safety Administration,109
+DOT,Federal Railroad Administration,110
+DOT,Federal Transit Administration,111
+HHS,Food and Drug Administration,142
+USDA,Food and Nutrition Service,193
+USDA,Food Safety and Inspection Service,194
+USDA,Foreign Agricultural Service,195
+USDA,Forest Service,196
+GCRC,Gulf Coast Ecosystem Restoration Council,169
+HHS,HEALTH AND HUMAN SERVICES,232
+HHS,Health Resources and Services Administration,143
+USDA,IMMEDIATE OFFICE OF THE SECRETARY OF AGRICULTURE,212
+HHS,Indian Health Service,145
+IMLS,Institute for Museum and Library Services,159
+IMLS,Institute for Museum and Library Services,170
+ED,Institute of Education Sciences,119
+DOI,Insular Affairs,48
+IAF,Inter-American Foundation,158
+TREAS,Internal Revenue Service,184
+DOC,International Trade Administration,13
+JUSFC,Japan-US Friendship Commission,160
+DOT,Maritime Administration,112
+MCC,Millennium Challenge Corporation,161
+DOL,Mine Safety and Health Administration,70
+DOC,Minority Business Development Agency,14
+NASA,National Aeronautics and Space Administration,163
+USDA,National Agricultural Statistics Service,197
+NARA,National Archives and Records Administration,162
+VA,National Cemetery Administration,207
+VA,National Cemetery System,208
+NCUA,National Credit Union Administration,164
+NEA,National Endowment for the Arts,165
+NEH,National Endowment for the Humanities,166
+DOD,National Guard Bureau,32
+DOT,National Highway Traffic Safety Administration,113
+DOC,National Institute of Standards and Technology,15
+USDA,National Institutes of Food and Agriculture,198
+HHS,National Institutes of Health,146
+DOE,National Nuclear Security Administration,40
+DOC,National Oceanic and Atmospheric Administration,16
+DOI,National Park Service,50
+NSF,National Science Foundation,175
+DOD,National Security Agency,33
+DOC,National Telecommunications and Information Administration,17
+DOI,NATIVE HAWAIIAN RELATIONS (00023),224
+USDA,Natural Resources Conservation Service,199
+DOI,NATURAL RESOURCES REVENUE (00024),226
+DOD,NAVSEA HQ,219
+NRC,Nuclear Regulatory Commission,174
+DOL,Occupational Safety and Health Administration,71
+ED,"Office of Career, Technical and Adult Education",120
+DOL,Office of Disability Employment Policy,72
+HHS,OFFICE OF DISEASE PREVENTION AND HEALTH PROMOTION,233
+DOD,Office of Economic Adjustment,34
+ED,Office of Elementary and Secondary Education,121
+ED,Office of Federal Student Aid,122
+DOS,Office of Global Women's Issues,104
+ED,Office of Innovation and Improvement,126
+DOJ,Office of Justice Programs,61
+HUD,Office of Lead Hazard Control and Healthy Homes,157
+DOD,OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION,216
+USDA,Office of Partnerships and Public Engagement,204
+ED,Office of Postsecondary Education,124
+DOD,OFFICE OF SECRETARY OF DEF POLICY,217
+ED,Office of Special Education and Rehabilitative Services,125
+DOI,Office of Surface Mining,51
+DOD,Office of the Assistant Secretary - Strategy and Requirements,35
+HHS,Office of the Assistant Secretary of Health and Human Services,147
+HHS,Office of the Assistant Secretary of Health and Human Services,148
+USDA,Office of the Chief Economist,205
+DOS,Office of the Coordinator for Cyber Issues,96
+DOS,Office of the Coordinator of US Assistance to Europe and Eurasia,97
+DOD,Office of the Secretary of Defense,31
+DOD,Office of the Secretary of Defense,36
+HHS,Office of the Secretary of Health and Human Services,144
+DOS,Office of the Secretary of State,98
+DOI,Office of the Secretary of the Interior,52
+DOT,Office of the Secretary of Transportation,114
+DOS,Office of the Undersecretary for Public Diplomacy and Public Affairs,99
+DOS,Office of the US Global AIDS Coordinator,100
+DOJ,Office on Violence Against Women,62
+DOS,Office to Monitor and Combat Trafficking in Persons,101
+DOD,ONR,220
+OPIC,Overseas Private Investment Corporation,176
+PBGC,Pension Benefit Guaranty Corporation,177
+DOT,Pipeline and Hazardous Materials Safety Administration,115
+RRB,Railroad Retirement Board,179
+USDA,Risk Management Agency,200
+USDA,Rural Business Cooperative Service,201
+USDA,Rural Housing Service,202
+USDA,Rural Utilities Service,203
+DHS,Science and Technology,8
+DOS,Secretary's Representative to Muslim Communities,103
+SBA,Small Business Administration,180
+SSA,Social Security Administration,181
+DOD,SPAWAR,221
+HHS,Substance Abuse and Mental Health Services Administration,150
+USDA,U.S. CODEX OFFICE,214
+DHS,U.S. SECRET SERVICE,235
+DOD,Uniformed Services University of the Health Sciences,38
+BBG,United States Agency for Global Media,1
+USIP,United States Institute of Peace,206
+DFC,UNITED STATES INTERNATIONAL DEVELOPMENT FINANCE CORPORATION,230
+DOD,US Army Corps of Engineers,37
+DOC,US Census Bureau,18
+DHS,US Citizenship and Immigration Services,9
+DHS,US Coast Guard,10
+DOI,US Fish and Wildlife Service,53
+DOI,US Geological Survey,54
+DHS,US Immigration and Customs Enforcement,11
+DOS,US Permanent Mission to the Organization of American States,106
+DOI,US WILDLAND FIRE CONTRACTING ACTIVITY,225
+USDA,USDA,213
+VA,VA Health Administration Center,209
+VA,Veterans Benefits Administration,211
+DOL,Veterans Employment and Training Services,75
+DOD,WASHINGTON HEADQUARTERS SERVICES (WHS),215
+DOS,Weapons Removal and Abatement,102
+DOL,Women's Bureau,66

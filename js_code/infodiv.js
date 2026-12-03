@@ -75,6 +75,7 @@ for (var i=0;i<as.length;i++)
 function UpdateObjectives() {
 
 document.getElementById("descDiv").innerHTML = "";
+document.getElementById("descDiv").style.whiteSpace = "pre-wrap";
 
 var descprogram = document.getElementById('ddlPrograms').value;
 
@@ -131,6 +132,23 @@ var formulaprogram = document.getElementById('ddlPrograms').value;
 
 var as=$(formula).filter(function (i,n){return String(n.Code)===String(formulaprogram)});
 
+// Keep the existing structured JSON display for programs that have legacy formula data.
+// Newer programs without that structure use the separate narrative source below.
+if (as.length === 0 && typeof formula_narrative !== "undefined") {
+	var narrative = formula_narrative.find(function (n) { return String(n.Code) === String(formulaprogram); });
+	if (narrative) {
+		var narrativeTitle = document.createElement("b");
+		narrativeTitle.textContent = "Program Formula and Matching Requirements";
+		document.getElementById("formulaDiv").appendChild(narrativeTitle);
+		document.getElementById("formulaDiv").appendChild(document.createElement("hr"));
+		var narrativeText = document.createElement("div");
+		narrativeText.style.whiteSpace = "pre-wrap";
+		narrativeText.textContent = narrative.formulaText || "";
+		document.getElementById("formulaDiv").appendChild(narrativeText);
+	}
+	return;
+}
+
 if (as.length > 0)  {
 document.getElementById("formulaDiv").innerHTML = "<b>Program Formula</b><hr>";
 }
@@ -146,7 +164,7 @@ for (var i=0;i<as.length;i++)
 	}
 	
 	var matchings = as[i].typesmatching;
-	var matchdesc = as[i].matchingdescription.replaceAll("\ufffd", "'");
+	var matchdesc = (as[i].matchingdescription || "").replaceAll("\ufffd", "'");
 	if (matchings === true) {
 	document.getElementById("formulaDiv").innerHTML += "<br><br><br><b>Program Matching</b><hr>This program has a requirement that the recipient spend matching funds."
 			if (matchdesc != "") {
@@ -158,7 +176,7 @@ for (var i=0;i<as.length;i++)
 	}
 	
 	var moes = as[i].typesmoe;
-	var moedesc = as[i].moedescription.replaceAll("\ufffd", "'");
+	var moedesc = (as[i].moedescription || "").replaceAll("\ufffd", "'");
 	if (moes === true) {
 	document.getElementById("formulaDiv").innerHTML += "<br><br><br><b>Program Maintenance of Effort</b><hr>This program requires that the recipient maintain existing effort in areas covered by the program guidelines."
 			if (moedesc != "") {

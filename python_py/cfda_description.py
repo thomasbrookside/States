@@ -1,48 +1,30 @@
-import xmltodict
-import pandas as pd
+"""Export the curated program descriptions CSV as a browser data object."""
+
 import csv
 import json
-
-def csv_to_json(csvFilePath, jsonFilePath):
-    jsonArray = []
-      
-    #read csv file
-    with open(csvFilePath, encoding='utf-8') as csvf: 
-        #load csv file data using csv library's dictionary reader
-        csvReader = csv.DictReader(csvf) 
-
-        #convert each csv row into python dict
-        for row in csvReader: 
-            #add this python dict to json array
-            jsonArray.append(row)
-  
-    #convert python jsonArray to JSON String and write to file
-    with open(jsonFilePath, 'a', encoding='utf-8') as jsonf: 
-        jsonString = json.dumps(jsonArray, indent=4)
-        jsonf.write(jsonString)
-
 from pathlib import Path
 
+
 SCRIPT_DIR = Path(__file__).resolve().parent
-ASSISTANCE_DIR = SCRIPT_DIR.parent / 'assistance_listings'
-csvFile = ASSISTANCE_DIR / 'AssistanceListings_DataGov_PUBLIC_CURRENT.csv'
-destFile = ASSISTANCE_DIR / 'objectives.csv'
-jsonFile = SCRIPT_DIR / 'data_results' / 'cfda_description.js'
+ASSISTANCE_DIR = SCRIPT_DIR.parent / "assistance_listings"
+DATA_DIR = SCRIPT_DIR / "data_results"
+SOURCE_FILE = ASSISTANCE_DIR / "objectives.csv"
+OUTPUT_FILE = DATA_DIR / "cfda_description.js"
 
-df = pd.read_csv(csvFile, usecols=['Program Number','Objectives (050)'], dtype={'Program Number': str,'Objectives (050)': str})
 
-df.rename(columns = {'Program Number':'Code', 'Objectives (050)': 'Objectives'}, inplace = True) 
-df.set_index('Code', inplace = True)
+def main():
+    with SOURCE_FILE.open("r", newline="", encoding="utf-8-sig") as source:
+        records = list(csv.DictReader(source))
 
-make_csv_data = df.to_csv(destFile, index = True) 
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(
+        "var cfda_descriptions =\n"
+        + json.dumps(records, ensure_ascii=False, indent=2)
+        + ";\n",
+        encoding="utf-8",
+    )
+    print(f"Wrote {len(records)} descriptions to {OUTPUT_FILE}")
 
-f = open(jsonFile, "w")
-f.write("var cfda_descriptions = ")
-f.close()
 
-csv_to_json(destFile, jsonFile)
-
-g = open(jsonFile, "a")
-g.write(";")
-g.close()
-
+if __name__ == "__main__":
+    main()

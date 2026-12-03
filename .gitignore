@@ -3,3 +3,5 @@
 /python_py/data_results/.cfda_by_county_year_spend_checkpoint.csv
 /python_py/data_results/cfda_by_county_year_spend_errors.csv
 /python_py/data_results/.cfda_by_state_spend_checkpoint/
+/python_py/data_results/.cfda_spend_year_state_checkpoint/
+/python_py/data_results/.cfda_by_county_spend_checkpoint/

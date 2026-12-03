@@ -1,110 +1,357 @@
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <title>Interaction and styling GeoJSON with Leaflet.js</title>
-	<meta charset="utf-8">
-	<link rel="stylesheet" href="leaflet/leaflet.css" />
-	<script src="leaflet/leaflet.js"></script>
-	<script src="counties.js"></script>
-	<link rel="stylesheet" href="spending_style.css">
-	<style type="text/css">
-#map {
-    position: absolute;
-    z-index: 9;
-	top: 10px;
-	left: 70px;
-	height: 770px;
-	width: 60%;
-	box-shadow: 4px 3px 8px 1px #969696;
-  	-webkit-box-shadow: 4px 3px 8px 1px #969696;
-}
-	</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>County Spending</title>
+  <link rel="stylesheet" href="leaflet/leaflet.css">
+  <link rel="stylesheet" href="spending_style.css">
+  <script src="leaflet/leaflet.js"></script>
+  <script src="counties.js"></script>
+  <script src="https://d3js.org/d3.v4.min.js"></script>
+  <style>
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+    }
 
+    #pageLayout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(360px, 0.9fr);
+      gap: 20px;
+      box-sizing: border-box;
+      min-height: 100vh;
+      padding: 12px;
+    }
+
+    #map {
+      z-index: 1;
+      width: 100%;
+      height: calc(100vh - 24px);
+      min-height: 540px;
+      box-shadow: 4px 3px 8px 1px #969696;
+    }
+
+    #chartPanel {
+      align-self: start;
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 370px;
+      padding: 18px 16px 12px;
+      background: #fff;
+      box-shadow: 4px 3px 8px 1px #969696;
+    }
+
+    #chartTitle {
+      margin: 0 0 5px;
+      color: #162907;
+      font-size: 19px;
+      line-height: 1.3;
+    }
+
+    #chartSubtitle,
+    #chartStatus {
+      margin: 0 0 12px;
+      color: #555;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    #chartStatus[hidden] {
+      display: none;
+    }
+
+    #annualChart {
+      width: 100%;
+      min-height: 290px;
+    }
+
+    #annualChart svg {
+      display: block;
+      width: 100%;
+      font: 11px sans-serif;
+    }
+
+    .chart-bar {
+      fill: #162907;
+    }
+
+    .chart-axis path,
+    .chart-axis line {
+      stroke: #777;
+      shape-rendering: crispEdges;
+    }
+
+    @media (max-width: 900px) {
+      #pageLayout {
+        display: flex;
+        flex-direction: column;
+      }
+
+      #map {
+        height: 68vh;
+        min-height: 420px;
+      }
+
+      #chartPanel {
+        min-height: 360px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #pageLayout {
+        gap: 12px;
+        padding: 8px;
+      }
+
+      #map {
+        min-height: 350px;
+      }
+
+      #chartPanel {
+        padding: 14px 10px 8px;
+      }
+    }
+  </style>
 </head>
 <body>
-	<div id="map"></div>
-	<script type="text/javascript">
+  <main id="pageLayout">
+    <div id="map" aria-label="Selected county map"></div>
+    <section id="chartPanel" aria-labelledby="chartTitle">
+      <h1 id="chartTitle">Annual county spending</h1>
+      <p id="chartSubtitle">Calendar-year obligations from 2014 through the current year. The current year is partial.</p>
+      <p id="chartStatus" role="status" aria-live="polite">Loading county spending…</p>
+      <div id="annualChart"></div>
+    </section>
+  </main>
 
-  var url = window.location.href
+  <script>
+    var query = new URLSearchParams(window.location.search);
+    var countySelection = query.get("id") || "";
+    var stateFips = (query.get("state") || countySelection.substring(0, 2)).padStart(2, "0");
+    var countyFips = countySelection.slice(-3).padStart(3, "0");
+    var cfda = query.get("cfda") || "";
+    var chartResults = [];
 
-  var cselection = /id=([^&]+)/.exec(url)[1]; 
-  
-  var stateid = cselection.substring(0,2);
-  
-  var countyid = cselection.substring(2)
+    var selectedCounty = geojson[0].features.filter(function(feature) {
+      return feature.properties.STATE === stateFips && feature.properties.COUNTY === countyFips;
+    })[0];
 
-		var options = {
-			center: [44.1, -72.5],
-			zoom: 7
-		}
+    var countyLabel = selectedCounty ? selectedCounty.properties.NAME + " County" : "Selected county";
+    document.getElementById("chartTitle").textContent =
+      "Annual spending in " + countyLabel + (cfda ? " · CFDA " + cfda : "");
 
+    var map = L.map("map", {
+      center: [39.5, -98.35],
+      zoom: 4,
+      scrollWheelZoom: true
+    });
 
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
 
+    var countyLayer = L.geoJson(geojson, {
+      filter: function(feature) {
+        return feature.properties.STATE === stateFips && feature.properties.COUNTY === countyFips;
+      },
+      style: function() {
+        return {
+          color: "goldenrod",
+          weight: 3,
+          fillColor: "goldenrod",
+          fillOpacity: 0.15
+        };
+      }
+    }).addTo(map);
 
-		var map = L.map('map', options);
-
-		L.tileLayer('http://{s}.tile.osm.org/{z}/{x}/{y}.png', {attribution: 'OSM'})
-		.addTo(map);
-
-		var geoJsonLayer = L.geoJson(geojson,{filter: function(feature, layer) {return feature.properties.STATE==stateid && feature.properties.COUNTY==countyid;}, style: styleFunction})
-		.addTo(map);
-		
-//		var hidestates = L.geoJson(geojson,{filter: function(feature, layer) {return feature.properties.STATE!==stateid}, style: newStyle})
-//		.addTo(map);
-		
-//		var hidecounties = L.geoJson(geojson,{filter: function(feature, layer) {return feature.properties.STATE==stateid && feature.properties.COUNTY!==countyid;}, style: newStyle})
-//		.addTo(map);
-		
-    // function styleFunction(feature) {
-    //   console.log(feature.geometry.type);
-    //   switch (feature.geometry.type) {
-    //     case 'LineString': return {color: "red"}; 
-    //     case 'Polygon': return {color: "green"}; 
-    //   }
-    // }
-
-//    geoJsonLayer.on('mouseover', newStyle);
-//    geoJsonLayer.on('mouseout', function(e) {
-//      geoJsonLayer.resetStyle(e.target);
-//    });
-
-    function newStyle(){
-      return {    
-		"color": "#b6d2f5",
-		"weight": 0,
-		"fillOpacity": 1};
+    if (selectedCounty && countyLayer.getBounds().isValid()) {
+      map.fitBounds(countyLayer.getBounds(), { padding: [12, 12] });
     }
 
-    function styleFunction(){
-      return {    
-		"color": "goldenrod",
-		"weight": 4,
-		"fillcolor": "goldenrod",
-		"fillOpacity": 0.15};
+    var countyTestIcon = L.Icon.extend({
+      options: {
+        iconSize: [24, 20],
+        popupAnchor: [-3, -76],
+        iconAnchor: [1, 1],
+        shadowUrl: "dollarshadow.png",
+        shadowSize: [24, 20],
+        shadowAnchor: [-1, -1]
+      }
+    });
+    var mapIcon = new countyTestIcon({ iconUrl: "dollar2.png" });
+    L.marker([44.2601, -72.5754], { icon: mapIcon }).bindPopup("This is a test.").addTo(map);
+    L.marker([44.2928, -72.6793], { icon: mapIcon }).bindPopup("This is a test.").addTo(map);
+
+    function setChartStatus(message, isError) {
+      var status = document.getElementById("chartStatus");
+      status.textContent = message;
+      status.hidden = !message;
+      status.style.color = isError ? "#9b1c1c" : "#555";
     }
-    
-	const poly = [geoJsonLayer]; 
 
-	const bounds = poly.map(p=>p.getBounds());
-	
-	map.fitBounds(bounds);
-	
-	var natoIcon = L.Icon.extend({
-		options: {
-			iconSize:     [24, 20],
-			popupAnchor:  [-3, -76],
-			iconAnchor: [1, 1],
-			shadowUrl: 'dollarshadow.png',
-			shadowSize: [24, 20],
-			shadowAnchor: [-1, -1]
-		}
-	});
+    function renderChart(rows) {
+      var container = document.getElementById("annualChart");
+      container.innerHTML = "";
+      if (!rows.length) {
+        setChartStatus("No annual spending results were returned for this county and program.", false);
+        return;
+      }
 
-	var mapIcon = new natoIcon({iconUrl: 'dollar2.png'});
+      setChartStatus("", false);
+      var margin = { top: 12, right: 12, bottom: 42, left: 76 };
+      var outerWidth = Math.max(container.clientWidth, 300);
+      var outerHeight = 300;
+      var width = outerWidth - margin.left - margin.right;
+      var height = outerHeight - margin.top - margin.bottom;
+      var x = d3.scaleBand()
+        .domain(rows.map(function(row) { return row.year; }))
+        .range([0, width])
+        .padding(0.25);
+      var minimum = Math.min(0, d3.min(rows, function(row) { return row.amount; }) || 0);
+      var maximum = Math.max(0, d3.max(rows, function(row) { return row.amount; }) || 0);
+      var y = d3.scaleLinear()
+        .domain([minimum, maximum > 0 ? maximum * 1.05 : 1])
+        .nice()
+        .range([height, 0]);
+      var svg = d3.select(container)
+        .append("svg")
+        .attr("viewBox", "0 0 " + outerWidth + " " + outerHeight)
+        .attr("role", "img")
+        .attr("aria-label", "Annual federal spending by calendar year");
+      var chart = svg.append("g")
+        .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+      var zeroY = y(0);
 
-	L.marker([44.2601, -72.5754], {icon: mapIcon}).bindPopup("This is a test.").addTo(map);
-	L.marker([44.2928, -72.6793], {icon: mapIcon}).bindPopup("This is a test.").addTo(map);
-	
-	</script>
+      chart.selectAll(".chart-bar")
+        .data(rows)
+        .enter()
+        .append("rect")
+        .attr("class", "chart-bar")
+        .attr("x", function(row) { return x(row.year); })
+        .attr("width", x.bandwidth())
+        .attr("y", function(row) { return row.amount < 0 ? zeroY : y(row.amount); })
+        .attr("height", function(row) { return Math.abs(y(row.amount) - zeroY); })
+        .append("title")
+        .text(function(row) {
+          return row.year + ": " + d3.format("$,.2f")(row.amount);
+        });
 
+      chart.append("g")
+        .attr("class", "chart-axis")
+        .attr("transform", "translate(0," + height + ")")
+        .call(d3.axisBottom(x).tickValues(rows.map(function(row, index) {
+          return index % Math.ceil(rows.length / 8) === 0 || index === rows.length - 1 ? row.year : null;
+        }).filter(Boolean)));
+
+      chart.append("g")
+        .attr("class", "chart-axis")
+        .call(d3.axisLeft(y).ticks(5).tickFormat(function(value) {
+          return d3.format("$~s")(value);
+        }));
+
+      chart.append("text")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -height / 2)
+        .attr("y", -58)
+        .attr("text-anchor", "middle")
+        .attr("fill", "#444")
+        .text("Obligations");
+    }
+
+    function loadCountyChart() {
+      if (!countySelection || !cfda || !selectedCounty) {
+        setChartStatus("The page URL needs a valid county id and CFDA program code.", true);
+        return;
+      }
+
+      setChartStatus("Looking up the state code…", false);
+      d3.csv("../python_py/data_results/FIPS_State_Codes.csv", function(error, states) {
+        if (error) {
+          setChartStatus("Could not load the state FIPS lookup table.", true);
+          return;
+        }
+
+        var state = states.filter(function(row) {
+          return String(row["FIPS Code"]).padStart(2, "0") === stateFips;
+        })[0];
+        if (!state) {
+          setChartStatus("The state code in this page URL was not found.", true);
+          return;
+        }
+        document.getElementById("chartTitle").textContent =
+          "Annual spending in " + countyLabel + ", " + state["State Name"] +
+          (cfda ? " · CFDA " + cfda : "");
+
+        var endDate = new Date();
+        var endDateText = [
+          endDate.getFullYear(),
+          String(endDate.getMonth() + 1).padStart(2, "0"),
+          String(endDate.getDate()).padStart(2, "0")
+        ].join("-");
+        var requestBody = {
+          group: "calendar_year",
+          filters: {
+            program_numbers: [cfda],
+            recipient_locations: [{
+              country: "USA",
+              state: state.State,
+              county: countyFips
+            }],
+            award_type_codes: ["02", "03", "04", "05", "06", "10", "11"],
+            time_period: [{ start_date: "2014-01-01", end_date: endDateText }]
+          },
+          spending_level: "transactions"
+        };
+
+        setChartStatus("Loading annual spending from USAspending…", false);
+        fetch("https://api.usaspending.gov/api/v2/search/spending_over_time/", {
+          method: "POST",
+          mode: "cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(requestBody)
+        })
+          .then(function(response) {
+            if (!response.ok) {
+              throw new Error("USAspending returned HTTP " + response.status + ".");
+            }
+            return response.json();
+          })
+          .then(function(body) {
+            if (!body || !Array.isArray(body.results)) {
+              throw new Error("USAspending returned an unexpected response.");
+            }
+            chartResults = body.results.map(function(row) {
+              return {
+                year: String(row.time_period.calendar_year),
+                amount: Number(row.aggregated_amount)
+              };
+            }).filter(function(row) {
+              return row.year !== "undefined" && Number.isFinite(row.amount);
+            }).sort(function(a, b) {
+              return Number(a.year) - Number(b.year);
+            });
+            renderChart(chartResults);
+          })
+          .catch(function(error) {
+            console.error("Unable to load county spending chart:", error);
+            setChartStatus(
+              "The spending request failed. Check the browser console and Network panel for the API or CORS response.",
+              true
+            );
+          });
+      });
+    }
+
+    loadCountyChart();
+    window.addEventListener("resize", function() {
+      if (chartResults.length) {
+        renderChart(chartResults);
+      }
+    });
+  </script>
 </body>
 </html>

@@ -12,6 +12,7 @@
 <script src="js_code/infodiv.js"></script>
 <script src="js_data/current_grants.js"></script>
 <script src="js_data/closed_grants.js"></script>
+<script src="js_data/forecast_grants.js"></script>
 <script src="js_data/cfda_description.js"></script>
 <script src="js_data/eligibility.js"></script>
 <script src="js_data/formula.js"></script>
@@ -23,25 +24,28 @@
 <div id="barDiv">
 </div>
 <div id="selectDiv">
-    <select id="ddlAgencies" class="select_x" onchange="UpdateSubagencyList(); UpdateStorage(); UpdateBars(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
+    <select id="ddlAgencies" class="select_x" onchange="UpdateSubagencyList(); UpdateStorage(); UpdateBars(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateForecastGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
 	<option value="00.000" selected>Please Select an Agency</option>
     </select><br><br>
-	<select id="ddlSubagencies" class="select_x" onchange="UpdateProgramList(); UpdateStorage(); UpdateBars(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
+	<select id="ddlSubagencies" class="select_x" onchange="UpdateProgramList(); UpdateStorage(); UpdateBars(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateForecastGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
 	<option value="00.000" selected></option>
     </select><br><br>
-    <select id="ddlPrograms" class="select_x" onchange="UpdateStorage(); UpdateBars(); UpdateMapProgram(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
+    <select id="ddlPrograms" class="select_x" onchange="UpdateStorage(); UpdateBars(); UpdateMapProgram(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateForecastGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
 	<option value="00.001" selected></option>
     </select>
 </div>
 <div id="taskbarDiv">
 <input type='button' id='deschideshow' value='Description'>
 <input type='button' id='currenthideshow' value='Current Opps'>
+<input type='button' id='forecasthideshow' value='Forecast'>
 <input type='button' id='historyhideshow' value='Opp History'>
 <input type='button' id='elighideshow' value='Eligibility'>
 <input type='button' id='formulahideshow' value='Formula'>
 </div>	
 <div class="infoDiv" id="currentDiv">
 </div>	
+<div class="infoDiv" id="forecastDiv">
+</div>
 <div class="infoDiv" id="descDiv">
 </div>
 <div class="infoDiv" id="historyDiv">
@@ -78,6 +82,10 @@ jQuery(document).ready(function()
 				{
 					jQuery('#historyDiv').toggle('show');
 				}
+				if( $('#forecastDiv').is(':visible') )
+				{
+					jQuery('#forecastDiv').toggle('show');
+				}
 
 // The final toggle statement controls the visibility of the target div				
 				jQuery('#descDiv').toggle('show');
@@ -97,7 +105,17 @@ jQuery(document).ready(function()
 				   if( $('#historyDiv').is(':visible') ) {
 				jQuery('#historyDiv').toggle('show');
 		}	
+				   if( $('#forecastDiv').is(':visible') ) {
+				jQuery('#forecastDiv').toggle('show');
+		}
 				jQuery('#currentDiv').toggle('show');
+			});
+
+			jQuery('#forecasthideshow').on('click', function(event) {
+				if( $('#descDiv, #currentDiv, #historyDiv, #eligDiv, #formulaDiv').is(':visible') ) {
+					jQuery('#descDiv, #currentDiv, #historyDiv, #eligDiv, #formulaDiv').hide();
+				}
+				jQuery('#forecastDiv').toggle('show');
 			});
 			
 			jQuery('#historyhideshow').on('click', function(event) {  
@@ -112,6 +130,9 @@ jQuery(document).ready(function()
 		}	
 				   if( $('#formulaDiv').is(':visible') ) {
 				jQuery('#formulaDiv').toggle('show');
+		}
+				   if( $('#forecastDiv').is(':visible') ) {
+				jQuery('#forecastDiv').toggle('show');
 		}
 				jQuery('#historyDiv').toggle('show');
 			});
@@ -129,6 +150,9 @@ jQuery(document).ready(function()
 				   if( $('#historyDiv').is(':visible') ) {
 				jQuery('#historyDiv').toggle('show');
 		}
+				   if( $('#forecastDiv').is(':visible') ) {
+				jQuery('#forecastDiv').toggle('show');
+		}
 				jQuery('#eligDiv').toggle('show');
 			});
 			
@@ -145,6 +169,9 @@ jQuery(document).ready(function()
 				   if( $('#historyDiv').is(':visible') ) {
 				jQuery('#historyDiv').toggle('show');
 		}
+				   if( $('#forecastDiv').is(':visible') ) {
+				jQuery('#forecastDiv').toggle('show');
+		}
 				jQuery('#formulaDiv').toggle('show');
 			});
 
@@ -157,6 +184,7 @@ jQuery(document).ready(function()
 
 window.addEventListener("load",UpdateCurrentGrants,false);
 window.addEventListener("load",UpdateHistoryGrants,false);
+window.addEventListener("load",UpdateForecastGrants,false);
 window.addEventListener("load",UpdateObjectives,false);
 window.addEventListener("load",UpdateEligibility,false);
 window.addEventListener("load",UpdateFormula,false);

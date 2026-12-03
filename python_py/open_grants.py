@@ -1,106 +1,152 @@
-import xmltodict
-import pandas as pd
-import csv
-import json
+"""Build current opportunity and forecast candidates from Grants.gov XML."""
 
-def csv_to_json(csvFilePath, jsonFilePath):
-    jsonArray = []
-      
-    #read csv file
-    with open(csvFilePath, encoding='utf-8') as csvf: 
-        #load csv file data using csv library's dictionary reader
-        csvReader = csv.DictReader(csvf) 
+import sys
+from datetime import date
+import zipfile
+from xml.etree import ElementTree
 
-        #convert each csv row into python dict
-        for row in csvReader: 
-            #add this python dict to json array
-            jsonArray.append(row)
-  
-    #convert python jsonArray to JSON String and write to file
-    with open(jsonFilePath, 'a', encoding='utf-8') as jsonf: 
-        jsonString = json.dumps(jsonArray, indent=4)
-        jsonf.write(jsonString)
+from grants_extract import (
+    DATA_DIR,
+    PROJECT_DIR,
+    iter_opportunity_records,
+    load_program_codes,
+    open_latest_xml_extract,
+    parse_grants_date,
+    record_program_codes,
+    record_value,
+    write_candidate,
+)
 
-from pathlib import Path
-SCRIPT_DIR = Path(__file__).resolve().parent
-DATA_DIR = SCRIPT_DIR / 'data_results'
-grantsFile = SCRIPT_DIR.parent / 'grants_xml' / 'grants.xml'
-spendFile = DATA_DIR / 'cfda_spend.csv'
-destFile = DATA_DIR / 'current_grants.csv'
-jsonFile = DATA_DIR / 'current_grants.js'
 
-f = open(destFile, "w")
-f.write("OpportunityType,OpportunityID,OpportunityNumber,Code,OpportunityTitle,PostDate,CloseDate\n")
-f.close()
+CURRENT_FIELDS = [
+    "OpportunityType",
+    "OpportunityID",
+    "OpportunityNumber",
+    "Code",
+    "OpportunityTitle",
+    "PostDate",
+    "CloseDate",
+]
+FORECAST_FIELDS = [
+    "OpportunityType",
+    "OpportunityID",
+    "OpportunityNumber",
+    "Code",
+    "OpportunityTitle",
+    "EstimatedSynopsisPostDate",
+    "EstimatedSynopsisCloseDate",
+]
 
-g = open(jsonFile, "w")
-g.write("var current_grants = ")
-g.close()
 
-df = pd.read_csv(spendFile)
+def make_record(element, program_code, opportunity_type, post_field, close_field):
+    return {
+        "OpportunityType": opportunity_type,
+        "OpportunityID": record_value(element, "OpportunityID"),
+        "OpportunityNumber": record_value(element, "OpportunityNumber"),
+        "Code": program_code,
+        "OpportunityTitle": record_value(element, "OpportunityTitle"),
+        post_field: record_value(element, post_field),
+        close_field: record_value(element, close_field),
+    }
 
-program_list = (df['Code'].to_list())
 
-from datetime import date    
-param_today = str(date.today())
+def collect(program_codes, today):
+    current_rows = []
+    forecast_rows = []
+    seen_current = set()
+    seen_forecasts = set()
+    synopsis_count = 0
+    forecast_count = 0
 
-param_year = int(param_today[:4])
-param_month = int(param_today[5:7])
-param_day = int(param_today[-2:])
+    with open_latest_xml_extract() as xml_stream:
+        for record_type, element in iter_opportunity_records(xml_stream):
+            if record_type == "OpportunitySynopsisDetail_1_0":
+                synopsis_count += 1
+                close_date = record_value(element, "CloseDate")
+                close_day = parse_grants_date(close_date)
+                if close_day is None or close_day <= today:
+                    continue
+                target_rows = current_rows
+                seen = seen_current
+                opportunity_type = "Current"
+                post_field = "PostDate"
+                close_field = "CloseDate"
+            else:
+                forecast_count += 1
+                estimated_post = record_value(element, "EstimatedSynopsisPostDate")
+                estimated_close = record_value(element, "EstimatedSynopsisCloseDate")
+                post_day = parse_grants_date(estimated_post)
+                close_day = parse_grants_date(estimated_close)
 
-with open(grantsFile) as fd:
-    doc = xmltodict.parse(fd.read())
-    for OpportunitySynopsisDetail_1_0 in doc['Grants']['OpportunitySynopsisDetail_1_0']:
-        try:
-            for i in program_list:
-                p = str(OpportunitySynopsisDetail_1_0['CFDANumbers'])
-                if i in p:
-                    a = str(OpportunitySynopsisDetail_1_0['OpportunityID'])
-                    b = str(OpportunitySynopsisDetail_1_0['OpportunityNumber'])
-                    c = str(OpportunitySynopsisDetail_1_0['OpportunityTitle'])
-                    ca = c.replace(",", "")
-                    e = str(OpportunitySynopsisDetail_1_0['PostDate'])
-                    x = str(OpportunitySynopsisDetail_1_0['CloseDate'])
-                    y = int((x[-4:]))
-                    m = int((x[:2]))
-                    d = int((x[2:4]))
-                    h = 'Current'
-                    br = ','
-                    nl = '\n'
-                    if (y > param_year) or (y == param_year and m > param_month) or (y == param_year and m == param_month and d > (param_day)):
-                        ln = (h + br + a + br + b + br + i + br + ca + br + e + br + x + nl)
-                        f = open(destFile, "a")
-                        f.write(ln)
-                        f.close()
-        except KeyError:
-            continue
-         
-with open(grantsFile) as fd2:
-    doc2 = xmltodict.parse(fd2.read())
-    for OpportunityForecastDetail_1_0 in doc2['Grants']['OpportunityForecastDetail_1_0']:
-        try:
-            for i in program_list:
-                p = str(OpportunityForecastDetail_1_0['CFDANumbers'])
-                if i in p:
-                    a = str(OpportunityForecastDetail_1_0['OpportunityID'])
-                    b = str(OpportunityForecastDetail_1_0['OpportunityNumber'])
-                    c = str(OpportunityForecastDetail_1_0['OpportunityTitle'])
-                    ca = c.replace(",", "")
-                    e = str(OpportunityForecastDetail_1_0['PostDate'])
-                    x = str(OpportunityForecastDetail_1_0['EstimatedSynopsisCloseDate'])
-                    h = 'Forecast'
-                    br = ','
-                    nl = '\n'
-                    if (y > param_year) or (y == param_year and m > param_month) or (y == param_year and m == param_month and d > (param_day)):
-                        ln = (h + br + a + br + b + br + i + br + ca + br + e + br + x + nl)
-                        f = open(destFile, "a")
-                        f.write(ln)
-                        f.close()
-        except KeyError:
-            continue
-            
-csv_to_json(destFile, jsonFile)
+                # Forecasts are planned notices, not active synopses. Keep them
+                # separate and use their estimated dates for future relevance.
+                is_upcoming = (
+                    (close_day is not None and close_day > today)
+                    or (close_day is None and post_day is not None and post_day > today)
+                )
+                if not is_upcoming:
+                    continue
+                target_rows = forecast_rows
+                seen = seen_forecasts
+                opportunity_type = "Forecast"
+                post_field = "EstimatedSynopsisPostDate"
+                close_field = "EstimatedSynopsisCloseDate"
 
-g = open(jsonFile, "a")
-g.write(";")
-g.close()
+            opportunity_id = record_value(element, "OpportunityID")
+            for program_code in record_program_codes(element, program_codes):
+                key = (opportunity_id, program_code)
+                if key in seen:
+                    continue
+                seen.add(key)
+                target_rows.append(
+                    make_record(
+                        element,
+                        program_code,
+                        opportunity_type,
+                        post_field,
+                        close_field,
+                    )
+                )
+
+    return current_rows, forecast_rows, synopsis_count, forecast_count
+
+
+def main():
+    try:
+        program_codes = load_program_codes()
+        current_rows, forecast_rows, synopsis_count, forecast_count = collect(
+            program_codes, date.today()
+        )
+        write_candidate(
+            current_rows,
+            DATA_DIR / "current_grants.csv",
+            PROJECT_DIR / "js_data" / "current_grants.js",
+            "current_grants",
+            CURRENT_FIELDS,
+        )
+        write_candidate(
+            forecast_rows,
+            DATA_DIR / "forecast_grants.csv",
+            PROJECT_DIR / "js_data" / "forecast_grants.js",
+            "forecast_grants",
+            FORECAST_FIELDS,
+        )
+        print(
+            f"Processed {synopsis_count} synopsis and {forecast_count} forecast "
+            f"records. Included {len(current_rows)} current and "
+            f"{len(forecast_rows)} forecast program associations.",
+            flush=True,
+        )
+        print(
+            f"Saved current and forecast CSV review files in {DATA_DIR}; "
+            f"website JavaScript files in {PROJECT_DIR / 'js_data'}.",
+            flush=True,
+        )
+        return 0
+    except (OSError, zipfile.BadZipFile, ElementTree.ParseError, RuntimeError, ValueError) as error:
+        print(f"Unable to build current and forecast opportunities: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,213 @@
+Shortname,Parent,SubAgency,Subkey
+DOD,Department of Defense,ACC-APG,223
+HHS,Department of Health and Human Services,Administration for Children and Families,135
+HHS,Department of Health and Human Services,Administration for Community Living,136
+DOD,Department of Defense,Advanced Research Projects Agency,19
+HHS,Department of Health and Human Services,ADVANCED RESEARCH PROJECTS AGENCY FOR HEALTH (ARPA-H),231
+HHS,Department of Health and Human Services,Agency for Healthcare Research and Quality,137
+USAID,US Agency for International Development,Agency for International Development,187
+USDA,Department of Agriculture,Agricultural Marketing Service,188
+USDA,Department of Agriculture,Agricultural Research Service,189
+USDA,Department of Agriculture,Animal and Plant Health Inspection Service,190
+ARC,Appalachian Regional Commission,Appalachian Regional Commission,167
+HUD,Department of Housing and Urban Development,Assistant Secretary for Community Planning and Development,151
+HUD,Department of Housing and Urban Development,Assistant Secretary for Fair Housing and Equal Opportunity,152
+HUD,Department of Housing and Urban Development,Assistant Secretary for Housing,155
+HUD,Department of Housing and Urban Development,Assistant Secretary for Policy Development and Research,153
+HUD,Department of Housing and Urban Development,Assistant Secretary for Public and Indian Housing,154
+DOS,Department of State,Bureau of African Affairs,76
+DOS,Department of State,BUREAU OF ARMS CONTROL AND NONPROLIFERATION,229
+DOS,Department of State,Bureau of Conflict and Stabilization Operations,77
+DOS,Department of State,Bureau of Counterterrorism,78
+DOS,Department of State,Bureau of Democracy,79
+DOS,Department of State,Bureau of Diplomatic Security,80
+DOS,Department of State,BUREAU OF DISASTER AND HUMANITARIAN RESPONSE,227
+DOS,Department of State,Bureau of East Asian and Pacific Affairs,81
+DOS,Department of State,Bureau of Economic and Business Affairs,82
+DOS,Department of State,Bureau of Educational and Cultural Affairs,83
+DOS,Department of State,Bureau of Energy Resouces,84
+DOS,Department of State,Bureau of European and Eurasian Affairs,85
+DOS,Department of State,BUREAU OF GLOBAL HEALTH SECURITY AND DIPLOMACY,228
+DOI,Department of the Interior,Bureau of Indian Affairs,41
+DOS,Department of State,Bureau of Intelligence and Research,86
+DOS,Department of State,Bureau of International Information Programs,87
+DOL,Department of Labor,Bureau of International Labor Affairs,64
+DOS,Department of State,Bureau of International Narcotics and Law Enforcement Affairs,88
+DOS,Department of State,Bureau of International Security and Nonproliferation,90
+DOJ,Department of Justice,Bureau of Justice Assistance,63
+DOL,Department of Labor,Bureau of Labor Statistics,65
+DOI,Department of the Interior,Bureau of Land Management,42
+DOS,Department of State,Bureau of Near Eastern Affairs,91
+DOI,Department of the Interior,Bureau of Ocean Energy Management,43
+DOS,Department of State,Bureau of Oceans and International Environmental and Scientific Affairs,92
+DOS,Department of State,Bureau of Overseas Schools,95
+DOS,Department of State,"Bureau of Population, Refugees and Migration",93
+DOI,Department of the Interior,Bureau of Reclamation,44
+DOI,Department of the Interior,Bureau of Safety and Environmental Enforcement,45
+DOS,Department of State,Bureau of Western Hemisphere Affairs,94
+HHS,Department of Health and Human Services,CDC Center for Chronic Disease Prevention and Health Promotion,138
+HHS,Department of Health and Human Services,Centers for Medicare and Medicaid Services,140
+HHS,Department of Health and Human Services,Centers of Disease Control and Prevention,139
+TREAS,Department of the Treasury,Community Development Financial Institutions,182
+DOJ,Department of Justice,Community-Oriented Policing Service,55
+CPSC,Consumer Product Safety Commission,Consumer Product Safety Commission,3
+CNCS,AmeriCorps,Corporation for National and Community Service,2
+CNCS,AmeriCorps,CORPORATION FOR NATIONAL AND COMMUNITY SERVICE,234
+DHS,Department of Homeland Security,Countering Weapons of Mass Destruction,5
+DHS,Department of Homeland Security,Cybersecurity and Infrastructure Security Agency,6
+DOD,Department of Defense,Defense Health Agency,20
+DOD,Department of Defense,DEFENSE HUMAN RESOURCES ACTIVITY,222
+DOD,Department of Defense,Defense Intelligence Agency,21
+DOD,Department of Defense,Defense Logistics Agency,22
+DOD,Department of Defense,Defense POW/MIA Accounting Agency,23
+DOD,Department of Defense,DEFENSE SECURITY COOPERATION AGENCY (DSCA),218
+DOD,Department of Defense,Defense Threat Reduction Agency,24
+DRA,Delta Regional Authority,Delta Regional Authority,116
+DC,Denali Commission,Denali Commission,4
+DOD,Department of Defense,Department of Defense,25
+DOD,Department of Defense,Department of Defense,27
+DOD,Department of Defense,Department of Defense Education Activity,26
+ED,Department of Education,Department of Education,118
+DOE,Department of Energy,Department of Energy,39
+HUD,Department of Housing and Urban Development,Department of Housing and Urban Development,156
+DOJ,Department of Justice,Department of Justice,60
+DOL,Department of Labor,Department of Labor,69
+DOS,Department of State,Department of State,105
+DOD,Department of Defense,Department of the Air Force,28
+DOD,Department of Defense,Department of the Army,29
+DOI,Department of the Interior,Department of the Interior,49
+DOD,Department of Defense,Department of the Navy,30
+TREAS,Department of the Treasury,Department of the Treasury,185
+VA,Veterans Administration,Veterans Administration,210
+DOI,Department of the Interior,Departmental Offices,46
+TREAS,Department of the Treasury,Departmental Offices,183
+DOC,Department of Commerce,Economic Development Administration,12
+USDA,Department of Agriculture,Economic Research Service,191
+EAC,Election Assistance Commission,Election Assistance Administration,117
+DOL,Department of Labor,Employment and Training Administration,68
+EPA,Environmental Protection Agency,Environmental Protection Agency,129
+EOP,Executive Office of the President,Executive Office of the President,128
+USDA,Department of Agriculture,Farm Service Agency,192
+DOT,Department of Transportation,Federal Aviation Administration,107
+FCC,Federal Communications Commission,Federal Communications Commission,131
+DHS,Department of Homeland Security,Federal Emergency Management Agency,7
+DOT,Department of Transportation,Federal Highway Administration,108
+DOT,Department of Transportation,Federal Motor Carrier Safety Administration,109
+DOT,Department of Transportation,Federal Railroad Administration,110
+DOT,Department of Transportation,Federal Transit Administration,111
+HHS,Department of Health and Human Services,Food and Drug Administration,142
+USDA,Department of Agriculture,Food and Nutrition Service,193
+USDA,Department of Agriculture,Food Safety and Inspection Service,194
+USDA,Department of Agriculture,Foreign Agricultural Service,195
+USDA,Department of Agriculture,Forest Service,196
+GCRC,Gulf Coast Restoration Council,Gulf Coast Ecosystem Restoration Council,169
+HHS,Department of Health and Human Services,HEALTH AND HUMAN SERVICES,232
+HHS,Department of Health and Human Services,Health Resources and Services Administration,143
+USDA,Department of Agriculture,IMMEDIATE OFFICE OF THE SECRETARY OF AGRICULTURE,212
+HHS,Department of Health and Human Services,Indian Health Service,145
+IMLS,Institute of Museum and Library Services,Institute for Museum and Library Services,159
+IMLS,Institute of Museum and Library Services,Institute for Museum and Library Services,170
+ED,Department of Education,Institute of Education Sciences,119
+DOI,Department of the Interior,Insular Affairs,48
+IAF,Inter-American Foundation,Inter-American Foundation,158
+TREAS,Department of the Treasury,Internal Revenue Service,184
+DOC,Department of Commerce,International Trade Administration,13
+JUSFC,Japan-US Friendship Commission,Japan-US Friendship Commission,160
+DOT,Department of Transportation,Maritime Administration,112
+MCC,Millennium Challenge Corporation,Millennium Challenge Corporation,161
+DOL,Department of Labor,Mine Safety and Health Administration,70
+DOC,Department of Commerce,Minority Business Development Agency,14
+NASA,National Aeronautics and Space Administration,National Aeronautics and Space Administration,163
+USDA,Department of Agriculture,National Agricultural Statistics Service,197
+NARA,National Archives and Records Administration,National Archives and Records Administration,162
+VA,Veterans Administration,National Cemetery Administration,207
+VA,Veterans Administration,National Cemetery System,208
+NCUA,National Credit Union Administration,National Credit Union Administration,164
+NEA,National Endowment for the Arts,National Endowment for the Arts,165
+NEH,National Endowment for the Humanities,National Endowment for the Humanities,166
+DOD,Department of Defense,National Guard Bureau,32
+DOT,Department of Transportation,National Highway Traffic Safety Administration,113
+DOC,Department of Commerce,National Institute of Standards and Technology,15
+USDA,Department of Agriculture,National Institutes of Food and Agriculture,198
+HHS,Department of Health and Human Services,National Institutes of Health,146
+DOE,Department of Energy,National Nuclear Security Administration,40
+DOC,Department of Commerce,National Oceanic and Atmospheric Administration,16
+DOI,Department of the Interior,National Park Service,50
+NSF,National Science Foundation,National Science Foundation,175
+DOD,Department of Defense,National Security Agency,33
+DOC,Department of Commerce,National Telecommunications and Information Administration,17
+DOI,Department of the Interior,NATIVE HAWAIIAN RELATIONS (00023),224
+USDA,Department of Agriculture,Natural Resources Conservation Service,199
+DOI,Department of the Interior,NATURAL RESOURCES REVENUE (00024),226
+DOD,Department of Defense,NAVSEA HQ,219
+NRC,Nuclear Regulatory Commission,Nuclear Regulatory Commission,174
+DOL,Department of Labor,Occupational Safety and Health Administration,71
+ED,Department of Education,"Office of Career, Technical and Adult Education",120
+DOL,Department of Labor,Office of Disability Employment Policy,72
+HHS,Department of Health and Human Services,OFFICE OF DISEASE PREVENTION AND HEALTH PROMOTION,233
+DOD,Department of Defense,Office of Economic Adjustment,34
+ED,Department of Education,Office of Elementary and Secondary Education,121
+ED,Department of Education,Office of Federal Student Aid,122
+DOS,Department of State,Office of Global Women's Issues,104
+ED,Department of Education,Office of Innovation and Improvement,126
+DOJ,Department of Justice,Office of Justice Programs,61
+HUD,Department of Housing and Urban Development,Office of Lead Hazard Control and Healthy Homes,157
+DOD,Department of Defense,OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION,216
+USDA,Department of Agriculture,Office of Partnerships and Public Engagement,204
+ED,Department of Education,Office of Postsecondary Education,124
+DOD,Department of Defense,OFFICE OF SECRETARY OF DEF POLICY,217
+ED,Department of Education,Office of Special Education and Rehabilitative Services,125
+DOI,Department of the Interior,Office of Surface Mining,51
+DOD,Department of Defense,Office of the Assistant Secretary - Strategy and Requirements,35
+HHS,Department of Health and Human Services,Office of the Assistant Secretary of Health and Human Services,147
+HHS,Department of Health and Human Services,Office of the Assistant Secretary of Health and Human Services,148
+USDA,Department of Agriculture,Office of the Chief Economist,205
+DOS,Department of State,Office of the Coordinator for Cyber Issues,96
+DOS,Department of State,Office of the Coordinator of US Assistance to Europe and Eurasia,97
+DOD,Department of Defense,Office of the Secretary of Defense,31
+DOD,Department of Defense,Office of the Secretary of Defense,36
+HHS,Department of Health and Human Services,Office of the Secretary of Health and Human Services,144
+DOS,Department of State,Office of the Secretary of State,98
+DOI,Department of the Interior,Office of the Secretary of the Interior,52
+DOT,Department of Transportation,Office of the Secretary of Transportation,114
+DOS,Department of State,Office of the Undersecretary for Public Diplomacy and Public Affairs,99
+DOS,Department of State,Office of the US Global AIDS Coordinator,100
+DOJ,Department of Justice,Office on Violence Against Women,62
+DOS,Department of State,Office to Monitor and Combat Trafficking in Persons,101
+DOD,Department of Defense,ONR,220
+OPIC,Overseas Private Investment Corporation,Overseas Private Investment Corporation,176
+PBGC,Pension Benefit Guaranty Corporation,Pension Benefit Guaranty Corporation,177
+DOT,Department of Transportation,Pipeline and Hazardous Materials Safety Administration,115
+RRB,Railroad Retirement Board,Railroad Retirement Board,179
+USDA,Department of Agriculture,Risk Management Agency,200
+USDA,Department of Agriculture,Rural Business Cooperative Service,201
+USDA,Department of Agriculture,Rural Housing Service,202
+USDA,Department of Agriculture,Rural Utilities Service,203
+DHS,Department of Homeland Security,Science and Technology,8
+DOS,Department of State,Secretary's Representative to Muslim Communities,103
+SBA,Small Business Administration,Small Business Administration,180
+SSA,Social Security Administration,Social Security Administration,181
+DOD,Department of Defense,SPAWAR,221
+HHS,Department of Health and Human Services,Substance Abuse and Mental Health Services Administration,150
+USDA,Department of Agriculture,U.S. CODEX OFFICE,214
+DHS,Department of Homeland Security,U.S. SECRET SERVICE,235
+DOD,Department of Defense,Uniformed Services University of the Health Sciences,38
+BBG,United States Agency for Global Media,United States Agency for Global Media,1
+USIP,United States Institute of Peace,United States Institute of Peace,206
+DFC,U.S. International Development Finance Corporation,UNITED STATES INTERNATIONAL DEVELOPMENT FINANCE CORPORATION,230
+DOD,Department of Defense,US Army Corps of Engineers,37
+DOC,Department of Commerce,US Census Bureau,18
+DHS,Department of Homeland Security,US Citizenship and Immigration Services,9
+DHS,Department of Homeland Security,US Coast Guard,10
+DOI,Department of the Interior,US Fish and Wildlife Service,53
+DOI,Department of the Interior,US Geological Survey,54
+DHS,Department of Homeland Security,US Immigration and Customs Enforcement,11
+DOS,Department of State,US Permanent Mission to the Organization of American States,106
+DOI,Department of the Interior,US WILDLAND FIRE CONTRACTING ACTIVITY,225
+USDA,Department of Agriculture,USDA,213
+VA,Veterans Administration,VA Health Administration Center,209
+VA,Veterans Administration,Veterans Benefits Administration,211
+DOL,Department of Labor,Veterans Employment and Training Services,75
+DOD,Department of Defense,WASHINGTON HEADQUARTERS SERVICES (WHS),215
+DOS,Department of State,Weapons Removal and Abatement,102
+DOL,Department of Labor,Women's Bureau,66

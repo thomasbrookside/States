@@ -1,0 +1,18 @@
+[
+  {
+    "file": "cfda_description_outer_join_candidate.js",
+    "rows": 2458
+  },
+  {
+    "file": "eligibility_outer_join_candidate.js",
+    "rows": 2458
+  },
+  {
+    "file": "formula_legacy_compatible_outer_join_candidate.js",
+    "rows": 2024
+  },
+  {
+    "file": "formula_narrative_outer_join_candidate.js",
+    "rows": 2458
+  }
+]

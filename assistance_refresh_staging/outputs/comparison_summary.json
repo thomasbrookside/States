@@ -1,0 +1,239 @@
+{
+  "download": {
+    "file": "AssistanceListings_DataGov_PUBLIC_CURRENT.csv",
+    "bytes": 21407240,
+    "rows": 2856,
+    "uniqueProgramCodes": 2856,
+    "publishedDateMin": "Apr 01,2010",
+    "publishedDateMax": "Sep 30,2022",
+    "statusColumn": false,
+    "byteLength": 21430902,
+    "sourceUrl": "https://s3.amazonaws.com/falextracts/Assistance%20Listings/datagov/AssistanceListings_DataGov_PUBLIC_CURRENT.csv"
+  },
+  "sourceComparison": {
+    "oldRows": 2277,
+    "oldUniqueCodes": 2277,
+    "newCodesNotInOld": 947,
+    "oldCodesNotInNew": 368,
+    "commonCodes": 1909,
+    "titleChanges": 186,
+    "objectiveChanges": 1253,
+    "applicantEligibilityChanges": 1040,
+    "beneficiaryEligibilityChanges": 1492,
+    "legacyObjectiveOutputOverrides": 169,
+    "legacyObjectiveOverridesPreserved": 169
+  },
+  "stateCoverage": {
+    "apiRows": 71867,
+    "apiCodes": 2846,
+    "oldStateMapRows": 56734,
+    "oldStateMapCodes": 1993,
+    "candidateMappedRows": 57651,
+    "candidateMappedCodes": 2057,
+    "candidateNewRows": 917,
+    "codesPresentInSpendAbsentFromNewCsv": 655,
+    "codesPresentInCsvButUnmappedAgency": 123,
+    "sourceAgencyCount": 219,
+    "sourceAgenciesUnmappedToExistingCrosswalk": 45,
+    "programsMappedToExistingCrosswalk": 2689
+  },
+  "selection": {
+    "currentRows": 1612,
+    "candidateRows": 1563,
+    "uniqueCurrentCodes": 1612,
+    "uniqueCandidateCodes": 1563,
+    "addedCodes": 202,
+    "removedCodes": 251,
+    "removedReasons": {
+      "absentFromCsv": 192,
+      "agencyUnmapped": 59,
+      "noSpend": 0
+    },
+    "addedCodeExamples": [
+      "93.770",
+      "84.010",
+      "93.600",
+      "97.050",
+      "64.110",
+      "14.850",
+      "93.210",
+      "10.130",
+      "20.500",
+      "12.420",
+      "47.050",
+      "47.070",
+      "93.310",
+      "93.350",
+      "10.760",
+      "12.800",
+      "93.940",
+      "93.870",
+      "10.310",
+      "20.600"
+    ],
+    "removedCodeExamples": [
+      "10.055",
+      "10.089",
+      "10.114",
+      "10.117",
+      "10.122",
+      "10.131",
+      "10.168",
+      "10.172",
+      "10.206",
+      "10.306",
+      "10.458",
+      "10.533",
+      "10.534",
+      "10.536",
+      "10.547",
+      "10.614",
+      "10.921",
+      "11.013",
+      "11.022",
+      "11.462"
+    ]
+  },
+  "formula": {
+    "currentRows": 2277,
+    "candidateRows": 2856,
+    "currentSampleKeys": [
+      "Code",
+      "typesmoe",
+      "typesformula",
+      "typesmatching",
+      "formulatitle",
+      "formulachapter",
+      "formulapart",
+      "formulasubpart",
+      "formulapubliclaw",
+      "formuladescription",
+      "matchingdescription",
+      "moedescription",
+      "matching.requirementFlag",
+      "matching.percent"
+    ],
+    "candidateKeys": [
+      "Code",
+      "formulaText"
+    ],
+    "sourceFieldIsPlainText": true
+  },
+  "samples": {
+    "unmatchedAgencyNames": [
+      {
+        "Federal Agency": "IMMEDIATE OFFICE OF THE SECRETARY OF AGRICULTURE, AGRICULTURE, DEPARTMENT OF",
+        "Parent Shortname": "USDA",
+        "Program_Count": 3,
+        "Spending_Code_Count": 3
+      },
+      {
+        "Federal Agency": "USDA, OFFICE OF GENERAL COUNSEL, AGRICULTURE, DEPARTMENT OF",
+        "Parent Shortname": "USDA",
+        "Program_Count": 1,
+        "Spending_Code_Count": 1
+      },
+      {
+        "Federal Agency": "U.S. CODEX OFFICE, AGRICULTURE, DEPARTMENT OF",
+        "Parent Shortname": "USDA",
+        "Program_Count": 1,
+        "Spending_Code_Count": 1
+      },
+      {
+        "Federal Agency": "DEPT OF COMMERCE NIST, COMMERCE, DEPARTMENT OF",
+        "Parent Shortname": "DOC",
+        "Program_Count": 1,
+        "Spending_Code_Count": 0
+      },
+      {
+        "Federal Agency": "WASHINGTON HEADQUARTERS SERVICES (WHS), DEPT OF DEFENSE",
+        "Parent Shortname": "DOD",
+        "Program_Count": 9,
+        "Spending_Code_Count": 9
+      },
+      {
+        "Federal Agency": "OFFICE OF LOCAL DEFENSE COMMUNITY COOPERATION, DEPT OF DEFENSE",
+        "Parent Shortname": "DOD",
+        "Program_Count": 10,
+        "Spending_Code_Count": 10
+      },
+      {
+        "Federal Agency": "OFFICE OF SECRETARY OF DEF POLICY, DEPT OF DEFENSE",
+        "Parent Shortname": "DOD",
+        "Program_Count": 2,
+        "Spending_Code_Count": 2
+      },
+      {
+        "Federal Agency": "DEFENSE SECURITY COOPERATION AGENCY (DSCA), DEPT OF DEFENSE",
+        "Parent Shortname": "DOD",
+        "Program_Count": 1,
+        "Spending_Code_Count": 1
+      },
+      {
+        "Federal Agency": "NAVSEA HQ, DEPT OF DEFENSE",
+        "Parent Shortname": "DOD",
+        "Program_Count": 1,
+        "Spending_Code_Count": 1
+      },
+      {
+        "Federal Agency": "W6QK ACC-APG, DEPT OF DEFENSE",
+        "Parent Shortname": "DOD",
+        "Program_Count": 1,
+        "Spending_Code_Count": 0
+      }
+    ],
+    "newStateCodes": [
+      "21.027",
+      "11.035",
+      "21.030",
+      "14.251",
+      "20.264",
+      "10.984",
+      "20.287",
+      "20.279",
+      "21.029",
+      "11.617",
+      "59.078",
+      "10.646",
+      "21.026",
+      "10.988",
+      "20.936",
+      "10.121",
+      "20.116",
+      "32.010",
+      "20.327",
+      "10.964"
+    ],
+    "removedStateCodes": [
+      "94.009",
+      "94.019",
+      "97.131",
+      "97.133",
+      "97.108",
+      "11.020",
+      "11.013",
+      "11.460",
+      "11.557",
+      "12.910",
+      "12.002",
+      "12.557",
+      "12.620",
+      "12.100",
+      "12.130",
+      "12.300",
+      "12.330",
+      "12.369",
+      "12.900",
+      "12.902"
+    ]
+  },
+  "manualEdits": {
+    "candidateObjectivesUsesExistingGeneratedValuesWhereTheyDifferFromOldCsv": true,
+    "legacyObjectiveOverrideCount": 169
+  },
+  "caveats": [
+    "Downloaded CSV has no Status column. Published Date field maximum is Sep 30, 2022; that field is not an extract refresh timestamp.",
+    "Formula and Matching Requirements (101) is plain text in the downloaded CSV, while the existing formula.js/UI contract expects parsed booleans and separate formula/matching/MOE fields.",
+    "45 of 219 distinct federal agency strings do not exactly match the maintained t_Subagency_Meta crosswalk; 123 state-spending program codes fall under those unmapped agency strings."
+  ]
+}

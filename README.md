@@ -4,7 +4,7 @@ A collection of pages, scripts, and data files for exploring U.S. states, counti
 
 The browser pages use assets in `js_code` and `js_data`. Python utilities and their supporting data are in `python_py`. County-related files are in `countiestsv`.
 
-The grant pages use the generated `js_data/current_grants.js` and `js_data/closed_grants.js` files. The existing grant-generation scripts are historical and currently expect a local Grants.gov XML file; they have been left unchanged.
+The grant pages load current opportunities, forecasts, and closed opportunity history from `js_data/`. `python_py/open_grants.py` and `python_py/closed_grants.py` share `python_py/grants_extract.py`, which selects the newest `GrantsDBExtract*.zip` in `grants_xml/` and streams its XML directly; no manual extraction or fixed date-based filename is needed. The scripts save website JavaScript outputs directly to `js_data/` and retain CSV review files in `python_py/data_results/`.
 
 ## Assistance Listings refresh
 
@@ -16,6 +16,8 @@ The agency dropdown displays `AmeriCorps` under the preserved `CNCS` key and `Ve
 
 `python_py/cfda_description.py` and `python_py/cfda_eligibility.py` export the maintained CSV objects to `python_py/data_results/` without rebuilding or overwriting their curated source CSVs. Review generated files before promoting them to `js_data/`.
 
+`python_py/cfda_spend.py` and `python_py/program_select.py` are deprecated. They belong to the earlier dropdown workflow, which relied on `cfda_spend.csv`; the current website catalog and dropdowns were built by the 2026 Assistance Listings refresh instead. Do not run these scripts as part of the current refresh workflow.
+
 ## State map data refresh
 
 `spending.html` reads state-level map data from the root-level `statesdata.csv`. The state spending generator writes raw data to `python_py/data_results/cfda_by_state_spend.csv`, and `python_py/parent_sub_hierarchy.py` transforms it into `python_py/data_results/cfda_by_state_spend_merge.csv`. After both steps finish successfully, review the merged file and then promote it to `statesdata.csv`. A dedicated script should be added to perform this promotion only when all prerequisite files are ready.
@@ -23,6 +25,12 @@ The agency dropdown displays `AmeriCorps` under the preserved `CNCS` key and `Ve
 ## Annual spending data refresh
 
 `spending.html` reads the national annual chart data from the root-level `bar.csv`. The USAspending generator writes a candidate file to `python_py/data_results/cfda_spend_year.csv`. After the generator and all required data preparation steps finish successfully, review the candidate and then promote it to `bar.csv`. A dedicated script should be added to perform this promotion only when the prerequisites are complete and the output is ready to publish.
+
+## County recipient directory
+
+`python_py/cfda_by_county_recipients.py` collects USAspending recipients for program/county combinations present in `python_py/data_results/cfda_by_county_spend.csv`, then fetches one recipient profile per distinct non-null recipient ID. It writes a reviewable CSV to `python_py/data_results/cfda_by_county_recipients.csv`. Search pages and profiles are checkpointed in `python_py/data_results/.cfda_by_county_recipients_checkpoint/`; rerun the script after an interruption to resume. This uses the recipient's current profile address as a contact-location clue, not as place-of-performance evidence. Rows without recipient IDs are retained without profile addresses. Census batch geocoding is a separate later step.
+
+Future work: explore a refresh cycle for the county recipient dataset, including how USAspending's source-specific reporting schedules and nightly data updates could affect a long-running collection or refresh.
 
 ## Assistance Listing formula details
 

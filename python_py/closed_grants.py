@@ -1,82 +1,95 @@
-import xmltodict
-import pandas as pd
-import csv
-import json
+"""Build closed-opportunity history from the latest Grants.gov XML extract."""
 
-def csv_to_json(csvFilePath, jsonFilePath):
-    jsonArray = []
-      
-    #read csv file
-    with open(csvFilePath, encoding='utf-8') as csvf: 
-        #load csv file data using csv library's dictionary reader
-        csvReader = csv.DictReader(csvf) 
+import sys
+import zipfile
+from datetime import date
+from xml.etree import ElementTree
 
-        #convert each csv row into python dict
-        for row in csvReader: 
-            #add this python dict to json array
-            jsonArray.append(row)
-  
-    #convert python jsonArray to JSON String and write to file
-    with open(jsonFilePath, 'a', encoding='utf-8') as jsonf: 
-        jsonString = json.dumps(jsonArray, indent=4)
-        jsonf.write(jsonString)
+from grants_extract import (
+    DATA_DIR,
+    PROJECT_DIR,
+    iter_opportunity_records,
+    load_program_codes,
+    open_latest_xml_extract,
+    parse_grants_date,
+    record_program_codes,
+    record_value,
+    write_candidate,
+)
 
-from pathlib import Path
-SCRIPT_DIR = Path(__file__).resolve().parent
-DATA_DIR = SCRIPT_DIR / 'data_results'
-grantsFile = SCRIPT_DIR.parent / 'grants_xml' / 'grants.xml'
-spendFile = DATA_DIR / 'cfda_spend.csv'
-destFile = DATA_DIR / 'closed_grants.csv'
-jsonFile = DATA_DIR / 'closed_grants.js'
 
-f = open(destFile, "w")
-f.write("OpportunityType,OpportunityID,OpportunityNumber,Code,OpportunityTitle,PostDate,CloseDate\n")
-f.close()
+FIELDS = [
+    "OpportunityType",
+    "OpportunityID",
+    "OpportunityNumber",
+    "Code",
+    "OpportunityTitle",
+    "PostDate",
+    "CloseDate",
+]
 
-g = open(jsonFile, "w")
-g.write("var closed_grants = ")
-g.close()
 
-df = pd.read_csv(spendFile)
+def collect(program_codes, today):
+    rows = []
+    seen = set()
+    synopsis_count = 0
 
-program_list = (df['Code'].to_list())
+    with open_latest_xml_extract() as xml_stream:
+        for record_type, element in iter_opportunity_records(xml_stream):
+            if record_type != "OpportunitySynopsisDetail_1_0":
+                continue
+            synopsis_count += 1
+            close_date = record_value(element, "CloseDate")
+            close_day = parse_grants_date(close_date)
+            if close_day is None or close_day >= today:
+                continue
 
-from datetime import date    
-param_today = str(date.today())
+            opportunity_id = record_value(element, "OpportunityID")
+            for program_code in record_program_codes(element, program_codes):
+                key = (opportunity_id, program_code)
+                if key in seen:
+                    continue
+                seen.add(key)
+                rows.append(
+                    {
+                        "OpportunityType": "Closed",
+                        "OpportunityID": opportunity_id,
+                        "OpportunityNumber": record_value(element, "OpportunityNumber"),
+                        "Code": program_code,
+                        "OpportunityTitle": record_value(element, "OpportunityTitle"),
+                        "PostDate": record_value(element, "PostDate"),
+                        "CloseDate": close_date,
+                    }
+                )
 
-param_year = int(param_today[:4])
-param_month = int(param_today[5:7])
-param_day = int(param_today[-2:])
+    return rows, synopsis_count
 
-with open(grantsFile) as fd:
-    doc = xmltodict.parse(fd.read())
-    for OpportunitySynopsisDetail_1_0 in doc['Grants']['OpportunitySynopsisDetail_1_0']:
-        try:
-            for i in program_list:
-                p = str(OpportunitySynopsisDetail_1_0['CFDANumbers'])
-                if i in p:
-                    a = str(OpportunitySynopsisDetail_1_0['OpportunityID'])
-                    b = str(OpportunitySynopsisDetail_1_0['OpportunityNumber'])
-                    c = str(OpportunitySynopsisDetail_1_0['OpportunityTitle'])
-                    ca = c.replace(",", "")
-                    e = str(OpportunitySynopsisDetail_1_0['PostDate'])
-                    x = str(OpportunitySynopsisDetail_1_0['CloseDate'])
-                    y = int((x[-4:]))
-                    m = int((x[:2]))
-                    d = int((x[2:4]))
-                    h = 'Closed'
-                    br = ','
-                    nl = '\n'
-                    if (y < param_year) or (y == param_year and m < param_month) or (y == param_year and m == param_month and d < (param_day)):
-                        ln = (h + br + a + br + b + br + i + br + ca + br + e + br + x + nl)
-                        f = open(destFile, "a")
-                        f.write(ln)
-                        f.close()
-        except KeyError:
-            continue
-         
-csv_to_json(destFile, jsonFile)
 
-g = open(jsonFile, "a")
-g.write(";")
-g.close()
+def main():
+    try:
+        rows, synopsis_count = collect(load_program_codes(), date.today())
+        write_candidate(
+            rows,
+            DATA_DIR / "closed_grants.csv",
+            PROJECT_DIR / "js_data" / "closed_grants.js",
+            "closed_grants",
+            FIELDS,
+        )
+        print(
+            f"Processed {synopsis_count} synopsis records; included "
+            f"{len(rows)} closed program associations.",
+            flush=True,
+        )
+        print(
+            f"Saved the closed opportunity CSV review file in {DATA_DIR}; "
+            f"website JavaScript file in {PROJECT_DIR / 'js_data'}.",
+            flush=True,
+        )
+        return 0
+    except (OSError, zipfile.BadZipFile, ElementTree.ParseError, RuntimeError, ValueError) as error:
+        print(f"Unable to build closed opportunities: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

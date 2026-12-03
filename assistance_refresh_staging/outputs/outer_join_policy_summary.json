@@ -1,0 +1,82 @@
+{
+  "dateFilter": "Code must occur in cfda_by_state_spend.csv (refresh start date is 2014-01-01).",
+  "policy": "Normalize the 12 agreed same-agency variants to exact legacy names; union legacy and current Code+Federal Agency pairs; keep distinct rename/reorganization labels as separate dropdown associations.",
+  "currentListings": {
+    "sourceRows": 2856,
+    "normalizedRows": 2856,
+    "aliasesApplied": 12,
+    "aliasRowsChanged": 81
+  },
+  "coverage": {
+    "spendingCodes": 2846,
+    "legacySpendBackedCodes": 2024,
+    "currentSpendBackedCodes": 2191,
+    "unionSpendBackedCodes": 2458,
+    "spendCodesAbsentFromBothListings": 388
+  },
+  "catalog": {
+    "legacyProgramRows": 2277,
+    "currentProgramRows": 2856,
+    "outerJoinProgramAgencyRows": 2524,
+    "outerJoinUniqueProgramCodes": 2458,
+    "legacyOnlyPairs": 333,
+    "currentOnlyPairs": 500,
+    "matchedPairs": 1691,
+    "codesWithMultipleAgencyNames": 66
+  },
+  "dropdown": {
+    "parentOptions": 45,
+    "subagencyOptions": 212,
+    "appendedSubagencyOptions": 24,
+    "programAssociationOptions": 2524,
+    "duplicatedProgramsAcrossAgencyLabels": 66,
+    "danglingProgramSubkeys": 0,
+    "duplicateVisibleSubagencyLabels": 4,
+    "previousDuplicateVisibleSubagencyLabels": 4
+  },
+  "stateMap": {
+    "currentRows": 56734,
+    "candidateRows": 64444,
+    "currentDistinctCodes": 1993,
+    "candidateDistinctCodes": 2424,
+    "deltaRows": 7710,
+    "deltaCodes": 431,
+    "duplicateCodeStateRows": 0,
+    "unmappedSpendBackedCodes": 388,
+    "listedSpendBackedCodesNotRendered": 34,
+    "notRenderedReasons": {
+      "negativeOnly": 32,
+      "unknownFips": 2
+    }
+  },
+  "files": [
+    "AssistanceListings_DataGov_PUBLIC_CURRENT_normalized.csv",
+    "program_catalog_spend_filtered_outer_join.csv",
+    "t_Program_Meta_outer_join_candidate.csv",
+    "t_Program_Agencies_outer_join_candidate.csv",
+    "t_Parent_Meta_outer_join_candidate.csv",
+    "t_Subagency_Meta_outer_join_candidate.csv",
+    "t_Parent_Subagency_CFDA_outer_join_candidate.csv",
+    "cfda_by_state_spend_merge_outer_join_candidate.csv",
+    "agency_select_outer_join_candidate.js",
+    "subagency_select_outer_join_candidate.js",
+    "cfda_select_outer_join_candidate.js",
+    "agency_alias_normalization.csv",
+    "multi_agency_code_associations.csv",
+    "spend_codes_absent_from_both_listings.csv",
+    "spend_backed_listings_not_in_state_map.csv"
+  ],
+  "detailObjects": {
+    "descriptions": 2458,
+    "eligibility": 2458,
+    "legacyFormulaRecordsRetained": 2024,
+    "newFormulaNarrativeRows": 2458,
+    "formulaCompatibility": "New source formula text is preserved in a separate narrative object; the current UI still expects the old parsed fields."
+  },
+  "caveats": [
+    "The 2014+ spending filter uses distinct CFDA codes in cfda_by_state_spend.csv, generated with params.json startdate 2014-01-01.",
+    "Outer join preserves legacy and current Code+agency pairs; codes appearing under two agency names are shown under both in the candidate selectors.",
+    "The 2014+ spending API file contains 388 codes absent from both the legacy and downloaded assistance listings; these are excluded from listing/dropdown candidates.",
+    "Formula detail for current listings is plain text; current formula UI compatibility still needs a separate implementation decision."
+  ]
+}

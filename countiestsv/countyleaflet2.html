@@ -17,6 +17,7 @@
   <script src="../js_data/subagency_select.js"></script>
   <script src="../js_data/current_grants.js"></script>
   <script src="../js_data/closed_grants.js"></script>
+  <script src="../js_data/forecast_grants.js"></script>
   <script src="../js_data/cfda_description.js"></script>
   <script src="../js_data/eligibility.js"></script>
   <script src="../js_data/formula.js"></script>
@@ -94,24 +95,26 @@
   <main>
     <div id="map" aria-label="Selected county map"></div>
     <div id="selectDiv">
-      <select id="ddlAgencies" class="select_x" onchange="UpdateSubagencyList(); UpdateStorage(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
+      <select id="ddlAgencies" class="select_x" onchange="UpdateSubagencyList(); UpdateStorage(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateForecastGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
         <option value="00.000" selected>Please Select an Agency</option>
       </select><br><br>
-      <select id="ddlSubagencies" class="select_x" onchange="UpdateProgramList(); UpdateStorage(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
+      <select id="ddlSubagencies" class="select_x" onchange="UpdateProgramList(); UpdateStorage(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateForecastGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
         <option value="00.000" selected></option>
       </select><br><br>
-      <select id="ddlPrograms" class="select_x" onchange="UpdateStorage(); UpdateMapProgram(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
+      <select id="ddlPrograms" class="select_x" onchange="UpdateStorage(); UpdateMapProgram(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateForecastGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
         <option value="00.001" selected></option>
       </select>
     </div>
     <div id="taskbarDiv">
       <input type="button" id="deschideshow" value="Description">
       <input type="button" id="currenthideshow" value="Current Opps">
+      <input type="button" id="forecasthideshow" value="Forecast">
       <input type="button" id="historyhideshow" value="Opp History">
       <input type="button" id="elighideshow" value="Eligibility">
       <input type="button" id="formulahideshow" value="Formula">
     </div>
     <div class="infoDiv" id="currentDiv"></div>
+    <div class="infoDiv" id="forecastDiv"></div>
     <div class="infoDiv" id="descDiv"></div>
     <div class="infoDiv" id="historyDiv"></div>
     <div class="infoDiv" id="eligDiv"></div>
@@ -312,6 +315,7 @@
 
     window.addEventListener("load", UpdateCurrentGrants, false);
     window.addEventListener("load", UpdateHistoryGrants, false);
+    window.addEventListener("load", UpdateForecastGrants, false);
     window.addEventListener("load", UpdateObjectives, false);
     window.addEventListener("load", UpdateEligibility, false);
     window.addEventListener("load", UpdateFormula, false);
@@ -320,6 +324,7 @@
       var panelButtons = [
         ["deschideshow", "descDiv"],
         ["currenthideshow", "currentDiv"],
+        ["forecasthideshow", "forecastDiv"],
         ["historyhideshow", "historyDiv"],
         ["elighideshow", "eligDiv"],
         ["formulahideshow", "formulaDiv"]

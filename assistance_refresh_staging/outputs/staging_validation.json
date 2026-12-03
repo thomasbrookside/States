@@ -1,0 +1,61 @@
+{
+  "files": [
+    {
+      "name": "t_Program_Meta.csv",
+      "rows": 2856
+    },
+    {
+      "name": "t_Program_Agencies_Meta.csv",
+      "rows": 2856
+    },
+    {
+      "name": "objectives_candidate.csv",
+      "rows": 2856
+    },
+    {
+      "name": "eligibility_candidate.csv",
+      "rows": 2856
+    },
+    {
+      "name": "formula_source_candidate.csv",
+      "rows": 2856
+    },
+    {
+      "name": "t_Parent_Subagency_CFDA_candidate.csv",
+      "rows": 2689
+    },
+    {
+      "name": "cfda_by_state_spend_merge_candidate.csv",
+      "rows": 57651
+    },
+    {
+      "name": "unmapped_agencies.csv",
+      "rows": 45
+    },
+    {
+      "name": "state_spending_code_status.csv",
+      "rows": 2846
+    },
+    {
+      "name": "legacy_objective_overrides.csv",
+      "rows": 169
+    },
+    {
+      "name": "cfda_description_candidate.js",
+      "rows": 2856
+    },
+    {
+      "name": "eligibility_candidate.js",
+      "rows": 2856
+    },
+    {
+      "name": "formula_source_candidate.js",
+      "rows": 2856
+    },
+    {
+      "name": "cfda_select_candidate.js",
+      "rows": 1563
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "file": "program_catalog_spend_filtered_outer_join.csv",
+    "rows": 2524
+  },
+  {
+    "file": "t_Program_Meta_outer_join_candidate.csv",
+    "rows": 2458
+  },
+  {
+    "file": "t_Program_Agencies_outer_join_candidate.csv",
+    "rows": 2524
+  },
+  {
+    "file": "t_Parent_Meta_outer_join_candidate.csv",
+    "rows": 45
+  },
+  {
+    "file": "t_Subagency_Meta_outer_join_candidate.csv",
+    "rows": 208
+  },
+  {
+    "file": "t_Parent_Subagency_CFDA_outer_join_candidate.csv",
+    "rows": 2524
+  },
+  {
+    "file": "cfda_by_state_spend_merge_outer_join_candidate.csv",
+    "rows": 64444
+  },
+  {
+    "file": "agency_alias_normalization.csv",
+    "rows": 12
+  },
+  {
+    "file": "multi_agency_code_associations.csv",
+    "rows": 132
+  },
+  {
+    "file": "spend_codes_absent_from_both_listings.csv",
+    "rows": 388
+  },
+  {
+    "file": "agency_select_outer_join_candidate.js",
+    "rows": 45
+  },
+  {
+    "file": "subagency_select_outer_join_candidate.js",
+    "rows": 208
+  },
+  {
+    "file": "cfda_select_outer_join_candidate.js",
+    "rows": 2524
+  }
+]

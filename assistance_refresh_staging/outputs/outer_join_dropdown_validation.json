@@ -1,0 +1,44 @@
+{
+  "parentOptions": 45,
+  "subagencyOptions": 212,
+  "programAssociations": 2524,
+  "danglingParents": [],
+  "danglingProgramSubkeys": [],
+  "duplicateSubkeys": 0,
+  "duplicateVisibleLabels": 4,
+  "duplicateVisibleLabelDetails": [
+    {
+      "group": "DOD|Department of Defense",
+      "count": 2,
+      "keys": [
+        "25",
+        "27"
+      ]
+    },
+    {
+      "group": "IMLS|Institute for Museum and Library Services",
+      "count": 2,
+      "keys": [
+        "159",
+        "170"
+      ]
+    },
+    {
+      "group": "HHS|Office of the Assistant Secretary of Health and Human Services",
+      "count": 2,
+      "keys": [
+        "147",
+        "148"
+      ]
+    },
+    {
+      "group": "DOD|Office of the Secretary of Defense",
+      "count": 2,
+      "keys": [
+        "31",
+        "36"
+      ]
+    }
+  ],
+  "currentDuplicateVisibleLabels": 4
+}

@@ -1,75 +1,91 @@
 
-function sortByProperty(property){  
-   return function(a,b){  
-      if(Number(a[property]) < Number(b[property]))  
-         return 1;  
-      else if(Number(a[property]) > Number(b[property]))  
-         return -1;  
-  
-      return 0;  
-   }  
+function sortByProperty(property) {
+  return function(a, b) {
+    return Number(b[property]) - Number(a[property]);
+  };
+}
+
+function formatGrantDate(value) {
+  if (!value) return "Not provided";
+  var dateText = String(value);
+  if (/^\d{8}$/.test(dateText)) {
+    return dateText.substring(0, 2) + "/" + dateText.substring(2, 4) + "/" + dateText.substring(4);
+  }
+  return dateText;
+}
+
+function renderGrantPanel(panelId, rows, program, heading, emptyMessage, postField, closeField, postLabel, closeLabel, sortRows) {
+  var panel = document.getElementById(panelId);
+  panel.textContent = "";
+
+  var matchingRows = (rows || []).filter(function(row) {
+    return String(row.Code) === String(program);
+  });
+  if (sortRows) matchingRows.sort(sortRows);
+
+  if (!matchingRows.length) {
+    panel.textContent = emptyMessage;
+    return;
+  }
+
+  var headingElement = document.createElement("b");
+  headingElement.textContent = heading;
+  panel.appendChild(headingElement);
+  panel.appendChild(document.createElement("hr"));
+
+  matchingRows.forEach(function(row) {
+    var number = document.createElement("p");
+    var link = document.createElement("a");
+    link.href = "https://www.grants.gov/search-results-detail/" + encodeURIComponent(row.OpportunityID);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = row.OpportunityNumber || row.OpportunityID || "View opportunity";
+    number.appendChild(link);
+    panel.appendChild(number);
+
+    var title = document.createElement("p");
+    title.textContent = row.OpportunityTitle || "Untitled opportunity";
+    panel.appendChild(title);
+
+    var dates = document.createElement("p");
+    dates.textContent = postLabel + ": " + formatGrantDate(row[postField]) +
+      "  " + closeLabel + ": " + formatGrantDate(row[closeField]);
+    panel.appendChild(dates);
+    panel.appendChild(document.createElement("hr"));
+  });
 }
 
 function UpdateCurrentGrants() {
-
-document.getElementById("currentDiv").innerHTML = "";
-
-var program = document.getElementById('ddlPrograms').value;
-
-var as=$(current_grants).filter(function (i,n){return n.Code===program});
-
-if (as.length > 0)  {
-document.getElementById("currentDiv").innerHTML = "<b>Current and Forecast Grant Opportunities</b><hr>";
-}
-else {
-document.getElementById("currentDiv").innerHTML = "There are no current <b>Grants.gov</b> opportunities listed for this program.";
-}
-
-for (var i=0;i<as.length;i++)
-  {
-    var item = as[i].Code;
-	var title = as[i].OpportunityTitle;
-	var op_type = as[i].OpportunityType;
-	var op_number = as[i].OpportunityNumber;
-	var op_id = as[i].OpportunityID;
-	var p_date = as[i].PostDate.substring(0, 2) + '/' + as[i].PostDate.substring(2, 4) + '/' + as[i].PostDate.substring(4, 9);
-	var c_date = as[i].CloseDate.substring(0, 2) + '/' + as[i].CloseDate.substring(2, 4) + '/' + as[i].CloseDate.substring(4, 9);;
-    var newline = ('<p><a href="https://www.grants.gov/web/grants/view-opportunity.html?oppId=' + op_id + '" target="_blank">' + op_number + '</a></p><p>' + title + '</p><p>Post Date: ' + p_date + ' Close Date: ' + c_date + "</p><hr>");
-	
-	document.getElementById("currentDiv").innerHTML += newline
-}
+  var program = document.getElementById("ddlPrograms").value;
+  renderGrantPanel(
+    "currentDiv", current_grants, program,
+    "Current Grant Opportunities",
+    "There are no current Grants.gov opportunities listed for this program.",
+    "PostDate", "CloseDate", "Post Date", "Close Date"
+  );
 }
 
 function UpdateHistoryGrants() {
-
-document.getElementById("historyDiv").innerHTML = "";
-
-var histprogram = document.getElementById('ddlPrograms').value;
-
-var asx=$(closed_grants).filter(function (i,n){return n.Code===histprogram});
-
-var as = asx.sort(sortByProperty('OpportunityID'));
-
-if (as.length > 0)  {
-document.getElementById("historyDiv").innerHTML = "<b>Grant Opportunity History</b><hr>";
-}
-else {
-document.getElementById("historyDiv").innerHTML = "There is no <b>Grants.gov</b> opportunity history available for this program.";
+  var program = document.getElementById("ddlPrograms").value;
+  renderGrantPanel(
+    "historyDiv", closed_grants, program,
+    "Grant Opportunity History",
+    "There is no Grants.gov opportunity history available for this program.",
+    "PostDate", "CloseDate", "Post Date", "Close Date",
+    sortByProperty("OpportunityID")
+  );
 }
 
-for (var i=0;i<as.length;i++)
-  {
-    var item = as[i].Code;
-	var title = as[i].OpportunityTitle;
-	var op_type = as[i].OpportunityType;
-	var op_number = as[i].OpportunityNumber;
-	var op_id = as[i].OpportunityID;
-	var p_date = as[i].PostDate.substring(0, 2) + '/' + as[i].PostDate.substring(2, 4) + '/' + as[i].PostDate.substring(4, 9);
-	var c_date = as[i].CloseDate.substring(0, 2) + '/' + as[i].CloseDate.substring(2, 4) + '/' + as[i].CloseDate.substring(4, 9);;
-    var newline = ('<p><a href="https://www.grants.gov/web/grants/view-opportunity.html?oppId=' + op_id + '" target="_blank">' + op_number + '</a></p><p>' + title + '</p><p>Post Date: ' + p_date + ' Close Date: ' + c_date + "</p><hr>");
-	
-	document.getElementById("historyDiv").innerHTML += newline
-}
+function UpdateForecastGrants() {
+  var program = document.getElementById("ddlPrograms").value;
+  var rows = typeof forecast_grants === "undefined" ? [] : forecast_grants;
+  renderGrantPanel(
+    "forecastDiv", rows, program,
+    "Forecast Grant Opportunities",
+    "There are no forecast Grants.gov opportunities listed for this program.",
+    "EstimatedSynopsisPostDate", "EstimatedSynopsisCloseDate",
+    "Estimated Post Date", "Estimated Close Date"
+  );
 }
 
 function UpdateObjectives() {

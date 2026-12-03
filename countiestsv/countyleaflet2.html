@@ -9,9 +9,25 @@
   <script src="leaflet/leaflet.js"></script>
   <script src="counties.js"></script>
   <script src="https://d3js.org/d3.v4.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://d3js.org/d3-scale-chromatic.v1.min.js"></script>
+  <script src="https://d3js.org/topojson.v2.min.js"></script>
+  <script src="../js_data/cfda_select.js"></script>
+  <script src="../js_data/agency_select.js"></script>
+  <script src="../js_data/subagency_select.js"></script>
+  <script src="../js_data/current_grants.js"></script>
+  <script src="../js_data/closed_grants.js"></script>
+  <script src="../js_data/cfda_description.js"></script>
+  <script src="../js_data/eligibility.js"></script>
+  <script src="../js_data/formula.js"></script>
+  <script src="../js_data/formula_narrative.js"></script>
   <style>
     body {
       background-color: #AAD3DF;
+    }
+
+    .leaflet-control-attribution {
+      transform: translateY(-3px);
     }
 
     #map {
@@ -41,10 +57,65 @@
     }
 
   </style>
+  <script>
+    var countyQuery = new URLSearchParams(window.location.search);
+    var countyStateFips = countyQuery.get("state") || (countyQuery.get("id") || "").substring(0, 2);
+    var countyCfda = countyQuery.get("cfda") || sessionStorage.getItem("cfdaStored");
+
+    if (countyCfda) {
+      var countyProgram = cfda_select.filter(function(program) {
+        return program.Code === countyCfda;
+      })[0];
+
+      if (countyProgram) {
+        sessionStorage.setItem("agencyStored", countyProgram["Parent Shortname"]);
+        sessionStorage.setItem("subagencyStored", String(countyProgram.Subkey));
+        sessionStorage.setItem("cfdaStored", countyProgram.Code);
+      }
+    }
+
+    function UpdateMapProgram() {
+      var selectedProgram = document.getElementById("ddlPrograms").value;
+      var currentQuery = new URLSearchParams(window.location.search);
+
+      if (!countyStateFips || !selectedProgram || selectedProgram === currentQuery.get("cfda")) {
+        return;
+      }
+
+      currentQuery.set("state", countyStateFips);
+      currentQuery.set("cfda", selectedProgram);
+      window.location.assign(window.location.pathname + "?" + currentQuery.toString());
+    }
+  </script>
+  <script src="../js_code/dropdown_pop.js"></script>
+  <script src="../js_code/infodiv.js"></script>
 </head>
 <body>
   <main>
     <div id="map" aria-label="Selected county map"></div>
+    <div id="selectDiv">
+      <select id="ddlAgencies" class="select_x" onchange="UpdateSubagencyList(); UpdateStorage(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
+        <option value="00.000" selected>Please Select an Agency</option>
+      </select><br><br>
+      <select id="ddlSubagencies" class="select_x" onchange="UpdateProgramList(); UpdateStorage(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
+        <option value="00.000" selected></option>
+      </select><br><br>
+      <select id="ddlPrograms" class="select_x" onchange="UpdateStorage(); UpdateMapProgram(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
+        <option value="00.001" selected></option>
+      </select>
+    </div>
+    <div id="taskbarDiv">
+      <input type="button" id="deschideshow" value="Description">
+      <input type="button" id="currenthideshow" value="Current Opps">
+      <input type="button" id="historyhideshow" value="Opp History">
+      <input type="button" id="elighideshow" value="Eligibility">
+      <input type="button" id="formulahideshow" value="Formula">
+    </div>
+    <div class="infoDiv" id="currentDiv"></div>
+    <div class="infoDiv" id="descDiv"></div>
+    <div class="infoDiv" id="historyDiv"></div>
+    <div class="infoDiv" id="eligDiv"></div>
+    <div class="infoDiv" id="formulaDiv"></div>
     <p id="chartStatus" role="status" aria-live="polite">Loading county spending…</p>
     <div id="barDiv" aria-label="Annual county spending chart"></div>
   </main>
@@ -54,7 +125,7 @@
     var countySelection = query.get("id") || "";
     var stateFips = (query.get("state") || countySelection.substring(0, 2)).padStart(2, "0");
     var countyFips = countySelection.slice(-3).padStart(3, "0");
-    var cfda = query.get("cfda") || "";
+    var cfda = query.get("cfda") || countyCfda || "";
     var chartResults = [];
 
     var selectedCounty = geojson[0].features.filter(function(feature) {
@@ -238,6 +309,37 @@
           });
       });
     }
+
+    window.addEventListener("load", UpdateCurrentGrants, false);
+    window.addEventListener("load", UpdateHistoryGrants, false);
+    window.addEventListener("load", UpdateObjectives, false);
+    window.addEventListener("load", UpdateEligibility, false);
+    window.addEventListener("load", UpdateFormula, false);
+
+    jQuery(document).ready(function() {
+      var panelButtons = [
+        ["deschideshow", "descDiv"],
+        ["currenthideshow", "currentDiv"],
+        ["historyhideshow", "historyDiv"],
+        ["elighideshow", "eligDiv"],
+        ["formulahideshow", "formulaDiv"]
+      ];
+
+      panelButtons.forEach(function(item) {
+        jQuery("#" + item[0]).on("click", function() {
+          var target = document.getElementById(item[1]);
+          var shouldShow = window.getComputedStyle(target).display === "none";
+
+          document.querySelectorAll(".infoDiv").forEach(function(panel) {
+            panel.style.display = "none";
+          });
+
+          if (shouldShow) {
+            target.style.display = "block";
+          }
+        });
+      });
+    });
 
     loadCountyChart();
     window.addEventListener("resize", function() {

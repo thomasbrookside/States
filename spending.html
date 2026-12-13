@@ -32,6 +32,11 @@
     </select><br><br>
     <select id="ddlPrograms" class="select_x" onchange="UpdateStorage(); UpdateBars(); UpdateMapProgram(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateForecastGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
 	<option value="00.001" selected></option>
+    </select><br><br>
+    <select id="ddlSpendingModel" class="select_x" onchange="UpdateMapProgram();">
+        <option value="" selected>Please Select a Model</option>
+        <option value="total">Total Spending</option>
+        <option value="percapita">Per Capita Spending</option>
     </select>
 </div>
 <div id="taskbarDiv">

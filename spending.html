@@ -30,10 +30,10 @@
 	<select id="ddlSubagencies" class="select_x" onchange="UpdateProgramList(); UpdateStorage(); UpdateBars(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateForecastGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
 	<option value="00.000" selected></option>
     </select><br><br>
-    <select id="ddlPrograms" class="select_x" onchange="UpdateStorage(); UpdateBars(); UpdateMapProgram(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateForecastGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
+    <select id="ddlPrograms" class="select_x" onchange="UpdateStorage(); UpdateBars(); UpdateMapIfModelSelected(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateForecastGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
 	<option value="00.001" selected></option>
     </select><br><br>
-    <select id="ddlSpendingModel" class="select_x" onchange="UpdateMapProgram();">
+    <select id="ddlSpendingModel" class="select_x" onchange="UpdateMapIfModelSelected();">
         <option value="" selected>Please Select a Model</option>
         <option value="total">Total Spending</option>
         <option value="percapita">Per Capita Spending</option>
@@ -228,7 +228,17 @@ var svg = d3.select("#mapDiv")
   .attr("width", width)
   .attr("height", height);
 
-window.addEventListener("load",UpdateMapProgram,false);
+function UpdateMapIfModelSelected() {
+    var modelSelect = document.getElementById("ddlSpendingModel");
+
+    // Keep the map blank until the user chooses a spending model.
+    if (!modelSelect || modelSelect.value === "") {
+        svg.selectAll("*").remove();
+        return;
+    }
+
+    UpdateMapProgram();
+}
 </script>
 <script>
 	// set the dimensions and margins of the graph

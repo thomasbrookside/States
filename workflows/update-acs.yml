@@ -1,0 +1,47 @@
+
+name: Update ACS Data
+
+on:
+  # Allow manual execution from GitHub Actions
+  workflow_dispatch:
+
+  # Run every Monday at 10:00 UTC
+  schedule:
+    - cron: '0 10 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-acs:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Get repository files
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Install Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Install required library
+      - name: Install dependencies
+        run: pip install requests
+
+      # Retrieve Census data
+      - name: Fetch ACS data
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: python python_py/fetch_acs.py
+
+      # Commit updated JSON files
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js_data/
+          git diff --cached --quiet || git commit -m "Update ACS data"
+          git push

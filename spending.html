@@ -33,7 +33,7 @@
     <select id="ddlPrograms" class="select_x" onchange="UpdateStorage(); UpdateBars(); UpdateMapIfModelSelected(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateForecastGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
 	<option value="00.001" selected></option>
     </select><br><br>
-    <select id="ddlSpendingModel" class="select_x" onchange="UpdateMapIfModelSelected();">
+    <select id="ddlSpendingModel" class="select_x" onchange="UpdateMapIfModelSelected(); UpdateBars();">
         <option value="" selected>Please Select a Model</option>
         <option value="total">Total Spending</option>
         <option value="percapita">Per Capita Spending</option>
@@ -266,60 +266,92 @@ var svg2 = d3.select("#barDiv").append("svg")
 window.addEventListener("load",UpdateBars,false);
 
 function UpdateBars() {
+    svg2.selectAll('*').remove();
 
-svg2.selectAll('*').remove();
+    var modelSelect = document.getElementById('ddlSpendingModel');
+    var model = modelSelect ? modelSelect.value : '';
 
-// get the data
-d3.csv("bar.csv", function(data) {
+    // Keep the graph blank until the user selects a spending model.
+    if (!model) {
+        return;
+    }
 
-    if (sessionStorage.getItem("cfdaStored")){
-	
-	var cfda = sessionStorage.getItem("cfdaStored");
-	
-	}
-	
-	else {
+    // Get the selected program, preserving the existing session storage behavior.
+    var cfda;
+    if (sessionStorage.getItem("cfdaStored")) {
+        cfda = sessionStorage.getItem("cfdaStored");
+    } else {
+        cfda = document.getElementById('ddlPrograms').value;
+    }
 
-	var cfda = document.getElementById('ddlPrograms').value;
-	
-	}
+    d3.csv("bar.csv", function(data) {
+        var filterdata = data.filter(function(row) {
+            return String(row['Code']) === String(cfda);
+        });
 
-    filterdata = data.filter(function(row) {
-        return String(row['Code']) === cfda ;
-    })
+        // Total Spending uses the original annual amounts unchanged.
+        if (model === 'total') {
+            drawBars(filterdata, false);
+            return;
+        }
 
-  // format the data
-//  data.forEach(function(d) {
-//    d.amount = +d.amount;
-//  });
+        // bar.csv contains national annual totals (Code, amount, year), not
+        // state-level rows. Divide by the sum of the 50 state populations.
+        d3.json("js_data/acs_states.json", function(populationData) {
+            var totalPopulation = d3.sum(populationData, function(row) {
+                return Number(row.S0101_C01_001E) || 0;
+            });
 
-  // Scale the range of the data in the domains
-  var years = Array.from(new Set(data.map(function(row) { return row.year; })))
-      .sort(function(a, b) { return Number(a) - Number(b); });
-  x.domain(years);
-  y.domain([0, d3.max(filterdata, function(d) { return +d.amount; })*1.05]);
+            if (!(totalPopulation > 0)) {
+                console.error("Unable to calculate per-capita spending: ACS population total is unavailable.");
+                return;
+            }
 
-  // append the rectangles for the bar chart
-  svg2.selectAll(".bar")
-      .data(filterdata)
-    .enter().append("rect")
-      .attr("class", "bar")
-      .attr("x", function(d) { return x(d.year); })
-      .attr("width", x.bandwidth())
-      .attr("y", function(d) { return y(d.amount); })
-      .attr("height", function(d) { return height - y(d.amount); });
+            var perCapitaData = filterdata.map(function(row) {
+                return {
+                    Code: row.Code,
+                    year: row.year,
+                    amount: Number(row.amount) / totalPopulation
+                };
+            });
 
-  // add the x Axis
-  svg2.append("g")
-      .attr("transform", "translate(0," + height + ")")
-      .call(d3.axisBottom(x));
-
-  // add the y Axis
-  svg2.append("g")
-      .call(d3.axisLeft(y).ticks(5));
-
-});
+            drawBars(perCapitaData, true);
+        });
+    });
 }
+
+function drawBars(chartData, perCapita) {
+    if (!chartData.length) {
+        return;
+    }
+
+    var years = Array.from(new Set(chartData.map(function(row) { return row.year; })))
+        .sort(function(a, b) { return Number(a) - Number(b); });
+
+    var maxAmount = d3.max(chartData, function(d) { return Number(d.amount); });
+    x.domain(years);
+    y.domain([0, maxAmount * 1.05]);
+
+    svg2.selectAll(".bar")
+        .data(chartData)
+        .enter().append("rect")
+        .attr("class", "bar")
+        .attr("x", function(d) { return x(d.year); })
+        .attr("width", x.bandwidth())
+        .attr("y", function(d) { return y(Number(d.amount)); })
+        .attr("height", function(d) { return height - y(Number(d.amount)); });
+
+    svg2.append("g")
+        .attr("transform", "translate(0," + height + ")")
+        .call(d3.axisBottom(x));
+
+    var yAxis = d3.axisLeft(y).ticks(5);
+    if (perCapita) {
+        yAxis.tickFormat(d3.format("$,.2f"));
+    }
+    svg2.append("g").call(yAxis);
+}
+
 </script>
 
 </body>

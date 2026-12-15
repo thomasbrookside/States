@@ -9,6 +9,7 @@
 <script src="js_data/subagency_select.js"></script>
 <script src="js_code/dropdown_pop.js"></script>
 <script src="js_code/update_map.js"></script>
+<script src="js_code/formatter.js"></script>
 <script src="js_code/infodiv.js"></script>
 <script src="js_data/current_grants.js"></script>
 <script src="js_data/closed_grants.js"></script>
@@ -196,9 +197,9 @@ window.addEventListener("load",UpdateFormula,false);
 
 </script>
 <script type="text/javascript">
-var formatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
+//var formatter = new Intl.NumberFormat('en-US', {
+//  style: 'currency',
+//  currency: 'USD',
 
   // These options are needed to round to whole numbers if that's what you want.
   //minimumFractionDigits: 0, // (this suffices for whole numbers, but will print 2500.10 as $2,500.1)

@@ -29,6 +29,7 @@
 <script src="../js_data/eligibility.js"></script>
 <script src="../js_data/formula.js"></script>
 <script src="../js_data/formula_narrative.js"></script>
+<script src="../js_code/formatter.js"></script>
 <script>
 var countyQuery = new URLSearchParams(window.location.search);
 var countyStateFips = countyQuery.get("state");
@@ -220,9 +221,9 @@ jQuery(document).ready(function() {
 });
 </script>
 <script>
-var formatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
+//var formatter = new Intl.NumberFormat('en-US', {
+//  style: 'currency',
+//  currency: 'USD',
 
   // These options are needed to round to whole numbers if that's what you want.
   //minimumFractionDigits: 0, // (this suffices for whole numbers, but will print 2500.10 as $2,500.1)

@@ -38,7 +38,7 @@ p {
 #taskbarDiv	{
     position: absolute;
 	left: 66.5%;
-	top: calc(28% + 58px);
+	top: calc(28% + 45px);
 	max-width: 30%;
 	min-width: 30%;
 	max-height: 5%;
@@ -51,10 +51,10 @@ p {
 .infoDiv {
     position: absolute;
 	left: 66.5%;
-	top: calc(31% + 58px);
+	top: calc(31% + 45px);
 	max-width: 27%;
 	min-width: 27%;
-	max-height: calc(61% - 58px);
+	max-height: calc(61% - 45px);
 	background-color: #ffffff;
 	padding: 30px;
 	font-size: 13px;

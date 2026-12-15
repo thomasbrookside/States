@@ -1,3 +1,4 @@
+
 function UpdateMapProgram() {
     svg.selectAll('*').remove();
 
@@ -113,26 +114,17 @@ function UpdateMapProgram() {
                     .on('mouseover', function(d) {
                         var mouse = d3.mouse(this);
                         var xPosition = mouse[0];
-                        var xPosition2 = mouse[0] + 100;
                         var yPosition = mouse[1] - 100;
                         var yPosition2 = mouse[1] - 65;
                         var yPosition3 = mouse[1] - 45;
                         var value = d.properties.value;
                         var displayText = value !== undefined && value !== null && isFinite(value)
-                            ? formatter.format(value)
+                            ? formatter.format(Math.round(value))
                             : 'Not available';
 
-                        svg.append('rect')
-                            .attr('id', 'tooltipbox')
-                            .attr('width', 200)
-                            .attr('height', 80)
-                            .attr('fill', '#162907')
-                            .attr('x', xPosition)
-                            .attr('y', yPosition);
-
-                        svg.append('text')
+                        var tooltipText = svg.append('text')
                             .attr('id', 'tooltip')
-                            .attr('x', xPosition2)
+                            .attr('x', xPosition)
                             .attr('y', yPosition2)
                             .attr('text-anchor', 'middle')
                             .attr('font-family', 'sans-serif')
@@ -141,9 +133,9 @@ function UpdateMapProgram() {
                             .attr('fill', 'white')
                             .text(d.properties.name);
 
-                        svg.append('text')
+                        var tooltipText2 = svg.append('text')
                             .attr('id', 'tooltip2')
-                            .attr('x', xPosition2)
+                            .attr('x', xPosition)
                             .attr('y', yPosition3)
                             .attr('text-anchor', 'middle')
                             .attr('font-family', 'sans-serif')
@@ -151,6 +143,29 @@ function UpdateMapProgram() {
                             .attr('font-weight', 'bold')
                             .attr('fill', 'white')
                             .text(spendingLabel + ': ' + displayText);
+
+                        // Size the tooltip to fit its longer text line, with 20px
+                        // of padding on each side.
+                        var tooltipWidth = Math.max(
+                            tooltipText.node().getComputedTextLength(),
+                            tooltipText2.node().getComputedTextLength()
+                        ) + 40;
+
+                        // Keep the tooltip inside the map SVG horizontally.
+                        var svgWidth = +svg.attr('width');
+                        var tooltipX = Math.max(0, Math.min(xPosition, svgWidth - tooltipWidth));
+                        var tooltipCenter = tooltipX + tooltipWidth / 2;
+
+                        tooltipText.attr('x', tooltipCenter);
+                        tooltipText2.attr('x', tooltipCenter);
+
+                        svg.insert('rect', '#tooltip')
+                            .attr('id', 'tooltipbox')
+                            .attr('width', tooltipWidth)
+                            .attr('height', 80)
+                            .attr('fill', '#162907')
+                            .attr('x', tooltipX)
+                            .attr('y', yPosition);
 
                         d3.select(this).style('fill', 'darkorange');
                     })

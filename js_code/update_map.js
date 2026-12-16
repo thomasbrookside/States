@@ -105,10 +105,11 @@ function UpdateMapProgram() {
                         return d.properties.value > 0 ? ramp(d.properties.value) : '#ddd';
                     })
                     .on('click', function(d) {
-                        if (cfda !== '00.001' && d.properties.FIPS_Code) {
-                            window.open('countiestsv/counties.html?state=' + d.properties.FIPS_Code + '&cfda=' + cfda, '_self');
-                        } else if (cfda !== '00.001') {
-                            window.open('countiestsv/counties.html?state=' + d.id + '&cfda=' + cfda, '_self');
+                        // Use the FIPS code from the spending data, falling back to the GeoJSON id,
+                        // and pass the selected model so counties.html opens with it preselected.
+                        var fips = d.properties.FIPS_Code || d.id;
+                        if (cfda !== '00.001' && fips) {
+                            window.open('countiestsv/counties.html?state=' + fips + '&cfda=' + cfda + '&model=' + model, '_self');
                         }
                     })
                     .on('mouseover', function(d) {

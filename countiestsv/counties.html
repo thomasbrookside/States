@@ -35,6 +35,9 @@ var countyQuery = new URLSearchParams(window.location.search);
 var countyStateFips = countyQuery.get("state");
 var countyCfda = countyQuery.get("cfda") || sessionStorage.getItem("cfdaStored");
 
+// Spending model carried in from the national map: "total", "percapita", or "" (none chosen yet).
+var countyModel = countyQuery.get("model") || "";
+
 if (countyCfda) {
   var countyProgram = cfda_select.filter(function(program) {
     return program.Code === countyCfda;
@@ -45,6 +48,19 @@ if (countyCfda) {
     sessionStorage.setItem("subagencyStored", String(countyProgram.Subkey));
     sessionStorage.setItem("cfdaStored", countyProgram.Code);
   }
+}
+
+// Loads a JSON file for d3.queue without letting a missing file break the whole page.
+// On failure the error is logged and the queue receives null, so Total Spending still works.
+function softJson(url) {
+  return function(callback) {
+    d3.json(url, function(error, data) {
+      if (error) {
+        console.error("Unable to load " + url + ":", error);
+      }
+      callback(null, error ? null : data);
+    });
+  };
 }
 </script>
 <script src="../js_code/dropdown_pop.js"></script>
@@ -64,6 +80,11 @@ if (countyCfda) {
   </select><br><br>
   <select id="ddlPrograms" class="select_x" onchange="UpdateStorage(); UpdateBars(); UpdateMapProgram(); UpdateCurrentGrants(); UpdateHistoryGrants(); UpdateForecastGrants(); UpdateEligibility(); UpdateFormula(); UpdateObjectives();">
     <option value="00.001" selected></option>
+  </select><br><br>
+  <select id="ddlSpendingModel" class="select_x" onchange="UpdateMapIfModelSelected(); UpdateBars();">
+    <option value="" selected>Please Select a Model</option>
+    <option value="total">Total Spending</option>
+    <option value="percapita">Per Capita Spending</option>
   </select>
 </div>
 <div id="taskbarDiv">
@@ -81,7 +102,11 @@ if (countyCfda) {
 <div class="infoDiv" id="eligDiv"></div>
 <div class="infoDiv" id="formulaDiv"></div>
 <script>
-	// set the dimensions and margins of the graph
+// Preselect the model passed in from the national map. This runs before any data
+// finishes loading, so both the map and the bar chart see the right value.
+document.getElementById("ddlSpendingModel").value = countyModel;
+
+// set the dimensions and margins of the graph
 var margin2 = {top: 20, right: 20, bottom: 30, left: 80},
     width2 = 1000 - margin2.left - margin2.right,
     height2 = 150 - margin2.top - margin2.bottom;
@@ -109,17 +134,20 @@ function UpdateBars() {
 
 svg2.selectAll('*').remove();
 
+var model = document.getElementById("ddlSpendingModel").value;
 var stateFips = countyStateFips;
 var cfda = countyCfda;
 
-if (!stateFips || !cfda) {
+// Keep the graph blank until the user selects a spending model.
+if (!model || !stateFips || !cfda) {
   return;
 }
 
 d3.queue()
   .defer(d3.csv, "../python_py/data_results/FIPS_State_Codes.csv")
   .defer(d3.csv, "../python_py/data_results/cfda_spend_year_state.csv")
-  .await(function(error, stateCodes, data) {
+  .defer(softJson("../js_data/acs_states.json"))
+  .await(function(error, stateCodes, data, populationData) {
     if (error) {
       console.error("Unable to load state spending data:", error);
       return;
@@ -150,32 +178,62 @@ d3.queue()
       return;
     }
 
-    var years = filterdata.map(function(row) { return row.year; });
-    var maxAmount = d3.max(filterdata, function(row) { return row.amount; });
-    x.domain(years);
-    y.domain([0, maxAmount > 0 ? maxAmount * 1.05 : 1]);
+    if (model === "percapita") {
+      // This chart shows one state, so divide by that state's population
+      // (ACS S0101_C01_001E), not the sum of all states.
+      var stateRow = (populationData || []).filter(function(row) {
+        return Number(row.state) === Number(stateFips);
+      })[0];
+      var population = stateRow ? Number(stateRow.S0101_C01_001E) : 0;
 
-    svg2.selectAll(".bar")
-      .data(filterdata)
-      .enter().append("rect")
-        .attr("class", "bar")
-        .attr("x", function(row) { return x(row.year); })
-        .attr("width", x.bandwidth())
-        .attr("y", function(row) { return y(row.amount); })
-        .attr("height", function(row) { return height2 - y(row.amount); });
+      if (!(population > 0)) {
+        console.error("Unable to calculate per-capita spending: no ACS population for state " + stateFips + ".");
+        return;
+      }
 
-    svg2.append("g")
-      .attr("transform", "translate(0," + height2 + ")")
-      .call(d3.axisBottom(x));
-
-    svg2.append("g")
-      .call(d3.axisLeft(y).ticks(5));
+      drawBars(filterdata.map(function(row) {
+        return { year: row.year, amount: row.amount / population };
+      }), true);
+    } else {
+      drawBars(filterdata, false);
+    }
   });
+}
+
+function drawBars(chartData, perCapita) {
+  // Clear again here so two overlapping loads can never stack duplicate bars.
+  svg2.selectAll('*').remove();
+
+  var years = chartData.map(function(row) { return row.year; });
+  var maxAmount = d3.max(chartData, function(row) { return row.amount; });
+  x.domain(years);
+  y.domain([0, maxAmount > 0 ? maxAmount * 1.05 : 1]);
+
+  svg2.selectAll(".bar")
+    .data(chartData)
+    .enter().append("rect")
+      .attr("class", "bar")
+      .attr("x", function(row) { return x(row.year); })
+      .attr("width", x.bandwidth())
+      .attr("y", function(row) { return y(row.amount); })
+      .attr("height", function(row) { return height2 - y(row.amount); });
+
+  svg2.append("g")
+    .attr("transform", "translate(0," + height2 + ")")
+    .call(d3.axisBottom(x));
+
+  var yAxis = d3.axisLeft(y).ticks(5);
+  if (perCapita) {
+    yAxis.tickFormat(d3.format("$,.2f"));
+  }
+  svg2.append("g")
+    .call(yAxis);
 }
 </script>
 <script>
 function UpdateMapProgram() {
   var selectedProgram = document.getElementById("ddlPrograms").value;
+  var selectedModel = document.getElementById("ddlSpendingModel").value;
   var currentQuery = new URLSearchParams(window.location.search);
 
   if (!countyStateFips || !selectedProgram || selectedProgram === currentQuery.get("cfda")) {
@@ -184,6 +242,14 @@ function UpdateMapProgram() {
 
   currentQuery.set("state", countyStateFips);
   currentQuery.set("cfda", selectedProgram);
+
+  // Carry the model through the reload so the choice isn't lost.
+  if (selectedModel) {
+    currentQuery.set("model", selectedModel);
+  } else {
+    currentQuery.delete("model");
+  }
+
   window.location.assign(window.location.pathname + "?" + currentQuery.toString());
 }
 
@@ -228,195 +294,208 @@ var height = 770;
 var lowColor = '#ffffff'
 var highColor = '#162907'
 
-var countySpending = d3.map();
+var countySpending = d3.map();   // county FIPS -> spending row (from countiesdata.csv)
+var countyPop = d3.map();        // county FIPS -> ACS total population (from acs_counties.json)
+var usTopo = null;               // counties.json, kept so the map can be redrawn without refetching
 
 var svg = d3.select("#mapDiv").append("svg")
     .attr("width", width)
     .attr("height", height);
 
-//var x = d3.scaleLinear()
-//    .domain([1, 10])
-//    .rangeRound([600, 860]);
-
-var minVal = 0;
-var maxVal = 5000000;
-var valgap = (maxVal - minVal) / 9;
-
 var cfdapick = countyCfda;
 
-var color = d3.scaleThreshold()
-    .domain([minVal,(minVal + valgap),(minVal + valgap*2),(minVal + valgap*3),(minVal + valgap*4),(minVal + valgap*6),(minVal + valgap*7),(minVal + valgap*8),(minVal + valgap*9),maxVal])
-	.range([lowColor,'#9CD4A4', '#78B97B', '#5D9F59', '#49843E', '#396929', '#2A4E17', '#1D340B',highColor]);
-	
+// Per-capita tooltips need cents; the shared formatter rounds to whole dollars.
+var centsFormatter = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+});
+
 d3.queue()
-//    .defer(d3.json, "https://d3js.org/us-10m.v1.json")
     .defer(d3.json, "counties.json")
-	.defer(d3.csv, "countiesdata.csv", function(d) {
-	  if (Number(d.Code) === Number(cfdapick)) {
-	    d.Amount = Number(d.Amount);
-	    countySpending.set(d.id, d);
-	  }
-	})
-	.await(ready);
+    .defer(d3.csv, "countiesdata.csv", function(d) {
+      if (Number(d.Code) === Number(cfdapick)) {
+        d.Amount = Number(d.Amount);
+        countySpending.set(d.id, d);
+      }
+    })
+    .defer(softJson("../js_data/acs_counties.json"))
+    .await(ready);
 
-function ready(error, us) {
+function ready(error, us, csvRows, popData) {
   if (error) throw error;
-  
-  var selection = countyStateFips;
-  
-  var states = topojson.feature(us, us.objects.states),
-	  state = states.features.filter(function(d) { return d.id === selection; })[0];
 
-  var counties = topojson.feature(us, us.objects.counties);
+  usTopo = us;
+
+  // Build the 5-digit county FIPS ("01" + "001" -> "01001") to match counties.json and countiesdata.csv.
+  (popData || []).forEach(function(row) {
+    var fips = String(row.state).padStart(2, "0") + String(row.county).padStart(3, "0");
+    countyPop.set(fips, Number(row.S0101_C01_001E));
+  });
+
+  UpdateMapIfModelSelected();
+}
+
+// Value shown for a county under the chosen model, or null when it can't be computed.
+function valueFor(id, model) {
+  var rec = countySpending.get(id);
+  if (!rec) return null;
+  if (model === "percapita") {
+    var pop = countyPop.get(id);
+    return pop > 0 ? rec.Amount / pop : null;
+  }
+  return rec.Amount;
+}
+
+function tooltipLabel(id, model) {
+  var rec = countySpending.get(id);
+  if (model === "percapita") {
+    if (!rec) return "Per Capita: " + centsFormatter.format(0);
+    var v = valueFor(id, model);
+    return "Per Capita: " + (v === null ? "Not available" : centsFormatter.format(v));
+  }
+  return "Spending: " + formatter.format(rec ? rec.Amount : 0);
+}
+
+function buildColor(model, features) {
+  if (model === "percapita") {
+    // Scale built from this state's own per-capita values.
+    var maxV = d3.max(features, function(d) { return valueFor(d.id, model); }) || 1;
+    return d3.scaleQuantize()
+      .domain([0, maxV])
+      .range(['#9CD4A4', '#78B97B', '#5D9F59', '#49843E', '#396929', '#2A4E17', '#1D340B', highColor]);
+  }
+
+  // Total Spending keeps the original fixed 0 - 5,000,000 scale.
+  var minVal = 0;
+  var maxVal = 5000000;
+  var valgap = (maxVal - minVal) / 9;
+  return d3.scaleThreshold()
+    .domain([minVal,(minVal + valgap),(minVal + valgap*2),(minVal + valgap*3),(minVal + valgap*4),(minVal + valgap*6),(minVal + valgap*7),(minVal + valgap*8),(minVal + valgap*9),maxVal])
+    .range([lowColor,'#9CD4A4', '#78B97B', '#5D9F59', '#49843E', '#396929', '#2A4E17', '#1D340B',highColor]);
+}
+
+function UpdateMapIfModelSelected() {
+  var model = document.getElementById("ddlSpendingModel").value;
+
+  svg.selectAll("*").remove();
+
+  // Keep the map blank until the user chooses a spending model (and the data has loaded).
+  if (!model || !usTopo) {
+    return;
+  }
+
+  drawCountyMap(model);
+}
+
+function showTooltip(node, d, model) {
+  var rec = countySpending.get(d.id);
+  var mouse = d3.mouse(node);
+  var xPosition = mouse[0];
+  var yPosition = mouse[1] - 100;
+  var yPosition2 = mouse[1] - 65;
+  var yPosition3 = mouse[1] - 45;
+
+  var line1 = svg.append("text")
+    .attr("id", "tooltip")
+    .attr("x", xPosition)
+    .attr("y", yPosition2)
+    .attr("text-anchor", "middle")
+    .attr("font-family", "sans-serif")
+    .attr("font-size", "16px")
+    .attr("font-weight", "bold")
+    .attr("fill", "white")
+    .text(rec ? rec.County_Name : d.properties.name);
+
+  var line2 = svg.append("text")
+    .attr("id", "tooltip2")
+    .attr("x", xPosition)
+    .attr("y", yPosition3)
+    .attr("text-anchor", "middle")
+    .attr("font-family", "sans-serif")
+    .attr("font-size", "14px")
+    .attr("font-weight", "bold")
+    .attr("fill", "white")
+    .text(tooltipLabel(d.id, model));
+
+  // Size the box to its longer line (20px padding each side) and keep it inside the SVG.
+  var tooltipWidth = Math.max(
+    line1.node().getComputedTextLength(),
+    line2.node().getComputedTextLength()
+  ) + 40;
+  var tooltipX = Math.max(0, Math.min(xPosition, +svg.attr("width") - tooltipWidth));
+  var tooltipCenter = tooltipX + tooltipWidth / 2;
+
+  line1.attr("x", tooltipCenter);
+  line2.attr("x", tooltipCenter);
+
+  svg.insert("rect", "#tooltip")
+    .attr("id", "tooltipbox")
+    .attr("width", tooltipWidth)
+    .attr("height", 80)
+    .attr("fill", "#162907")
+    .attr("x", tooltipX)
+    .attr("y", yPosition);
+}
+
+function drawCountyMap(model) {
+  var selection = countyStateFips;
+
+  var states = topojson.feature(usTopo, usTopo.objects.states),
+      state = states.features.filter(function(d) { return d.id === selection; })[0];
+
+  if (!state) {
+    console.error("State " + selection + " was not found in counties.json.");
+    return;
+  }
+
+  var counties = topojson.feature(usTopo, usTopo.objects.counties);
+  var stateCounties = counties.features.filter(function(d) {
+    return Number(d.id) > (Number(selection) * 1000) && Number(d.id) < (Number(selection) * 1000) + 1000;
+  });
 
   var projection = d3.geoAlbers()
-  .fitExtent([[30,30],[width-420,height-50]], state)
-    
+    .fitExtent([[30,30],[width-420,height-50]], state);
+
   var path = d3.geoPath().projection(projection);
-	
+
+  var color = buildColor(model, stateCounties);
+
+  // Counties with no spending record (or no population under Per Capita) stay white.
+  function fillFor(d) {
+    var v = valueFor(d.id, model);
+    return v === null ? "#FFFFFF" : color(v);
+  }
+
   svg.append("g")
     .attr("class", "counties")
     .selectAll("path")
-    .data(counties.features.filter(function(d) { 
-	                                                            if (Number(d.id) > (Number(selection)*1000) && Number(d.id) < (Number(selection)*1000)+1000) 
-																{return d.id }
-																}))
+    .data(stateCounties)
     .enter().append("path")
-	  .attr("fill", function(d) {
-	    var countyData = countySpending.get(d.id);
-	    return countyData ? color(countyData.Amount) : "#FFFFFF";
-	  })
-	  .style("stroke", "lightgrey")
-	  .style("stroke-width", "1")
+      .attr("fill", fillFor)
+      .style("stroke", "lightgrey")
+      .style("stroke-width", "1")
       .attr("d", path)
-	  
-	  			.on("mouseover", function(d) {
-													var countyData = countySpending.get(d.id);
-													if (countyData) {
-												var xPosition = d3.mouse(this)[0];
-												var xPosition2 = d3.mouse(this)[0] + 100;
-												var yPosition = d3.mouse(this)[1] - 100;
-												var yPosition2 = d3.mouse(this)[1] - 65;
-												var yPosition3 = d3.mouse(this)[1] - 45;
-					
-												svg.append("rect")
-													.attr("id", "tooltipbox")
-													.attr("width", 200)
-													.attr("height", 80)
-													.attr("fill", "#162907")
-													.attr("x", xPosition)
-													.attr("y", yPosition)
+      .on("mouseover", function(d) {
+        showTooltip(this, d, model);
+        d3.select(this).style("fill", "darkorange");
+      })
+      .on("click", function(d) {
+        if (cfdapick !== '00.001') {
+          window.open("countyleaflet2.html?id=" + d.id + "&cfda=" + cfdapick + "&state=" + selection + (model ? "&model=" + model : ""), "_self");
+        }
+      })
+      .on("mouseout", function(d) {
+        d3.select("#tooltip").remove();
+        d3.select("#tooltip2").remove();
+        d3.select("#tooltipbox").remove();
 
-												svg.append("text")
-													.attr("id", "tooltip")
-													.attr("x", xPosition2)
-													.attr("y", yPosition2)
-													.attr("text-anchor", "middle")
-													.attr("font-family", "sans-serif")
-													.attr("font-size", "16px")
-													.attr("font-weight", "bold")
-													.attr("fill", "white")
-													.text(countyData.County_Name);
-													
-												svg.append("text")
-													.attr("id", "tooltip2")
-													.attr("x", xPosition2)
-													.attr("y", yPosition3)
-													.attr("text-anchor", "middle")
-													.attr("font-family", "sans-serif")
-													.attr("font-size", "14px")
-													.attr("font-weight", "bold")
-													.attr("fill", "white")
-													.text('Spending: ' + formatter.format(countyData.Amount));
-
-
-												d3.select(this)
-													.style("fill", "darkorange");
-														}
-														
-											else {
-												var xPosition = d3.mouse(this)[0];
-												var xPosition2 = d3.mouse(this)[0] + 100;
-												var yPosition = d3.mouse(this)[1] - 100;
-												var yPosition2 = d3.mouse(this)[1] - 65;
-												var yPosition3 = d3.mouse(this)[1] - 45;
-					
-												svg.append("rect")
-													.attr("id", "tooltipbox")
-													.attr("width", 200)
-													.attr("height", 80)
-													.attr("fill", "#162907")
-													.attr("x", xPosition)
-													.attr("y", yPosition)
-
-												svg.append("text")
-													.attr("id", "tooltip")
-													.attr("x", xPosition2)
-													.attr("y", yPosition2)
-													.attr("text-anchor", "middle")
-													.attr("font-family", "sans-serif")
-													.attr("font-size", "16px")
-													.attr("font-weight", "bold")
-													.attr("fill", "white")
-													.text(d.properties.name);
-													
-												svg.append("text")
-													.attr("id", "tooltip2")
-													.attr("x", xPosition2)
-													.attr("y", yPosition3)
-													.attr("text-anchor", "middle")
-													.attr("font-family", "sans-serif")
-													.attr("font-size", "14px")
-													.attr("font-weight", "bold")
-													.attr("fill", "white")
-													.text('Spending: $0.00');
-
-
-												d3.select(this)
-													.style("fill", "darkorange");
-														}
-
-										}
-			  )
-			  			
-						.on("click", function(d) {
-										  if (cfdapick !== '00.001') {
-										  window.open("countyleaflet2.html?id=" + d.id + "&cfda=" + cfdapick + "&state=" + selection, "_self");
-										  }
-										  else if (cfdapick !== '00.001') {
-										  window.open("countyleaflet2.html?id=" + d.id + "&cfda=" + cfdapick + "&state=" + selection, "_self");
-										  }
-										})
-						.on("mouseout", function(d) {
-												d3.select("#tooltip").remove();
-												d3.select("#tooltip2").remove();
-												d3.select("#tooltipbox").remove();
-
-												d3.select(this)
-													.transition()
-													.duration(250)
-													.style("fill", function(d) {
-													  var countyData = countySpending.get(d.id);
-													  return countyData ? color(countyData.Amount) : "#FFFFFF";
-													}
-														   );
-
-
-
-										}
-				);
-
-
-/*
-  svg.append("path")
-      .datum(topojson.mesh(us, us.objects.states, function(d) { 
-	                                                            if (Number(d.id) = 36) 
-																{return d.id }
-																}))
-      .attr("class", "states")
-      .attr("d", path);
-*/	  
-
+        d3.select(this)
+          .transition()
+          .duration(250)
+          .style("fill", fillFor);
+      });
 }
 
 </script>

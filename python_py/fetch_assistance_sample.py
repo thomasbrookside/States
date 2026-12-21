@@ -20,7 +20,7 @@ def main():
     query = urllib.parse.urlencode({"api_key": key, "pageSize": 5})
     request = urllib.request.Request(
         f"{URL}?{query}",
-        headers={"Accept": "application/json", "User-Agent": "States-sample/1.0"},
+        headers={"Accept": "application/hal+json", "User-Agent": "States-sample/1.0"},
     )
     try:
         with urllib.request.urlopen(request, timeout=60) as response:

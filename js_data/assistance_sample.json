@@ -1,0 +1,2048 @@
+{
+  "totalRecords": 2874,
+  "pageSize": 5,
+  "pageNumber": 1,
+  "totalPages": 575,
+  "assistanceListingsData": [
+    {
+      "version": "3.0",
+      "status": "Active",
+      "programId": "0028fcfcca5248618066d6b984f92ef3",
+      "publishedDate": "2026-12-21T05:00:04.101Z",
+      "assistanceListingId": "12.002",
+      "title": "Procurement Technical Assistance For Business Firms",
+      "popularLongName": "APEX Accelerator Program/Procurement Technical Assistance Program (PTAP))",
+      "popularShortName": null,
+      "relatedFederalAssistance": [
+        "11.611 - Manufacturing Extension Partnership",
+        "11.805 - MBDA Business Center",
+        "11.802 - Minority Business Resource Development",
+        "59.037 - Small Business Development Centers",
+        "59.043 - Women's Business Ownership Assistance",
+        "59.026 - SCORE",
+        "59.044 - Veterans Outreach Program"
+      ],
+      "federalOrganization": {
+        "department": "DEPT OF DEFENSE",
+        "departmentCode": "9700",
+        "agency": "WASHINGTON HEADQUARTERS SERVICES (WHS)",
+        "agencyCode": "97F5"
+      },
+      "programWebPage": "https://www.apexaccelerators.us/#/",
+      "overview": {
+        "objective": "Building a strong and sustainable U.S. supply chain and supporting a wide range of diverse businesses by providing procurement assistance to businesses, fostering successful participation in federal, state, and local government contracts.",
+        "assistanceListingDescription": "This program provides financial assistance to non-profit and government agencies who operate centers where any US business can receive free education and technical assistance to help them sell their products and services to US Federal, state, or local governments.",
+        "fundedProjectsList": {
+          "isApplicable": true,
+          "list": []
+        },
+        "missionSubCategories": {
+          "primary": {
+            "code": "0002002",
+            "name": "Economic Development"
+          },
+          "other": []
+        }
+      },
+      "authorizations": {
+        "list": [
+          {
+            "parentAuthorizationId": null,
+            "authorizationTypes": {
+              "act": true,
+              "executiveOrder": false,
+              "publicLaw": true,
+              "statute": false,
+              "usc": true
+            },
+            "act": {
+              "title": null,
+              "section": null,
+              "description": "The Procurement Technical Assistance Program was established by section 1241 of the Department of Defense Authorization Act for Fiscal Year 1985."
+            },
+            "executiveOrder": null,
+            "publicLaw": {
+              "congressCode": "98",
+              "number": "525",
+              "description": ""
+            },
+            "statute": null,
+            "usc": {
+              "title": "10",
+              "section": "2411-2420",
+              "description": ""
+            }
+          }
+        ]
+      },
+      "financialInformation": {
+        "isFundedCurrentFY": true,
+        "additionalInformation": "",
+        "obligations": [
+          {
+            "assistanceType": {
+              "code": "F002",
+              "name": "Cooperative Agreement"
+            },
+            "awardAmountBasis": [
+              {
+                "code": "A01",
+                "name": "Discretionary Award Amount Selection"
+              }
+            ],
+            "awardRecipientBasis": [
+              {
+                "code": "R01",
+                "name": "Discretionary and Competitive Recipient Selection Award"
+              }
+            ],
+            "values": [
+              {
+                "year": 2025,
+                "actual": 54754312.7,
+                "estimate": null
+              },
+              {
+                "year": 2026,
+                "actual": 60000000.0,
+                "estimate": null
+              },
+              {
+                "year": 2027,
+                "actual": null,
+                "estimate": 60000000.0
+              }
+            ]
+          }
+        ],
+        "rangeAndAverageAssistance": [
+          {
+            "fiscalYear": 2026,
+            "minimumAwardAmount": 55000000.0,
+            "maximumAwardAmount": 60000000.0,
+            "averageAwardAmount": 55000000.0
+          },
+          {
+            "fiscalYear": 2027,
+            "minimumAwardAmount": 55000000.0,
+            "maximumAwardAmount": 60000000.0,
+            "averageAwardAmount": 57500000.0
+          }
+        ],
+        "accomplishments": {
+          "isApplicable": true,
+          "list": [
+            {
+              "fiscalYear": 2026,
+              "description": "FY26 NOFO closed 15 November. 92 applications were received from existing agreement holders. 88 agreements were awarded."
+            }
+          ]
+        },
+        "accountsIdentificationList": [
+          {
+            "code": "97-0100-0-1-051",
+            "description": null
+          }
+        ]
+      },
+      "criteriaForApplying": {
+        "documentation": {
+          "isApplicable": false,
+          "description": [
+            "Costs will be determined in accordance with OMB Circular No. A-21, \"Cost Principles for Educational Institutions,\" and OMB Circular No. A-122, \"Cost Principles for Nonprofit Organizations.\""
+          ]
+        },
+        "applicant": {
+          "types": [
+            {
+              "code": "ET23010",
+              "name": "Federally Recognized Indian/Native American/Alaska Native Tribal Government"
+            },
+            {
+              "code": "ET22010",
+              "name": "U.S. State Government (including the District of Columbia)"
+            },
+            {
+              "code": "ET22020",
+              "name": "U.S. Territory (or Possession) Government (including freely-associated states)"
+            },
+            {
+              "code": "ET24020",
+              "name": "County Government (inclusive of boroughs in Alaska, parishes and other governmental entities with geographic regional control and authority)"
+            },
+            {
+              "code": "ET41010",
+              "name": "Nonprofit Organization"
+            },
+            {
+              "code": "ET26040",
+              "name": "Tribal"
+            }
+          ],
+          "description": "Eligible applicants.  Only those entities listed in this section are eligible to apply.\r\n\r\na.\tStates.  State means a State of the United States, the District of Columbia, a territory or possession of the United States, an agency or instrumentality of a State, and a multi-State, regional, or interstate entity having governmental duties and powers (refer to 10 U.S.C. 2411(1)(A)).\r\n\r\nb.\tLocal governments.  Local government, means a unit of government in a State, a local public authority, a special district, an intrastate district, a council of governments, a sponsor group representative organization, an interstate entity, or another instrumentality of a local government (refer to 10 U.S.C. 2411(1)(B)).\r\n\r\nc.\tPrivate nonprofit organizations.  Private nonprofit organization means an entity which is exempt from federal income taxation under Section 501 of the Internal Revenue Code, and no part of its earnings inure to the benefit of any private shareholder or individual, and no substantial part of its activities is carrying on propaganda or otherwise attempting to influence legislation or participating in any political campaign on behalf of any candidate for public office (refer to 10 U.S.C. 2411(1)(C)). \r\n\r\nd.\tEconomic enterprises. Economic enterprise means any Indian-owned (as defined by the Secretary of the Interior) commercial, industrial, or business activity established or organized for profit purposes or for nonprofit purposes. Provided, that such Indian ownership constitutes not less than 51 percent of the enterprise (refer to 10 U.S.C. 2411(1)(D)).\r\n\r\ne.\tTribal organizations. Tribal organization means the recognized governing body of any Indian tribe; any legally established organization of Indians which is controlled, sanctioned, or chartered by such governing body, or which is democratically elected by the adult members of the Indian community to be served by such organization and which includes the maximum participation of Indians in all phases of its activities.  Provided, that in any case where a cooperative agreement is made to an organization to perform services benefiting more than one Indian tribe, the approval of each such Indian tribe shall be a prerequisite to the making of such cooperative agreement (refer to 10 U.S.C. 2411(1)(D))."
+        },
+        "beneficiary": {
+          "isSameAsApplicant": true,
+          "types": [
+            {
+              "code": "14",
+              "name": "Small business"
+            },
+            {
+              "code": "15",
+              "name": "Profit organization"
+            },
+            {
+              "code": "20",
+              "name": "Native American Organizations"
+            },
+            {
+              "code": "31",
+              "name": "Small Business Person"
+            },
+            {
+              "code": "28",
+              "name": "Builder/Contractor/Developer"
+            },
+            {
+              "code": "30",
+              "name": "Industrialist/ Business person"
+            },
+            {
+              "code": "9",
+              "name": "Federally Recognized Indian Tribal Governments"
+            }
+          ],
+          "description": "Any established US business who wants to sell goods or services to any US government agency."
+        },
+        "assistanceUsage": {
+          "types": [
+            {
+              "code": "CC006",
+              "name": "Counseling Services"
+            }
+          ],
+          "description": "The Department of Defense awards cooperative agreements to eligible program participants who establish and maintain Procurement Technical Assistance Centers (PTACs).  The PTACs serve as a resource for large and small businesses to obtain information and training related to contracting opportunities with DoD, other federal agencies, state and local governments and with government prime contractors."
+        },
+        "assistanceRestriction": {
+          "types": [
+            {
+              "code": "UN002",
+              "name": "Specific Restrictions Determined at NOFO Level"
+            }
+          ],
+          "description": null
+        }
+      },
+      "assistanceApplication": {
+        "deadlines": {
+          "value": "Deadline determined at as part of the Notice of Funding Opportunity (NOFO)",
+          "list": [],
+          "description": null
+        },
+        "preApplicationCoordination": {
+          "environmentalImpact": null,
+          "description": "see funding announcement listed at grants.gov"
+        },
+        "applicationProcedure": {
+          "opportunityPostedLocation": null,
+          "opportunityPostedURL": null,
+          "location": null,
+          "URL": null,
+          "description": null
+        },
+        "selectionCriteria": {
+          "isApplicable": true,
+          "description": "Merit-based, competitive procedures are used to evaluate applications and make awards. Funding Opportunity Announcements include the criteria that will be used to evaluate applications submitted in response to the announcement."
+        },
+        "awardProcedure": {
+          "description": "Merit-based, competitive procedures are used to evaluate applications and make awards.  Funding Opportunity Announcements include the criteria that will be used to evaluate applications submitted in response to the announcement."
+        },
+        "payments": {
+          "list": [
+            {
+              "fundingDate": null,
+              "type": "Determined as part of the NOFO",
+              "frequency": "Determined as part of the NOFO",
+              "frequencyDescription": null,
+              "spendingTimeDetermination": "NOFO or Award",
+              "spendingPeriodType": "Months",
+              "spendingPeriod": 12,
+              "spendingPeriodDescription": "The standard period of performance will be 1 year, but extensions may be authorized."
+            }
+          ]
+        },
+        "approval": {
+          "interval": "From 120 to 180 days",
+          "description": null
+        },
+        "appeal": {
+          "interval": "Not Applicable",
+          "description": null
+        },
+        "renewal": {
+          "interval": "Not Applicable",
+          "description": null
+        }
+      },
+      "compliance": {
+        "cfr200Requirements": {
+          "questions": [
+            {
+              "code": "subpartB",
+              "isSelected": true
+            },
+            {
+              "code": "subpartC",
+              "isSelected": true
+            },
+            {
+              "code": "subpartD",
+              "isSelected": true
+            },
+            {
+              "code": "subpartE",
+              "isSelected": true
+            },
+            {
+              "code": "subpartF",
+              "isSelected": true
+            }
+          ],
+          "description": ""
+        },
+        "reports": [
+          {
+            "code": "Not Applicable",
+            "frequency": [],
+            "description": "",
+            "name": null
+          }
+        ],
+        "audit": {
+          "isApplicable": false,
+          "frequency": [],
+          "description": ""
+        },
+        "records": {
+          "retentionPeriodType": "Years",
+          "retentionPeriod": 6,
+          "description": "The records retention period is 6 years."
+        },
+        "documents": {
+          "isApplicable": "true",
+          "description": ""
+        },
+        "additionalRequirements": [
+          {
+            "id": "78e2279c559f40ca961afff27ab3f055",
+            "url": "https://www.apexaccelerators.us",
+            "description": "refer to website"
+          }
+        ],
+        "guidelinesAndInformation": [],
+        "formulaAndMatching": {
+          "isApplicable": true,
+          "types": {
+            "formula": true,
+            "matching": true,
+            "moe": false
+          },
+          "formula": {
+            "title": "10",
+            "chapter": "388",
+            "part": "V",
+            "subPart": "I",
+            "publicLaw": "4955",
+            "description": "Refer to the Funding Opportunity Announcement for more information. Matching requirements are mandatory."
+          },
+          "matching": {
+            "requirementFlag": "D",
+            "percent": "",
+            "description": "Non-Federal cost sharing requirements generally range between 15% and 35%. Voluntary higher non-federal cost sharing is allowed. Refer to the Funding Opportunity Announcement for more information."
+          },
+          "moe": {
+            "description": ""
+          }
+        },
+        "maps": {
+          "basis": [],
+          "usageList": [],
+          "areCBSADelineationsUsed": "no",
+          "currentCBSADelineationAdopted": {
+            "isSelected": null,
+            "historicalDelineationSelection": ""
+          }
+        }
+      },
+      "contacts": {
+        "local": {
+          "flag": "none",
+          "officeLocationURL": null,
+          "description": ""
+        },
+        "headquarters": [
+          {
+            "contactId": "4674ebdd2940bb08d82cb275912410a3",
+            "title": null,
+            "fullName": "Khalil Mack, Director, APEX Accelerators",
+            "email": "osd.pentagon.ousd-a-s.mbx.apex-accelerators@mail.mil",
+            "phone": "5713726332",
+            "fax": null,
+            "streetAddress": "3330 Defense Pentagon, Room 3B854",
+            "city": "Washington",
+            "state": "DC",
+            "zip": "20301-3330",
+            "country": "US",
+            "subdivisionCode": null,
+            "subdivisionName": null
+          }
+        ]
+      }
+    },
+    {
+      "version": "3.0",
+      "status": "Active",
+      "programId": "31add6be6c3143ffbe80b298cf0adf2d",
+      "publishedDate": "2026-12-21T05:00:03.713Z",
+      "assistanceListingId": "12.750",
+      "title": "Uniformed Services University Medical Research Projects",
+      "popularLongName": "Uniformed Services University (USU)",
+      "popularShortName": null,
+      "relatedFederalAssistance": null,
+      "federalOrganization": {
+        "department": "DEPT OF DEFENSE",
+        "departmentCode": "9700",
+        "agency": "UNIFORMED SERVICES UNIVERSITY OF THE HEALTH SCIENCES  (USUHS)",
+        "agencyCode": "97HW"
+      },
+      "programWebPage": "http://www.usuhs.edu",
+      "overview": {
+        "objective": "The mission of the Uniformed Services University of Health Sciences is to educate, train, and comprehensively prepare uniformed services health professionals, scientists, and leaders to support the Military and Public Health Systems, the National Security and National Defense Strategies of the United States, and the readiness of our Uniformed Services.  The Research Support Division is responsible for grant and cooperative agreement execution as codified in 10 USC 2358 and 10 USC 2113(g).  The Division proactively leads the grants/cooperative agreements process - announcing, awarding, and administering grants/cooperative agreements - advancing the Agency’s mission to serve the University’s students, faculty, and staff.",
+        "assistanceListingDescription": "The mission of the Uniformed Services University of Health Sciences is to educate, train, and comprehensively prepare uniformed services health professionals, scientists, and leaders to support the Military and Public Health Systems, the National Security and National Defense Strategies of the United States, and the readiness of our Uniformed Services.  The Research Support Division is responsible for grant and cooperative agreement execution as codified in 10 USC 2358 and 10 USC 2113(g).  The Division proactively leads the grants/cooperative agreements process - announcing, awarding, and administering grants/cooperative agreements - advancing the Agency’s mission to serve the University’s students, faculty, and staff.",
+        "fundedProjectsList": {
+          "isApplicable": true,
+          "list": []
+        },
+        "missionSubCategories": {
+          "primary": {
+            "code": "0007011",
+            "name": "Medical Education"
+          },
+          "other": []
+        }
+      },
+      "authorizations": {
+        "list": [
+          {
+            "parentAuthorizationId": null,
+            "authorizationTypes": {
+              "act": false,
+              "executiveOrder": false,
+              "publicLaw": false,
+              "statute": false,
+              "usc": true
+            },
+            "act": null,
+            "executiveOrder": null,
+            "publicLaw": null,
+            "statute": null,
+            "usc": {
+              "title": "10",
+              "section": "2113(g)",
+              "description": ""
+            }
+          },
+          {
+            "parentAuthorizationId": null,
+            "authorizationTypes": {
+              "act": false,
+              "executiveOrder": false,
+              "publicLaw": false,
+              "statute": false,
+              "usc": true
+            },
+            "act": null,
+            "executiveOrder": null,
+            "publicLaw": null,
+            "statute": null,
+            "usc": {
+              "title": "10",
+              "section": "4001",
+              "description": ""
+            }
+          }
+        ]
+      },
+      "financialInformation": {
+        "isFundedCurrentFY": true,
+        "additionalInformation": "",
+        "obligations": [
+          {
+            "assistanceType": {
+              "code": "F002",
+              "name": "Cooperative Agreement"
+            },
+            "awardAmountBasis": [
+              {
+                "code": "A01",
+                "name": "Discretionary Award Amount Selection"
+              }
+            ],
+            "awardRecipientBasis": [
+              {
+                "code": "R01",
+                "name": "Discretionary and Competitive Recipient Selection Award"
+              }
+            ],
+            "values": [
+              {
+                "year": 2025,
+                "actual": 347803480.0,
+                "estimate": null
+              },
+              {
+                "year": 2026,
+                "actual": 325264506.0,
+                "estimate": null
+              },
+              {
+                "year": 2027,
+                "actual": null,
+                "estimate": 350000000.0
+              }
+            ]
+          }
+        ],
+        "rangeAndAverageAssistance": [
+          {
+            "fiscalYear": 2026,
+            "minimumAwardAmount": 2970.0,
+            "maximumAwardAmount": 36031124.0,
+            "averageAwardAmount": 1841903.0
+          },
+          {
+            "fiscalYear": 2027,
+            "minimumAwardAmount": null,
+            "maximumAwardAmount": null,
+            "averageAwardAmount": null
+          }
+        ],
+        "accomplishments": {
+          "isApplicable": true,
+          "list": [
+            {
+              "fiscalYear": 2026,
+              "description": "Fiscal Year 2026: Leveraging Trauma Critical Care Research for the Development of Clinical Decision Support Tools in support of the Surgical Critical Care Initiative (SC2i)"
+            }
+          ]
+        },
+        "accountsIdentificationList": [
+          {
+            "code": "97-0130-0-0-000",
+            "description": "Appropriation Code"
+          }
+        ]
+      },
+      "criteriaForApplying": {
+        "documentation": {
+          "isApplicable": true,
+          "description": [
+            "Instructions for application are provided in funding announcements in accordance with 2 CFR 200 and the DODGARS."
+          ]
+        },
+        "applicant": {
+          "types": [
+            {
+              "code": "ET41010",
+              "name": "Nonprofit Organization"
+            },
+            {
+              "code": "ET41020",
+              "name": "Not-for-Profit Organization"
+            },
+            {
+              "code": "ET41030",
+              "name": "For-Profit Organization"
+            }
+          ],
+          "description": "Medical education, research, health professional, education professional, scientists/researchers"
+        },
+        "beneficiary": {
+          "isSameAsApplicant": true,
+          "types": [
+            {
+              "code": "21",
+              "name": "Health Professional"
+            },
+            {
+              "code": "22",
+              "name": "Education Professional"
+            },
+            {
+              "code": "25",
+              "name": "Scientist/Researchers"
+            },
+            {
+              "code": "6",
+              "name": "Sponsored organization"
+            }
+          ],
+          "description": "Available to USU Scientists/Researchers "
+        },
+        "assistanceUsage": {
+          "types": [
+            {
+              "code": "IC001",
+              "name": "Indirect Costs"
+            },
+            {
+              "code": "RX012",
+              "name": "Drugs"
+            },
+            {
+              "code": "RX013",
+              "name": "Equipment"
+            },
+            {
+              "code": "RX015",
+              "name": "Honoraria"
+            },
+            {
+              "code": "RX016",
+              "name": "Human Subject Expenses"
+            },
+            {
+              "code": "RX017",
+              "name": "Incentive Costs"
+            },
+            {
+              "code": "RX019",
+              "name": "Institutional Review Board (IRB) costs"
+            },
+            {
+              "code": "RX018",
+              "name": "Institutional Animal Care and Use Committee (IACUC)"
+            },
+            {
+              "code": "RX026",
+              "name": "Participant Support Costs"
+            },
+            {
+              "code": "RX029",
+              "name": "Research Patient Care Costs"
+            },
+            {
+              "code": "RX030",
+              "name": "Stipends"
+            },
+            {
+              "code": "RX031",
+              "name": "Supplies"
+            },
+            {
+              "code": "TT001",
+              "name": "Travel - Domestic"
+            },
+            {
+              "code": "TT002",
+              "name": "Travel - Foreign"
+            },
+            {
+              "code": "TT005",
+              "name": "Lodging and Subsistence"
+            }
+          ],
+          "description": "USU's mission is to conduct medical research and to educate and prepare outstanding scientists and health care practitioners for careers in service to our nation and partners with USU to provide world-class research and education."
+        },
+        "assistanceRestriction": {
+          "types": [
+            {
+              "code": "ZZ999",
+              "name": "Other"
+            }
+          ],
+          "description": "Costs unrelated to health/medical and higher education"
+        }
+      },
+      "assistanceApplication": {
+        "deadlines": {
+          "value": "Regional and local offices establish deadlines",
+          "list": [],
+          "description": null
+        },
+        "preApplicationCoordination": {
+          "environmentalImpact": null,
+          "description": null
+        },
+        "applicationProcedure": {
+          "opportunityPostedLocation": null,
+          "opportunityPostedURL": null,
+          "location": null,
+          "URL": null,
+          "description": null
+        },
+        "selectionCriteria": {
+          "isApplicable": true,
+          "description": "Selection is based on technical merit with criteria outlined in individual funding opportunities."
+        },
+        "awardProcedure": {
+          "description": "Funding Opportunity Announcements are posted IAW 2 CFR 200, DODGARs, 10 USC 2113, and/or 10 USC 2358.  Applications are evaluated for eligibility, technical merit and/or programmatic relevance. The results of the evaluations will be presented to a Selecting Official who will make the award determination (number of awards, funding amounts, etc. as applicable)."
+        },
+        "payments": {
+          "list": [
+            {
+              "fundingDate": "2026-10-01",
+              "type": "Reimbursement",
+              "frequency": "As Requested",
+              "frequencyDescription": null,
+              "spendingTimeDetermination": "NOFO or Award",
+              "spendingPeriodType": "Years",
+              "spendingPeriod": 5,
+              "spendingPeriodDescription": "Availability of appropriations"
+            }
+          ]
+        },
+        "approval": {
+          "interval": "> 180 Days",
+          "description": null
+        },
+        "appeal": {
+          "interval": "From 60 to 90 days",
+          "description": "Appeals or requests for reconsideration, if applicable, will be reviewed on a case-by-case basis in accordance with applicable federal regulations and USU policies and procedures."
+        },
+        "renewal": {
+          "interval": "From 60 to 90 days",
+          "description": "Renewals and extensions of awards are subject to the availability of funds, applicable appropriations law, and USU approval. Recipients may request no-cost extensions to complete approved project objectives. Requests must include justification and a revised period of performance and should be submitted at least 60 days prior to the award expiration date. Extensions require prior written approval from the USU Grants Officer and must comply with 2 CFR 200.308 and the terms and conditions of the award. Renewal funding, when applicable, is subject to programmatic review and availability of appropriations."
+        }
+      },
+      "compliance": {
+        "cfr200Requirements": {
+          "questions": [
+            {
+              "code": "subpartB",
+              "isSelected": true
+            },
+            {
+              "code": "subpartC",
+              "isSelected": true
+            },
+            {
+              "code": "subpartD",
+              "isSelected": true
+            },
+            {
+              "code": "subpartE",
+              "isSelected": true
+            },
+            {
+              "code": "subpartF",
+              "isSelected": true
+            }
+          ],
+          "description": ""
+        },
+        "reports": [
+          {
+            "code": "progress",
+            "frequency": [
+              "Annually"
+            ],
+            "description": "Annual Progress Reports",
+            "name": null
+          }
+        ],
+        "audit": {
+          "isApplicable": false,
+          "frequency": [],
+          "description": ""
+        },
+        "records": {
+          "retentionPeriodType": "Years",
+          "retentionPeriod": 6,
+          "description": "Record keeping requirements are in accordance with the terms and conditions of the award, which will include appropriate provisions related to recipient records that are required by 2 CFR 200 and the DoD Grant and Agreement Regulations (DoDGARs)."
+        },
+        "documents": {
+          "isApplicable": "true",
+          "description": ""
+        },
+        "additionalRequirements": [],
+        "guidelinesAndInformation": [],
+        "formulaAndMatching": {
+          "isApplicable": false,
+          "types": {
+            "formula": false,
+            "matching": false,
+            "moe": false
+          },
+          "formula": {
+            "title": "",
+            "chapter": "",
+            "part": "",
+            "subPart": "",
+            "publicLaw": "",
+            "description": ""
+          },
+          "matching": {
+            "requirementFlag": null,
+            "percent": null,
+            "description": ""
+          },
+          "moe": {
+            "description": ""
+          }
+        },
+        "maps": {
+          "basis": [],
+          "usageList": [],
+          "areCBSADelineationsUsed": "no",
+          "currentCBSADelineationAdopted": {
+            "isSelected": null,
+            "historicalDelineationSelection": ""
+          }
+        }
+      },
+      "contacts": {
+        "local": {
+          "flag": "none",
+          "officeLocationURL": "https://www.usuhs.edu/",
+          "description": ""
+        },
+        "headquarters": [
+          {
+            "contactId": "cebcaea34d218205f01519220331832a",
+            "title": "",
+            "fullName": "Benjamin Sakovich",
+            "email": "benjamin.sakovich@usuhs.edu",
+            "phone": "301-219-4172",
+            "fax": "",
+            "streetAddress": "4301 Jones Bridge Road",
+            "city": "Bethesda",
+            "state": "MD",
+            "zip": "20814",
+            "country": "US",
+            "subdivisionCode": null,
+            "subdivisionName": null
+          },
+          {
+            "contactId": "c2bcaee729c140e49e2538d7553bce3a",
+            "title": "",
+            "fullName": "Brian Falasca",
+            "email": "brian.falasca@usuhs.edu",
+            "phone": "301-335-0535",
+            "fax": "",
+            "streetAddress": "4301 Jones Bridge Road",
+            "city": "Bethesda",
+            "state": "MD",
+            "zip": "20814",
+            "country": "USA",
+            "subdivisionCode": null,
+            "subdivisionName": null
+          }
+        ]
+      }
+    },
+    {
+      "version": "3.0",
+      "status": "Active",
+      "programId": "f291371dac154b31a238f22b00894614",
+      "publishedDate": "2026-12-21T05:00:03.147Z",
+      "assistanceListingId": "93.24X",
+      "title": "Mental Health Research - Other Research",
+      "popularLongName": null,
+      "popularShortName": null,
+      "relatedFederalAssistance": null,
+      "federalOrganization": {
+        "department": "HEALTH AND HUMAN SERVICES, DEPARTMENT OF",
+        "departmentCode": "7500",
+        "agency": "NATIONAL INSTITUTES OF HEALTH",
+        "agencyCode": "7529"
+      },
+      "programWebPage": "https://grants.nih.gov/funding/find-a-fit-for-your-research/nih-institutes-centers-offices#nimh",
+      "overview": {
+        "objective": "The mission of the National Institute of Mental Health (NIMH) is to transform the understanding and treatment of mental illnesses through basic and clinical research, paving the way for prevention, recovery, and cure. We fulfill this mission by supporting and conducting research on mental illnesses, health services, and the underlying basic science of the brain and behavior; supporting the training of scientists to carry out basic and clinical mental health research; and communicating with scientists, patients, providers, and the public about mental health research advances and priorities. NIMH has four high-level Goals: • Goal 1: Define the Brain Mechanisms Underlying Complex Behaviors • Goal 2: Examine Mental Illness Trajectories Across the Lifespan • Goal 3: Strive for Prevention and Cures • Goal 4: Strengthen the Public Health Impact of NIMH-Supported Research. These four Goals form a broad roadmap for the Institute’s research priorities, beginning with the fundamental science of the brain and behavior, and extending through evidence-based services that improve public health outcomes.",
+        "assistanceListingDescription": "The National Institute of Mental Health (NIMH) supports basic and clinical research projects, paving the way for prevention, recovery, and cure of mental illnesses for the benefit of Americans. This support is focused on research resources, information dissemination, and research education activities.",
+        "fundedProjectsList": {
+          "isApplicable": false,
+          "list": []
+        },
+        "missionSubCategories": {
+          "primary": {
+            "code": "0012015",
+            "name": "Mental Health"
+          },
+          "other": [
+            {
+              "code": "0019006",
+              "name": "Social Sciences"
+            },
+            {
+              "code": "0019008",
+              "name": "Research and Development"
+            },
+            {
+              "code": "0019012",
+              "name": "Biology"
+            },
+            {
+              "code": "0012018",
+              "name": "Prevention and Control (includes Suicide Prevention)"
+            }
+          ]
+        }
+      },
+      "authorizations": {
+        "list": [
+          {
+            "parentAuthorizationId": null,
+            "authorizationTypes": {
+              "act": true,
+              "executiveOrder": false,
+              "publicLaw": false,
+              "statute": false,
+              "usc": true
+            },
+            "act": {
+              "title": "Public Health Service Act",
+              "part": "Title III",
+              "section": "Section 301",
+              "description": null
+            },
+            "executiveOrder": null,
+            "publicLaw": null,
+            "statute": null,
+            "usc": {
+              "title": "42",
+              "section": "241",
+              "description": ""
+            }
+          },
+          {
+            "parentAuthorizationId": null,
+            "authorizationTypes": {
+              "act": true,
+              "executiveOrder": false,
+              "publicLaw": true,
+              "statute": false,
+              "usc": true
+            },
+            "act": {
+              "title": "Public Health Service Act",
+              "part": "Title IV",
+              "section": "401(a)",
+              "description": null
+            },
+            "executiveOrder": null,
+            "publicLaw": {
+              "congressCode": "109",
+              "number": "482",
+              "description": ""
+            },
+            "statute": null,
+            "usc": {
+              "title": "42",
+              "section": "281",
+              "description": ""
+            }
+          }
+        ]
+      },
+      "financialInformation": {
+        "isFundedCurrentFY": true,
+        "additionalInformation": "",
+        "obligations": [
+          {
+            "assistanceType": {
+              "code": "F001",
+              "name": "Grant"
+            },
+            "awardAmountBasis": [
+              {
+                "code": "A01",
+                "name": "Discretionary Award Amount Selection"
+              }
+            ],
+            "awardRecipientBasis": [
+              {
+                "code": "R01",
+                "name": "Discretionary and Competitive Recipient Selection Award"
+              },
+              {
+                "code": "R02",
+                "name": "Discretionary and Non-Competitive Recipient Selection Award"
+              }
+            ],
+            "values": [
+              {
+                "year": 2025,
+                "actual": 0.0,
+                "estimate": null
+              },
+              {
+                "year": 2026,
+                "actual": 0.0,
+                "estimate": null
+              },
+              {
+                "year": 2027,
+                "actual": null,
+                "estimate": 100098528.0
+              }
+            ]
+          },
+          {
+            "assistanceType": {
+              "code": "F002",
+              "name": "Cooperative Agreement"
+            },
+            "awardAmountBasis": [
+              {
+                "code": "A01",
+                "name": "Discretionary Award Amount Selection"
+              }
+            ],
+            "awardRecipientBasis": [
+              {
+                "code": "R01",
+                "name": "Discretionary and Competitive Recipient Selection Award"
+              },
+              {
+                "code": "R02",
+                "name": "Discretionary and Non-Competitive Recipient Selection Award"
+              }
+            ],
+            "values": [
+              {
+                "year": 2025,
+                "actual": 0.0,
+                "estimate": null
+              },
+              {
+                "year": 2026,
+                "actual": 0.0,
+                "estimate": null
+              },
+              {
+                "year": 2027,
+                "actual": null,
+                "estimate": 16868104.0
+              }
+            ]
+          }
+        ],
+        "rangeAndAverageAssistance": [
+          {
+            "fiscalYear": 2026,
+            "minimumAwardAmount": 0.0,
+            "maximumAwardAmount": 0.0,
+            "averageAwardAmount": 0.0
+          },
+          {
+            "fiscalYear": 2027,
+            "minimumAwardAmount": 1.0,
+            "maximumAwardAmount": 6593289.0,
+            "averageAwardAmount": 278769.0
+          }
+        ],
+        "accomplishments": {
+          "isApplicable": false,
+          "list": []
+        },
+        "accountsIdentificationList": [
+          {
+            "code": "75-0892-0-1-552",
+            "description": ""
+          }
+        ]
+      },
+      "criteriaForApplying": {
+        "documentation": {
+          "isApplicable": true,
+          "description": [
+            "See the NIH Grants Policy Statement for further guidance on the applicability of cost principals (http://grants.nih.gov/grants/policy/nihgps/index.htm)."
+          ]
+        },
+        "applicant": {
+          "types": [
+            {
+              "code": "ET26010",
+              "name": "Local"
+            },
+            {
+              "code": "ET26020",
+              "name": "State"
+            },
+            {
+              "code": "ET26030",
+              "name": "Territorial"
+            },
+            {
+              "code": "ET26040",
+              "name": "Tribal"
+            },
+            {
+              "code": "ET41010",
+              "name": "Nonprofit Organization"
+            },
+            {
+              "code": "ET41020",
+              "name": "Not-for-Profit Organization"
+            },
+            {
+              "code": "ET41030",
+              "name": "For-Profit Organization"
+            }
+          ],
+          "description": "Eligible organizations determined at the NOFO level."
+        },
+        "beneficiary": {
+          "isSameAsApplicant": true,
+          "types": [],
+          "description": null
+        },
+        "assistanceUsage": {
+          "types": [
+            {
+              "code": "UN002",
+              "name": "Specific Restrictions Determined at NOFO Level"
+            }
+          ],
+          "description": null
+        },
+        "assistanceRestriction": {
+          "types": [
+            {
+              "code": "UN002",
+              "name": "Specific Restrictions Determined at NOFO Level"
+            }
+          ],
+          "description": null
+        }
+      },
+      "assistanceApplication": {
+        "deadlines": {
+          "value": "Deadline determined at as part of the Notice of Funding Opportunity (NOFO)",
+          "list": [],
+          "description": null
+        },
+        "preApplicationCoordination": {
+          "environmentalImpact": null,
+          "description": null
+        },
+        "applicationProcedure": {
+          "opportunityPostedLocation": "Grants.gov",
+          "opportunityPostedURL": null,
+          "location": "NOFO",
+          "URL": null,
+          "description": null
+        },
+        "selectionCriteria": {
+          "isApplicable": true,
+          "description": "The following consideration will be used in determining projects to be funded: (1) Technical merit of the proposed project; (2) Availability of funds; and (3) Relevance to program priorities."
+        },
+        "awardProcedure": {
+          "description": "All applications are evaluated by scientific authorities for scientific and technical merit. Applications must also be reviewed by the National Advisory Mental Health Council. All competitive applications compete for available funds on the basis of scientific and technical merit, program relevance, and program balance."
+        },
+        "payments": {
+          "list": [
+            {
+              "fundingDate": "2026-10-01",
+              "type": "Determined at Time of Award",
+              "frequency": "Determined at Time of Award",
+              "frequencyDescription": null,
+              "spendingTimeDetermination": "NOFO or Award",
+              "spendingPeriodType": null,
+              "spendingPeriod": null,
+              "spendingPeriodDescription": null
+            }
+          ]
+        },
+        "approval": {
+          "interval": "> 180 Days",
+          "description": null
+        },
+        "appeal": {
+          "interval": "From 120 to 180 days",
+          "description": "A principal investigator may question the substantive or procedural aspects of the review of his/her application by communicating with the staff of the Institute. A description of the NIH Peer Review Appeal procedures is available on the NIH homepage http://grants.nih.gov/grants/guide/notice-files/NOT-OD-11-064.html"
+        },
+        "renewal": {
+          "interval": "> 180 Days",
+          "description": "Renewals are determined at the NOFO level."
+        }
+      },
+      "compliance": {
+        "cfr200Requirements": {
+          "questions": [
+            {
+              "code": "subpartB",
+              "isSelected": true
+            },
+            {
+              "code": "subpartC",
+              "isSelected": true
+            },
+            {
+              "code": "subpartD",
+              "isSelected": true
+            },
+            {
+              "code": "subpartE",
+              "isSelected": true
+            },
+            {
+              "code": "subpartF",
+              "isSelected": true
+            }
+          ],
+          "description": ""
+        },
+        "reports": [
+          {
+            "code": "financial",
+            "frequency": [
+              "Annually",
+              "Project Closeout/Final Report"
+            ],
+            "description": "Annual financial status report within 90 days after termination of annual grant for some programs. In addition, immediate and full reporting of any inventions is required.",
+            "name": null
+          },
+          {
+            "code": "progress",
+            "frequency": [
+              "Annually",
+              "Project Closeout/Final Report"
+            ],
+            "description": "Reports must be submitted as follows: (1) Interim progress reports annually as part of a non-competing application for previously recommended support; (2) terminal progress report within 90 days after end of project support; or (3) as defined in the notice of Award.",
+            "name": null
+          }
+        ],
+        "audit": {
+          "isApplicable": true,
+          "frequency": [
+            "Annual"
+          ],
+          "description": "NIH recipients (other than Federal institutions) are subject to audit requirements in 2 CFR Part 200 Sub-part F and in the NIHGPS at https://grants.nih.gov/policy-and-compliance/nihgp (for types of organizations to which 2 CFR Part 200, Subpart F-Audit Requirements do not directly apply)."
+        },
+        "records": {
+          "retentionPeriodType": "Years",
+          "retentionPeriod": 3,
+          "description": "Records must be retained at least 3 years; records shall be retained beyond the 3-year period if audit findings have not been resolved."
+        },
+        "documents": {
+          "isApplicable": "true",
+          "description": ""
+        },
+        "additionalRequirements": [
+          {
+            "id": "aaba7671662f46c9b5def3a834f8ee11",
+            "url": "https://www.hhs.gov/sites/default/files/hhs-grants-policy-statement-oct-2025.pdf",
+            "description": "Grants will be administered in accordance with the HHS Grants Policy Statement and federal regulations at 2 CFR 200 with HHS-specific modifications at 2 CFR 300."
+          }
+        ],
+        "guidelinesAndInformation": [],
+        "formulaAndMatching": {
+          "isApplicable": false,
+          "types": {
+            "formula": false,
+            "matching": false,
+            "moe": false
+          },
+          "formula": {
+            "title": null,
+            "chapter": null,
+            "part": null,
+            "subPart": null,
+            "publicLaw": null,
+            "description": null
+          },
+          "matching": {
+            "requirementFlag": null,
+            "percent": null,
+            "description": null
+          },
+          "moe": {
+            "description": null
+          }
+        },
+        "maps": {
+          "basis": [],
+          "usageList": [],
+          "areCBSADelineationsUsed": "no",
+          "currentCBSADelineationAdopted": {
+            "isSelected": null,
+            "historicalDelineationSelection": ""
+          }
+        }
+      },
+      "contacts": {
+        "local": {
+          "flag": null,
+          "officeLocationURL": "https://grants.nih.gov/funding/find-a-fit-for-your-research/nih-institutes-centers-offices#nimh",
+          "description": null
+        },
+        "headquarters": [
+          {
+            "contactId": "c52d47543e95405c9e98deb35aa40f38",
+            "title": "",
+            "fullName": "Elizabeth Church",
+            "email": "elizabeth.church@nih.gov",
+            "phone": "3014964000",
+            "fax": "",
+            "streetAddress": "6001 Executive Blvd",
+            "city": "Bethesda",
+            "state": "MD",
+            "zip": "20892",
+            "country": "USA",
+            "subdivisionCode": null,
+            "subdivisionName": null
+          }
+        ]
+      }
+    },
+    {
+      "version": "3.0",
+      "status": "Active",
+      "programId": "a42a925e36e0490e861ef6565d286ea1",
+      "publishedDate": "2026-12-21T05:00:02.495Z",
+      "assistanceListingId": "12.901",
+      "title": "Mathematical Sciences Grants",
+      "popularLongName": "MSP",
+      "popularShortName": null,
+      "relatedFederalAssistance": null,
+      "federalOrganization": {
+        "department": "DEPT OF DEFENSE",
+        "departmentCode": "9700",
+        "agency": "NATIONAL SECURITY AGENCY (NSA)",
+        "agencyCode": "97CG"
+      },
+      "programWebPage": "https://www.nsa.gov/Research/Math-Sciences-Program/",
+      "overview": {
+        "objective": "The Mathematical Sciences Program supports research for undergraduate programs, conferences and workshops in five subject areas: Algebra, Discrete Mathematics, Number Theory, Probability and Statistics. The award for conferences and workshops will not exceed $25,000 and, to avoid endorsement or the appearance thereof, approaches to cryptography proposals will not be accepted. The Special Situation category is for infrastructure development projects and for events that do not fall within the typical research conference format. Beneficiaries of these grants  (including students, speakers and other participants) must be U.S. citizens or permanent residents of the U.S.",
+        "assistanceListingDescription": "See objectives",
+        "fundedProjectsList": {
+          "isApplicable": false,
+          "list": []
+        },
+        "missionSubCategories": {
+          "primary": {
+            "code": "0019016",
+            "name": "Mathematics"
+          },
+          "other": []
+        }
+      },
+      "authorizations": {
+        "list": [
+          {
+            "parentAuthorizationId": null,
+            "authorizationTypes": {
+              "act": true,
+              "executiveOrder": false,
+              "publicLaw": true,
+              "statute": false,
+              "usc": true
+            },
+            "act": {
+              "title": null,
+              "section": null,
+              "description": "National Security Act of 1959, Sections 13 (a) and 10 (a)"
+            },
+            "executiveOrder": null,
+            "publicLaw": {
+              "congressCode": null,
+              "number": "86-36",
+              "description": ""
+            },
+            "statute": null,
+            "usc": {
+              "title": "50",
+              "section": "3611",
+              "description": ""
+            }
+          }
+        ]
+      },
+      "financialInformation": {
+        "isFundedCurrentFY": true,
+        "additionalInformation": "Submission deadline has passed and awards are currently being made.",
+        "obligations": [
+          {
+            "assistanceType": {
+              "code": "F001",
+              "name": "Grant"
+            },
+            "awardAmountBasis": [
+              {
+                "code": "A04",
+                "name": "Fixed Award Amount Selection"
+              }
+            ],
+            "awardRecipientBasis": [
+              {
+                "code": "R01",
+                "name": "Discretionary and Competitive Recipient Selection Award"
+              }
+            ],
+            "values": [
+              {
+                "year": 2025,
+                "actual": 168153.0,
+                "estimate": null
+              },
+              {
+                "year": 2026,
+                "actual": 379709.0,
+                "estimate": null
+              },
+              {
+                "year": 2027,
+                "actual": null,
+                "estimate": 400000.0
+              }
+            ]
+          }
+        ],
+        "rangeAndAverageAssistance": [
+          {
+            "fiscalYear": 2026,
+            "minimumAwardAmount": 4676.0,
+            "maximumAwardAmount": 99000.0,
+            "averageAwardAmount": 21330.0
+          },
+          {
+            "fiscalYear": 2027,
+            "minimumAwardAmount": 0.0,
+            "maximumAwardAmount": 0.0,
+            "averageAwardAmount": 0.0
+          }
+        ],
+        "accomplishments": {
+          "isApplicable": true,
+          "list": [
+            {
+              "fiscalYear": 2026,
+              "description": "The Mathematical Sciences Program awarded grants in core math disciplines driving broader participation to maintain strategic academic strength."
+            }
+          ]
+        },
+        "accountsIdentificationList": [
+          {
+            "code": "97-0400-0-1-051",
+            "description": null
+          }
+        ]
+      },
+      "criteriaForApplying": {
+        "documentation": {
+          "isApplicable": false,
+          "description": [
+            "The grant recipient shall certify that individuals meet the eligibility requirements as detailed in the \"Who may submit\" section of the Submission guidelines."
+          ]
+        },
+        "applicant": {
+          "types": [
+            {
+              "code": "ET59999",
+              "name": "Other"
+            }
+          ],
+          "description": null
+        },
+        "beneficiary": {
+          "isSameAsApplicant": true,
+          "types": [],
+          "description": "This will benefit mathematical researchers and those who are in the process of acquiring the skills necessary to do research in the the mathematical sciences. Beneficiaries are those who meet the criteria above and are U.S. citizens or permanent residents as well as their students who are U. S. citizens or permanent residents of the U.S.."
+        },
+        "assistanceUsage": {
+          "types": [
+            {
+              "code": "ZZ999",
+              "name": "Other"
+            }
+          ],
+          "description": "Summer salary, professional travel, publishing costs, undergraduate support, graduate student support, postdoctoral support, and conference support.  No more than two summer months support based upon the type of grant that is awarded.  No released time from teaching during the regular academic year; not tuition payments."
+        },
+        "assistanceRestriction": {
+          "types": [
+            {
+              "code": "ZZ999",
+              "name": "Other"
+            }
+          ],
+          "description": null
+        }
+      },
+      "assistanceApplication": {
+        "deadlines": {
+          "value": "Assistance listing administering agency organizational unit establishes deadlines",
+          "list": [
+            {
+              "start": "2025-09-01",
+              "end": "2025-10-15",
+              "description": "Each year, proposals are accepted from September 1st through October 15th for awards in the following fiscal year. No submissions received after the October 15th closing date will be accepted."
+            }
+          ],
+          "description": null
+        },
+        "preApplicationCoordination": {
+          "environmentalImpact": null,
+          "description": null
+        },
+        "applicationProcedure": {
+          "opportunityPostedLocation": null,
+          "opportunityPostedURL": null,
+          "location": null,
+          "URL": null,
+          "description": null
+        },
+        "selectionCriteria": {
+          "isApplicable": true,
+          "description": "Criteria is dependent upon the type of proposal received and will be outlined in the Evaluation Criteria of the Grant Solicitation.  Individual research, conference/meeting, or undergraduate research experience.  Primarily criteria for individual research are the qualifications of the principal investigator and quality of the research proposed.  Cost is considered when deciding upon funding e.g., up to two months of summer salary and /or student support, depending on the research grant type.  The government reserves the right to partially fund any successful proposal based upon availability of funds."
+        },
+        "awardProcedure": {
+          "description": "Proposals are evaluated for the intellectual merit and broad impact of the proposed activity by panels of NSA mathematicians. NSA determines which proposals will receive support together with the amount of that support and notifies our decisions in a timely fashion to all who submitted a proposal. Funds will be provided in a timely manner contingent upon them being appropriated and authorized by Congress, so no expenditures on these grants are allowed until the grant award document is in place. The Agency Grants Officer coordinates with the performing organization for the effective award and administration of the grant."
+        },
+        "payments": {
+          "list": [
+            {
+              "fundingDate": null,
+              "type": "Determined at Time of Award",
+              "frequency": "Other",
+              "frequencyDescription": "Invoices are submitted and paid accordingly.",
+              "spendingTimeDetermination": "N/A",
+              "spendingPeriodType": "Years",
+              "spendingPeriod": 1,
+              "spendingPeriodDescription": "Awards are for one year period of performance."
+            }
+          ]
+        },
+        "approval": {
+          "interval": "Other",
+          "description": "Approval/Disapproval time frame ranges generally from 90 to 120 days."
+        },
+        "appeal": {
+          "interval": "Not Applicable",
+          "description": "None"
+        },
+        "renewal": {
+          "interval": "Other",
+          "description": "Options for a second year of support may be proposed,and if accepted, grants with these options may be exercised at the sole discretion of the government.  In all other situations, only no-cost extensions will be allowed when work is not completed.  Funds will remain."
+        }
+      },
+      "compliance": {
+        "cfr200Requirements": {
+          "questions": [
+            {
+              "code": "subpartB",
+              "isSelected": true
+            },
+            {
+              "code": "subpartC",
+              "isSelected": true
+            },
+            {
+              "code": "subpartD",
+              "isSelected": true
+            },
+            {
+              "code": "subpartE",
+              "isSelected": true
+            },
+            {
+              "code": "subpartF",
+              "isSelected": true
+            }
+          ],
+          "description": ""
+        },
+        "reports": [
+          {
+            "code": "progress",
+            "frequency": [
+              "Annually"
+            ],
+            "description": "Interim reports on the research or effort being performed are required.",
+            "name": null
+          }
+        ],
+        "audit": {
+          "isApplicable": false,
+          "frequency": [],
+          "description": ""
+        },
+        "records": {
+          "retentionPeriodType": "Years",
+          "retentionPeriod": 5,
+          "description": "Record keeping requirements are in accordance with the terms and conditions of the award, which will include appropriate provisions related to recipient records that are required by the 2 CFR 200."
+        },
+        "documents": {
+          "isApplicable": "true",
+          "description": ""
+        },
+        "additionalRequirements": [],
+        "guidelinesAndInformation": [],
+        "formulaAndMatching": {
+          "isApplicable": false,
+          "types": {
+            "formula": false,
+            "matching": false,
+            "moe": false
+          },
+          "formula": {
+            "title": "",
+            "chapter": "",
+            "part": "",
+            "subPart": "",
+            "publicLaw": "",
+            "description": ""
+          },
+          "matching": {
+            "requirementFlag": null,
+            "percent": null,
+            "description": ""
+          },
+          "moe": {
+            "description": ""
+          }
+        },
+        "maps": {
+          "basis": [],
+          "usageList": [],
+          "areCBSADelineationsUsed": "no",
+          "currentCBSADelineationAdopted": {
+            "isSelected": null,
+            "historicalDelineationSelection": ""
+          }
+        }
+      },
+      "contacts": {
+        "local": {
+          "flag": "appendix",
+          "officeLocationURL": "",
+          "description": "National Security Agency\nAttn: MSP Grants, R1, Suite 6844\n9800 Savage Road\nFort George G. Meade, MD 20755"
+        },
+        "headquarters": [
+          {
+            "contactId": "e583f5aa2c164e84a198e09a280de846",
+            "title": "",
+            "fullName": "Mathematical Sciences Program",
+            "email": "MSPgrants@nsa.gov",
+            "phone": "000-000-0000",
+            "fax": "",
+            "streetAddress": "9800 Savage Road",
+            "city": "Fort George G Meade",
+            "state": "MD",
+            "zip": "20755",
+            "country": "USA",
+            "subdivisionCode": null,
+            "subdivisionName": null
+          }
+        ]
+      }
+    },
+    {
+      "version": "3.0",
+      "status": "Active",
+      "programId": "b70de2421e364993a8f975be3b72573b",
+      "publishedDate": "2026-12-18T22:39:49.760Z",
+      "assistanceListingId": "81.115",
+      "title": "Nuclear Reactor Safety Training Workforce Training - C003802",
+      "popularLongName": "Nuclear Reactor Safety Training and Workforce Development (NRST)  - C003802",
+      "popularShortName": "Nuclear Reactor Safety Training & Workforce Dvlpmn",
+      "relatedFederalAssistance": [],
+      "federalOrganization": {
+        "department": "ENERGY, DEPARTMENT OF",
+        "departmentCode": "8900",
+        "agency": "ENERGY, DEPARTMENT OF",
+        "agencyCode": "8900"
+      },
+      "programWebPage": "https://www.energy.gov/ne/nuclear-reactor-safety-training-and-workforce-development-program",
+      "overview": {
+        "objective": "The Nuclear Reactor Safety Training and Workforce Development Program supports nuclear safety curriculum development, workforce training, industry-recognized credentials, and partnerships between universities, nuclear industry employers, national laboratories, and technical and community colleges.",
+        "assistanceListingDescription": "Nuclear reactor safety curriculum development and implementation. University-industry partnerships and regional workforce training consortia. Industry-recognized nuclear safety certifications and credentials. Technical education, apprenticeships, and hands-on workforce training. Training programs supporting existing light-water reactors and advanced nuclear reactor technologies. Workforce development initiatives addressing identified industry skill gaps.\n\nRelated awards for Nuclear Reactor Safety Training Workforce Training in prior years were made under assistance listing 81.121 - Nuclear Energy Research, Development and Demonstration.  The Department of Energy's assistance listing structure in Fiscal Year 2027 and future years has been reorganized to align with the departmental program structure. As a result, broader assistance listings from prior years have been split into several new listings in current and future years.",
+        "fundedProjectsList": {
+          "isApplicable": false,
+          "list": []
+        },
+        "missionSubCategories": {
+          "primary": {
+            "code": "0009010",
+            "name": "Atomic and Nuclear"
+          },
+          "other": []
+        }
+      },
+      "authorizations": {
+        "list": [
+          {
+            "parentAuthorizationId": null,
+            "authorizationTypes": {
+              "act": true,
+              "executiveOrder": false,
+              "publicLaw": true,
+              "statute": true,
+              "usc": true
+            },
+            "act": {
+              "title": "Department of Energy Act of 1977, as amended",
+              "part": "Title II",
+              "section": "213",
+              "description": null
+            },
+            "executiveOrder": null,
+            "publicLaw": {
+              "congressCode": "95",
+              "number": "91",
+              "description": ""
+            },
+            "statute": {
+              "volume": "91",
+              "page": "567",
+              "description": ""
+            },
+            "usc": {
+              "title": "42",
+              "section": "7101",
+              "description": ""
+            }
+          },
+          {
+            "parentAuthorizationId": null,
+            "authorizationTypes": {
+              "act": true,
+              "executiveOrder": false,
+              "publicLaw": true,
+              "statute": true,
+              "usc": true
+            },
+            "act": {
+              "title": "Energy Reorganization Act of 1974",
+              "part": "Title 1",
+              "section": "107",
+              "description": null
+            },
+            "executiveOrder": null,
+            "publicLaw": {
+              "congressCode": "93",
+              "number": "438",
+              "description": ""
+            },
+            "statute": {
+              "volume": "88",
+              "page": "1240",
+              "description": ""
+            },
+            "usc": {
+              "title": "42",
+              "section": "5817",
+              "description": ""
+            }
+          },
+          {
+            "parentAuthorizationId": null,
+            "authorizationTypes": {
+              "act": true,
+              "executiveOrder": false,
+              "publicLaw": true,
+              "statute": true,
+              "usc": true
+            },
+            "act": {
+              "title": "Atomic Energy Act of 1954, as amended",
+              "part": "Chapter 4",
+              "section": "31-32",
+              "description": null
+            },
+            "executiveOrder": null,
+            "publicLaw": {
+              "congressCode": "83",
+              "number": "703",
+              "description": ""
+            },
+            "statute": {
+              "volume": "68",
+              "page": "919",
+              "description": ""
+            },
+            "usc": {
+              "title": "42",
+              "section": "2051",
+              "description": ""
+            }
+          }
+        ]
+      },
+      "financialInformation": {
+        "isFundedCurrentFY": true,
+        "additionalInformation": "",
+        "obligations": [
+          {
+            "assistanceType": {
+              "code": "F002",
+              "name": "Cooperative Agreement"
+            },
+            "awardAmountBasis": [
+              {
+                "code": "A01",
+                "name": "Discretionary Award Amount Selection"
+              }
+            ],
+            "awardRecipientBasis": [
+              {
+                "code": "R01",
+                "name": "Discretionary and Competitive Recipient Selection Award"
+              }
+            ],
+            "values": [
+              {
+                "year": 2025,
+                "actual": 0.0,
+                "estimate": null
+              },
+              {
+                "year": 2026,
+                "actual": 0.0,
+                "estimate": null
+              },
+              {
+                "year": 2027,
+                "actual": null,
+                "estimate": 10000000.0
+              }
+            ]
+          }
+        ],
+        "rangeAndAverageAssistance": [
+          {
+            "fiscalYear": 2026,
+            "minimumAwardAmount": 0.0,
+            "maximumAwardAmount": 0.0,
+            "averageAwardAmount": 0.0
+          },
+          {
+            "fiscalYear": 2027,
+            "minimumAwardAmount": null,
+            "maximumAwardAmount": null,
+            "averageAwardAmount": null
+          }
+        ],
+        "accomplishments": {
+          "isApplicable": false,
+          "list": []
+        },
+        "accountsIdentificationList": []
+      },
+      "criteriaForApplying": {
+        "documentation": {
+          "isApplicable": true,
+          "description": [
+            "Prior successful experience in nuclear reactor safety, nuclear safety curriculum development, workforce education and training, industry-recognized credential development, nuclear workforce development, and related areas, including collaborative partnerships among universities, nuclear industry employers, national laboratories, and technical and community colleges."
+          ]
+        },
+        "applicant": {
+          "types": [
+            {
+              "code": "ET59999",
+              "name": "Other"
+            }
+          ],
+          "description": null
+        },
+        "beneficiary": {
+          "isSameAsApplicant": true,
+          "types": [],
+          "description": null
+        },
+        "assistanceUsage": {
+          "types": [
+            {
+              "code": "UN002",
+              "name": "Specific Restrictions Determined at NOFO Level"
+            }
+          ],
+          "description": null
+        },
+        "assistanceRestriction": {
+          "types": [
+            {
+              "code": "UN002",
+              "name": "Specific Restrictions Determined at NOFO Level"
+            }
+          ],
+          "description": null
+        }
+      },
+      "assistanceApplication": {
+        "deadlines": {
+          "value": "Deadline determined at as part of the Notice of Funding Opportunity (NOFO)",
+          "list": [],
+          "description": null
+        },
+        "preApplicationCoordination": {
+          "environmentalImpact": null,
+          "description": "Any pre-application information will be outlined within the NOFO."
+        },
+        "applicationProcedure": {
+          "opportunityPostedLocation": null,
+          "opportunityPostedURL": null,
+          "location": null,
+          "URL": null,
+          "description": null
+        },
+        "selectionCriteria": {
+          "isApplicable": false,
+          "description": null
+        },
+        "awardProcedure": {
+          "description": "The Department of Energy (DOE) opportunity announcement will set forth award procedures.  Unsolicited proposals will be evaluated by DOE personnel assigned to the specific area with merit reviews as required. This program is excluded from coverage under Executive Order 12372."
+        },
+        "payments": {
+          "list": [
+            {
+              "fundingDate": null,
+              "type": "Determined as part of the NOFO",
+              "frequency": "Determined as part of the NOFO",
+              "frequencyDescription": null,
+              "spendingTimeDetermination": "NOFO or Award",
+              "spendingPeriodType": null,
+              "spendingPeriod": null,
+              "spendingPeriodDescription": null
+            }
+          ]
+        },
+        "approval": {
+          "interval": "Other",
+          "description": "Approximately 90-180 days."
+        },
+        "appeal": {
+          "interval": "Other",
+          "description": "Unsuccessful applicants are entitled to a written debriefing.  This is typically done as a document containing the \"Strengths and Weaknesses\", grouped by the evaluation criteria of the application."
+        },
+        "renewal": {
+          "interval": "Other",
+          "description": "Awards may be amended or extended as required.  In addition, awards may be renewed according to the notice funding opportunity and award requirements.  This includes both competitive and non-competitive down-selections, as applicable."
+        }
+      },
+      "compliance": {
+        "cfr200Requirements": {
+          "questions": [
+            {
+              "code": "subpartB",
+              "isSelected": true
+            },
+            {
+              "code": "subpartC",
+              "isSelected": true
+            },
+            {
+              "code": "subpartD",
+              "isSelected": true
+            },
+            {
+              "code": "subpartE",
+              "isSelected": true
+            },
+            {
+              "code": "subpartF",
+              "isSelected": true
+            }
+          ],
+          "description": ""
+        },
+        "reports": [
+          {
+            "code": "financial",
+            "frequency": [
+              "Determined at Time of Award"
+            ],
+            "description": "Required financial reports will be highlighted in the financial report requirements in the NOFO.",
+            "name": null
+          },
+          {
+            "code": "progress",
+            "frequency": [
+              "Determined at Time of Award"
+            ],
+            "description": "Required performance/progress reports will be highlighted in the performance/progress report requirements in the NOFO.",
+            "name": null
+          }
+        ],
+        "audit": {
+          "isApplicable": true,
+          "frequency": [
+            "Determined at Time of Award"
+          ],
+          "description": "Any audit requirements will be highlighted in the relevant audit section of the NOFO."
+        },
+        "records": {
+          "retentionPeriodType": "Years",
+          "retentionPeriod": 7,
+          "description": "Award documentation will be described in the relevant NOFO."
+        },
+        "documents": {
+          "isApplicable": "true",
+          "description": ""
+        },
+        "additionalRequirements": [],
+        "guidelinesAndInformation": [],
+        "formulaAndMatching": {
+          "isApplicable": true,
+          "types": {
+            "formula": false,
+            "matching": true,
+            "moe": false
+          },
+          "formula": {
+            "title": "",
+            "chapter": "",
+            "part": "",
+            "subPart": "",
+            "publicLaw": "",
+            "description": ""
+          },
+          "matching": {
+            "requirementFlag": "D",
+            "percent": "",
+            "description": "Cost sharing description will be specified in the NOFO."
+          },
+          "moe": {
+            "description": ""
+          }
+        },
+        "maps": {
+          "basis": [],
+          "usageList": [],
+          "areCBSADelineationsUsed": "no",
+          "currentCBSADelineationAdopted": {
+            "isSelected": null,
+            "historicalDelineationSelection": ""
+          }
+        }
+      },
+      "contacts": {
+        "local": {
+          "flag": null,
+          "officeLocationURL": "",
+          "description": null
+        },
+        "headquarters": [
+          {
+            "contactId": "1c3ac6c9533747969d16bb86568e1e59",
+            "title": "",
+            "fullName": "Jennifer Mario",
+            "email": "jennifer.mario@nuclear.energy.gov",
+            "phone": "301-903-4506",
+            "fax": "",
+            "streetAddress": "1000 Independence Avenue SW",
+            "city": "Washington",
+            "state": "DC",
+            "zip": "20585",
+            "country": "USA",
+            "subdivisionCode": null,
+            "subdivisionName": null
+          }
+        ]
+      }
+    }
+  ]
+}

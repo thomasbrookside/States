@@ -76,7 +76,7 @@ def main():
         sys.exit("SAM_API_KEY is empty or not set.")
 
     found, total = {}, None
-    for page in range(MAX_REQUESTS):
+    for page in range(1, MAX_REQUESTS + 1):
         data = get_page(key, page)
         rows = data.get("assistanceListingsData") or []
         total = data.get("totalRecords")

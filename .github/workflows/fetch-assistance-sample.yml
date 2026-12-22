@@ -1,4 +1,4 @@
-name: Fetch SAM.gov sample
+name: Fetch all SAM.gov listings
 
 on:
   workflow_dispatch:
@@ -13,22 +13,22 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Fetch 5 records
+      - name: Fetch active listings
         env:
           SAM_API_KEY: ${{ secrets.sam_api_key }}
-        run: python3 python_py/fetch_assistance_sample.py
+        run: python3 python_py/fetch_assistance_listings.py
 
       - name: Commit the JSON if it changed
         id: commit
         run: |
-          git add js_data/assistance_sample.json
+          git add js_data/assistance_listings.json
           if git diff --cached --quiet; then
             echo "No change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update SAM.gov assistance listing sample"
+          git commit -m "Update SAM.gov assistance listings"
           git pull --rebase
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"

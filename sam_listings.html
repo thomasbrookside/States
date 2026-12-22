@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistance listings</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f9fb;--fg:#17222d;--mute:#5d6b78;--line:#cbd5de;--mark:#1c5d8c}
+@media (prefers-color-scheme:dark){:root{--bg:#141b22;--fg:#e4ebf1;--mute:#9aaab8;--line:#34424f;--mark:#7fbbe6}}
+body{margin:0;padding:1.5rem;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+h1{font-size:1.4rem;margin:0}
+input{font:inherit;width:100%;max-width:30rem;box-sizing:border-box;padding:.5rem;margin-bottom:1rem}
+p{color:var(--mute);margin:.25rem 0 1.25rem}
+main{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start}
+nav{flex:1 1 15rem;max-width:22rem;max-height:75vh;overflow:auto}
+nav button[hidden]{display:none}
+nav button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-left:4px solid var(--line);padding:.5rem .75rem;cursor:pointer}
+nav button[aria-current]{border-color:var(--mark);font-weight:600}
+nav span{display:block;color:var(--mark);font-variant-numeric:tabular-nums}
+section{flex:999 1 26rem;min-width:0;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding:.3rem 0}
+details details{margin-left:1rem}
+summary{cursor:pointer;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:0 1rem;padding:.15rem 0 .15rem 1rem}
+.key{flex:0 0 14rem;color:var(--mute)}
+.val{flex:1 1 20rem;white-space:pre-wrap}
+.empty{color:var(--mute);font-style:italic}
+a{color:var(--mark)}
+</style>
+</head>
+<body>
+<h1>SAM.gov assistance listings</h1>
+<p id="status">Loading…</p>
+<input id="q" type="search" placeholder="Search number, title, objective or code" aria-label="Search listings">
+<main><nav id="list" aria-label="Listings"></nav><section id="detail"></section></main>
+<script>
+const el = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+};
+
+function field(key, value, open) {
+  if (value !== null && typeof value === "object") {
+    const entries = Object.entries(value);
+    if (entries.length) {
+      const box = el("details");
+      box.open = open;
+      box.append(el("summary", Array.isArray(value) ? `${key} (${entries.length})` : key));
+      for (const [k, v] of entries)
+        box.append(field(Array.isArray(value) ? `Item ${+k + 1}` : k, v, open));
+      return box;
+    }
+  }
+  const row = el("div", undefined, "row");
+  const out = el("div", undefined, "val");
+  if (value === null || value === "" || typeof value === "object") {
+    out.textContent = value === null ? "null" : value === "" ? "empty text" : "empty list or object";
+    out.classList.add("empty");
+  } else if (typeof value === "string" && /^https?:\/\/\S+$/i.test(value)) {
+    const link = el("a", value);
+    link.href = value;
+    out.append(link);
+  } else {
+    out.textContent = String(value);
+  }
+  row.append(el("div", key, "key"), out);
+  return row;
+}
+
+function show(record, button) {
+  document.querySelectorAll("nav button").forEach(b => b.removeAttribute("aria-current"));
+  button.setAttribute("aria-current", "true");
+  document.getElementById("detail").replaceChildren(
+    ...Object.entries(record).map(([k, v]) => field(k, v, true)));
+}
+
+async function load() {
+  const status = document.getElementById("status");
+  try {
+    const response = await fetch("js_data/assistance_listings.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    const records = data.assistanceListingsData;
+    const buttons = records.map((record, i) => {
+      const button = el("button");
+      button.append(el("span", record.assistanceListingId ?? `Record ${i + 1}`), record.title ?? "Untitled");
+      button.onclick = () => show(record, button);
+      document.getElementById("list").append(button);
+      if (i === 0) show(record, button);
+      return [button, JSON.stringify(record).toLowerCase()];
+    });
+    const search = () => {
+      const term = document.getElementById("q").value.trim().toLowerCase();
+      let shown = 0;
+      for (const [button, text] of buttons) {
+        button.hidden = !text.includes(term);
+        if (!button.hidden) shown++;
+      }
+      status.textContent = `${shown} of ${records.length} listings shown.`;
+    };
+    document.getElementById("q").oninput = search;
+    search();
+  } catch (err) {
+    status.textContent = `Could not load js_data/assistance_listings.json (${err.message}). Run the workflow first, and view this page through a web server.`;
+  }
+}
+load();
+</script>
+</body>
+</html>

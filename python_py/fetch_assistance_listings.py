@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download all Active SAM.gov assistance listings, keeping selected fields."""
+"""Download all Active SAM.gov assistance listings over as many runs as needed."""
 import json
 import os
 import sys
@@ -10,8 +10,9 @@ from pathlib import Path
 
 URL = "https://api.sam.gov/assistance-listings/v1/search"
 OUT = Path(__file__).resolve().parents[1] / "js_data" / "assistance_listings.json"
-PAGE_SIZE = 1000
-MAX_REQUESTS = 5              # half of a 10-per-day quota
+PROGRESS = OUT.with_name("assistance_progress.json")
+PAGE_SIZE = 100               # the API rejects anything larger
+MAX_REQUESTS = int(os.environ.get("MAX_REQUESTS") or 9)
 MAX_BYTES = 45 * 1024 * 1024  # stay under GitHub's 50 MB warning
 
 
@@ -70,40 +71,61 @@ def trim(r):
     }
 
 
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(".tmp")
+    temp.write_text(text, encoding="utf-8")
+    temp.replace(path)
+
+
 def main():
     key = os.environ.get("SAM_API_KEY", "").strip()
     if not key:
         sys.exit("SAM_API_KEY is empty or not set.")
 
-    found, total = {}, None
-    for page in range(1, MAX_REQUESTS + 1):
-        data = get_page(key, page)
+    state = {"nextPage": 1, "records": {}}
+    if PROGRESS.exists():
+        state = json.loads(PROGRESS.read_text(encoding="utf-8"))
+    found = state["records"]
+
+    for _ in range(MAX_REQUESTS):
+        page = state["nextPage"]
+        data = get_page(key, page)  # exits on error; earlier pages are already saved
         rows = data.get("assistanceListingsData") or []
         total = data.get("totalRecords")
         if not isinstance(total, int) or not rows:
-            break
-        if total > PAGE_SIZE * MAX_REQUESTS:
-            sys.exit(f"{total} records is more than the request cap allows.")
+            sys.exit(f"Page {page}: unexpected response; progress kept.")
         for r in rows:
-            found[r.get("assistanceListingId")] = trim(r)
-        print(f"Page {page}: {len(rows)} rows, {len(found)} of {total} collected")
-        if len(found) >= total:
-            break
+            found[str(r.get("assistanceListingId"))] = trim(r)
+        state["nextPage"] = page + 1
+        print(f"Page {page}: {len(found)} of {total} collected")
 
-    if not total or len(found) < total:
-        sys.exit(f"Incomplete ({len(found)} of {total}); nothing saved.")
+        last = page * PAGE_SIZE >= total
+        if last and len(found) >= total:
+            break
+        if last:
+            print("Came up short (listings may have shifted). Starting another pass.")
+            state["nextPage"] = 1
+        text = json.dumps(state, ensure_ascii=False, separators=(",", ":"))
+        if key in text:
+            sys.exit("The response contains the API key; page not saved.")
+        write(PROGRESS, text)
+        if last:
+            return
+    else:
+        print("Not finished yet. Run again when your daily limit resets.")
+        return
 
     lines = ",\n".join(
         json.dumps(found[i], ensure_ascii=False, separators=(",", ":"))
-        for i in sorted(found, key=str))
+        for i in sorted(found))
     text = f'{{"totalRecords":{len(found)},"assistanceListingsData":[\n{lines}\n]}}\n'
     size = len(text.encode("utf-8"))
     if key in text or size > MAX_BYTES:
         sys.exit(f"Not saved: file is too large ({size} bytes) or contains the key.")
-
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(text, encoding="utf-8")
-    print(f"Saved {len(found)} listings, {size / 1048576:.1f} MB, to {OUT}")
+    write(OUT, text)
+    PROGRESS.unlink(missing_ok=True)
+    print(f"Finished: saved {len(found)} listings, {size / 1048576:.1f} MB, to {OUT}")
 
 
 if __name__ == "__main__":

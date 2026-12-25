@@ -100,18 +100,18 @@ def main():
         state["nextPage"] = page + 1
         print(f"Page {page}: {len(found)} of {total} collected")
 
-        last = page * PAGE_SIZE >= total
-        if last and len(found) >= total:
-            break
-        if last:
-            print("Came up short (listings may have shifted). Starting another pass.")
-            state["nextPage"] = 1
         text = json.dumps(state, ensure_ascii=False, separators=(",", ":"))
         if key in text:
             sys.exit("The response contains the API key; page not saved.")
         write(PROGRESS, text)
-        if last:
-            return
+
+        if page * PAGE_SIZE >= total:
+            missing = total - len(found)
+            if missing > total * 0.01:
+                sys.exit(f"Last page reached but {missing} listings short; progress kept.")
+            if missing > 0:
+                print(f"Publishing with {missing} fewer than the reported {total}.")
+            break
     else:
         print("Not finished yet. Run again when your daily limit resets.")
         return
